@@ -3,5 +3,17 @@
   "item.tradeoff_ores.celerita_fragment": "Fragmento de celerita",
   "item.tradeoff_ores.celerita_ingot": "Lingote de celerita",
   "item.tradeoff_ores.raw_celerita": "Celerita bruta",
-  "tradeoff_ores.ore.celerita": "Celerita"
+  "tradeoff_ores.ore.celerita": "Celerita",
+  "tradeoff_ores.tooltip.attr.attack_damage": "%s de dano",
+  "tradeoff_ores.tooltip.attr.attack_speed": "%s de velocidade de ataque",
+  "tradeoff_ores.tooltip.attr.block_break_speed": "%s de velocidade de mineração",
+  "tradeoff_ores.tooltip.attr.movement_speed": "%s de velocidade de movimento",
+  "tradeoff_ores.tooltip.celerita.axe_benefit": "Derruba até %s toras de uma vez",
+  "tradeoff_ores.tooltip.celerita.axe_cost": "Cada tora extra gasta durabilidade e fome",
+  "tradeoff_ores.tooltip.celerita.hoe_area": "Ara uma área de 3×3 blocos",
+  "tradeoff_ores.tooltip.celerita.hoe_line": "Ara uma linha de 3 blocos",
+  "tradeoff_ores.tooltip.celerita.shovel_benefit": "Quebra também o bloco de cima",
+  "tradeoff_ores.tooltip.durability": "Gasta ×%s de durabilidade",
+  "tradeoff_ores.tooltip.set.celerita": "Conjunto completo: embalo de mineração (+4% por bloco, até +20%)",
+  "tradeoff_ores.tooltip.strength": "Força da base: %s"
 }

@@ -40,5 +40,24 @@ public class ModLangProvider extends FabricLanguageProvider {
 			builder.add(ModItems.fragment(ore), n[3]);
 			builder.add(ModItems.ingot(ore), n[4]);
 		}
+		tooltips(builder);
+	}
+
+	private void tooltips(TranslationBuilder b) {
+		b.add("tradeoff_ores.tooltip.strength", pt ? "Força da base: %s" : "Base strength: %s");
+		b.add("tradeoff_ores.tooltip.set.celerita", pt
+				? "Conjunto completo: embalo de mineração (+4% por bloco, até +20%)"
+				: "Full set: mining momentum (+4% per block, up to +20%)");
+		b.add("tradeoff_ores.tooltip.attr.block_break_speed", pt ? "%s de velocidade de mineração" : "%s mining speed");
+		b.add("tradeoff_ores.tooltip.attr.movement_speed", pt ? "%s de velocidade de movimento" : "%s movement speed");
+		b.add("tradeoff_ores.tooltip.attr.attack_speed", pt ? "%s de velocidade de ataque" : "%s attack speed");
+		b.add("tradeoff_ores.tooltip.attr.attack_damage", pt ? "%s de dano" : "%s damage");
+		b.add("tradeoff_ores.tooltip.durability", pt ? "Gasta ×%s de durabilidade" : "Uses ×%s durability");
+		b.add("tradeoff_ores.tooltip.celerita.axe_benefit", pt ? "Derruba até %s toras de uma vez" : "Fells up to %s logs at once");
+		b.add("tradeoff_ores.tooltip.celerita.axe_cost", pt
+				? "Cada tora extra gasta durabilidade e fome" : "Each extra log costs durability and hunger");
+		b.add("tradeoff_ores.tooltip.celerita.shovel_benefit", pt ? "Quebra também o bloco de cima" : "Also breaks the block above");
+		b.add("tradeoff_ores.tooltip.celerita.hoe_line", pt ? "Ara uma linha de 3 blocos" : "Tills a line of 3 blocks");
+		b.add("tradeoff_ores.tooltip.celerita.hoe_area", pt ? "Ara uma área de 3×3 blocos" : "Tills a 3×3 area");
 	}
 }
