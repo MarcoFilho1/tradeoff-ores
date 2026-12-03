@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tradeoff_ores:celerita_fragment",
+    "tradeoff_ores:celerita_fragment",
+    "tradeoff_ores:celerita_fragment",
+    "tradeoff_ores:celerita_fragment"
+  ],
+  "result": {
+    "id": "tradeoff_ores:celerita_ingot"
+  }
+}

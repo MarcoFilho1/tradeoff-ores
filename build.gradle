@@ -26,6 +26,7 @@ fabricApi {
 		// saida em src/main/generated, incluida como recurso
 		outputDirectory = file("src/main/generated")
 		addToResources = true
+		client = true // provedor de modelos usa classes do cliente
 	}
 
 	configureTests {
