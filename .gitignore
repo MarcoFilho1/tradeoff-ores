@@ -1,0 +1,8 @@
+.superpowers/
+build/
+run/
+.gradle/
+.idea/
+*.iml
+out/
+.DS_Store
