@@ -6,6 +6,7 @@ import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 import io.github.marcofilho1.tradeoffores.fusion.ModRecipes;
 import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
 import io.github.marcofilho1.tradeoffores.registry.ModItems;
+import io.github.marcofilho1.tradeoffores.tools.CeleritaToolBehaviors;
 import io.github.marcofilho1.tradeoffores.worldgen.ModOreFeatures;
 
 import net.minecraft.resources.Identifier;
@@ -31,6 +32,7 @@ public class TradeoffOres implements ModInitializer {
 		ModOreFeatures.init();
 		EquipmentEffects.init();
 		MiningMomentum.init();
+		CeleritaToolBehaviors.init();
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output ->
 				ModItems.all().forEach(output::accept));
