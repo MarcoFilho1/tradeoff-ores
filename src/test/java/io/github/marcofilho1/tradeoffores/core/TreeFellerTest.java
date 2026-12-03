@@ -64,6 +64,44 @@ class TreeFellerTest {
 	}
 
 	@Test
+	void naoPegaTroncosAoLadoNaMesmaAltura() {
+		// Tronco com folhas e um tronco solto ao lado, na mesma altura do ponto de partida.
+		Set<Pos> logs = new HashSet<>(trunk(5));
+		logs.add(new Pos(1, 0, 0));
+		Set<Pos> leaves = Set.of(new Pos(0, 5, 0));
+		List<Pos> found = TreeFeller.collect(new Pos(0, 0, 0), logs::contains, leaves::contains, 8);
+		assertEquals(5, found.size());
+		assertTrue(!found.contains(new Pos(1, 0, 0)));
+	}
+
+	@Test
+	void naoPegaTroncosAbaixoDoPontoDePartida() {
+		Set<Pos> logs = trunk(6);
+		Set<Pos> leaves = Set.of(new Pos(0, 6, 0));
+		List<Pos> found = TreeFeller.collect(new Pos(0, 2, 0), logs::contains, leaves::contains, 8);
+		assertEquals(4, found.size());
+		for (Pos p : found) assertTrue(p.y() >= 2);
+	}
+
+	@Test
+	void paredeEncostadaNaArvoreNaoCai() {
+		// Arvore em (0, 0..5, 0) com folhas no topo; parede de 2 de altura em z = 1, x = 1..3,
+		// encostada na diagonal do tronco. Cortar a ponta longe da arvore nao acha folha.
+		Set<Pos> logs = new HashSet<>(trunk(6));
+		for (int x = 1; x <= 3; x++) for (int y = 0; y < 2; y++) logs.add(new Pos(x, y, 1));
+		Set<Pos> leaves = Set.of(new Pos(0, 6, 0), new Pos(1, 5, 0));
+		assertTrue(TreeFeller.collect(new Pos(3, 0, 1), logs::contains, leaves::contains, 8).isEmpty());
+	}
+
+	@Test
+	void carvalhoAltoCaiDaBase() {
+		// 20 troncos com folhas so no topo: a busca para cima chega as folhas.
+		Set<Pos> logs = trunk(20);
+		Set<Pos> leaves = Set.of(new Pos(0, 20, 0));
+		assertEquals(8, TreeFeller.collect(new Pos(0, 0, 0), logs::contains, leaves::contains, 8).size());
+	}
+
+	@Test
 	void maximoPorBase() {
 		assertEquals(4, TreeFeller.maxLogs(BaseTier.IRON));
 		assertEquals(6, TreeFeller.maxLogs(BaseTier.DIAMOND));

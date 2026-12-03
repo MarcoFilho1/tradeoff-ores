@@ -15,8 +15,12 @@ public final class TreeFeller {
     }
   }
 
-  /** Limite de troncos que a busca percorre para procurar folhas (protege contra estruturas enormes). */
-  static final int SEARCH_LIMIT = 256;
+  /**
+   * Limite de troncos que a busca percorre para procurar folhas. 64 cobre o tronco de um carvalho
+   * grande ou de um pinheiro alto (1 tronco por camada, ate ~30 de altura) e 16 camadas de um
+   * tronco 2×2. Como a busca so sobe, ela nao se espalha por construcoes ao lado.
+   */
+  static final int SEARCH_LIMIT = 64;
 
   private TreeFeller() {}
 
@@ -29,9 +33,12 @@ public final class TreeFeller {
   }
 
   /**
-   * Troncos ligados a {@code start} (26 vizinhos), em ordem de distancia, ate {@code max}. O
-   * {@code start} entra sempre como primeiro (no jogo ele ja foi quebrado). Devolve lista vazia se
-   * nenhum tronco percorrido (ate {@link #SEARCH_LIMIT}) toca uma folha natural por uma face.
+   * Troncos ligados a {@code start}, so para cima: dos 26 vizinhos, valem os 9 da camada de cima
+   * (reto ou na diagonal, que segue galhos e troncos tortos). Troncos ao lado na mesma altura ou
+   * abaixo nao entram, para nao pegar paredes encostadas na arvore. Ordem por camada, ate
+   * {@code max}. O {@code start} entra sempre como primeiro (no jogo ele ja foi quebrado). Devolve
+   * lista vazia se nenhum tronco percorrido (ate {@link #SEARCH_LIMIT}) toca uma folha natural por
+   * uma face. Quem chama decide o que e tronco (no jogo: o mesmo bloco do tronco quebrado).
    */
   public static List<Pos> collect(Pos start, Predicate<Pos> isLog, Predicate<Pos> isNaturalLeaf, int max) {
     List<Pos> order = new ArrayList<>();
@@ -47,14 +54,11 @@ public final class TreeFeller {
         touchesLeaf = true;
       }
       for (int dx = -1; dx <= 1; dx++) {
-        for (int dy = -1; dy <= 1; dy++) {
-          for (int dz = -1; dz <= 1; dz++) {
-            if (dx == 0 && dy == 0 && dz == 0) continue;
-            Pos n = p.offset(dx, dy, dz);
-            if (!seen.contains(n) && isLog.test(n)) {
-              seen.add(n);
-              queue.add(n);
-            }
+        for (int dz = -1; dz <= 1; dz++) {
+          Pos n = p.offset(dx, 1, dz);
+          if (!seen.contains(n) && isLog.test(n)) {
+            seen.add(n);
+            queue.add(n);
           }
         }
       }

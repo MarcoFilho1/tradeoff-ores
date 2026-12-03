@@ -24,6 +24,7 @@ import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -34,8 +35,8 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 /**
  * Comportamentos das ferramentas da Celerita que nao sao atributos:
  * <ul>
- *   <li>machado: derruba ate 4/6/8 troncos ligados (ferro/diamante/netherite), so se tocam folha
- *       natural; cada tronco extra gasta 1 de durabilidade (pela quebra normal) e 0,1 de exaustao;
+ *   <li>machado: derruba ate 4/6/8 troncos do mesmo bloco, ligados para cima (ferro/diamante/
+ *       netherite), so se tocam folha natural; cada tronco extra gasta 1 de durabilidade (pela quebra normal) e 0,1 de exaustao;
  *   <li>pa: quebra tambem o bloco de cima, se ela e a ferramenta certa para ele;
  *   <li>enxada: ara uma linha de 3 (ferro) ou 3×3 (diamante e netherite).
  * </ul>
@@ -89,8 +90,11 @@ public final class CeleritaToolBehaviors {
 			return;
 		}
 		BaseTier tier = FusionTargets.tier(tool.getItem()).orElseThrow();
+		// So o mesmo bloco do tronco quebrado conta (outra madeira, tora sem casca ou bloco de
+		// madeira de uma construcao ao lado ficam).
+		Block log = brokenState.getBlock();
 		List<Pos> logs = TreeFeller.collect(toPos(start),
-				p -> level.getBlockState(toBlockPos(p)).is(BlockTags.LOGS),
+				p -> level.getBlockState(toBlockPos(p)).is(log),
 				p -> isNaturalLeaf(level.getBlockState(toBlockPos(p))),
 				TreeFeller.maxLogs(tier));
 		// O primeiro e o tronco que o jogador ja quebrou.
@@ -99,7 +103,7 @@ public final class CeleritaToolBehaviors {
 			if (!toolStillInHand(player, tool)) {
 				return;
 			}
-			if (level.getBlockState(pos).is(BlockTags.LOGS) && breakExtra(level, player, tool, pos)) {
+			if (level.getBlockState(pos).is(log) && breakExtra(level, player, tool, pos)) {
 				player.causeFoodExhaustion(EXHAUSTION_PER_EXTRA_LOG);
 			}
 		}

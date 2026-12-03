@@ -117,6 +117,52 @@ public class CeleritaToolsGameTest {
 		helper.succeed();
 	}
 
+	/** Parede de carvalho encostada na diagonal do tronco de uma arvore com folhas naturais. */
+	@GameTest
+	public void machadoNaoDerrubaParedeEncostadaNaArvore(GameTestHelper helper) {
+		oakTree(helper, 6);
+		// Parede em z = 1, x = 3..5, 2 de altura: (3, y, 1) toca o tronco (2, y, 2) na diagonal.
+		for (int x = 3; x <= 5; x++) {
+			for (int y = 1; y <= 2; y++) {
+				helper.setBlock(new BlockPos(x, y, 1), Blocks.OAK_LOG);
+			}
+		}
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_AXE));
+		breakAt(helper, p, new BlockPos(5, 1, 1));
+		int wall = 0;
+		for (int x = 3; x <= 5; x++) {
+			for (int y = 1; y <= 2; y++) {
+				if (helper.getBlockState(new BlockPos(x, y, 1)).is(Blocks.OAK_LOG)) wall++;
+			}
+		}
+		helper.assertTrue(wall == 5, "so 1 tronco da parede devia sair, sobraram " + wall);
+		helper.assertTrue(countLogs(helper, 6) == 6, "a arvore devia ficar inteira, sobraram " + countLogs(helper, 6));
+		helper.succeed();
+	}
+
+	/** Carvalho de 10 troncos com folhas so no topo: a netherite derruba os 8 de baixo. */
+	@GameTest
+	public void machadoDerrubaCarvalhoAlto(GameTestHelper helper) {
+		oakTree(helper, 10);
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_AXE));
+		breakAt(helper, p, new BlockPos(2, 1, 2));
+		helper.assertTrue(countLogs(helper, 10) == 2, "deviam cair 8 de 10, sobraram " + countLogs(helper, 10));
+		helper.assertBlockPresent(Blocks.OAK_LOG, new BlockPos(2, 10, 2));
+		helper.succeed();
+	}
+
+	/** Outra madeira encostada no tronco nao cai junto. */
+	@GameTest
+	public void machadoSoDerrubaOMesmoTronco(GameTestHelper helper) {
+		oakTree(helper, 6);
+		helper.setBlock(new BlockPos(3, 2, 2), Blocks.BIRCH_LOG);
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_AXE));
+		breakAt(helper, p, new BlockPos(2, 1, 2));
+		helper.assertTrue(countLogs(helper, 6) == 0, "o carvalho devia cair inteiro");
+		helper.assertBlockPresent(Blocks.BIRCH_LOG, new BlockPos(3, 2, 2));
+		helper.succeed();
+	}
+
 	@GameTest
 	public void machadoAgachadoQuebraUm(GameTestHelper helper) {
 		oakTree(helper, 6);
