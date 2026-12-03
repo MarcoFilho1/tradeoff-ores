@@ -5,7 +5,7 @@
   "name": "Tradeoff Ores",
   "description": "Minerios que dao um beneficio e cobram um custo.",
   "authors": ["MarcoFilho1"],
-  "license": "MIT",
+  "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {
     "main": ["io.github.marcofilho1.tradeoffores.TradeoffOres"],
