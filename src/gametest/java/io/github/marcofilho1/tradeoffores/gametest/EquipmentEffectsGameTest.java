@@ -34,7 +34,7 @@ public class EquipmentEffectsGameTest {
 
 	/** Um tick do jogador: o jogo detecta a troca de equipamento e chama o evento. */
 	private static void tick(ServerPlayer player) {
-		player.tick();
+		player.doTick();
 	}
 
 	private static double value(ServerPlayer p, Holder<Attribute> a) {
@@ -107,8 +107,11 @@ public class EquipmentEffectsGameTest {
 	@GameTest
 	public void espadaNaMaoPrincipal(GameTestHelper helper) {
 		ServerPlayer p = player(helper);
-		double speed = base(p, Attributes.ATTACK_SPEED);
-		double damage = base(p, Attributes.ATTACK_DAMAGE);
+		// A espada de netherite comum ja muda a velocidade e o dano; o efeito da Celerita vem em cima.
+		p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.NETHERITE_SWORD));
+		tick(p);
+		double speed = value(p, Attributes.ATTACK_SPEED);
+		double damage = value(p, Attributes.ATTACK_DAMAGE);
 		p.setItemSlot(EquipmentSlot.MAINHAND, fused(Items.NETHERITE_SWORD));
 		tick(p);
 		near(helper, value(p, Attributes.ATTACK_SPEED), speed * 1.20, "attack_speed");
@@ -124,6 +127,7 @@ public class EquipmentEffectsGameTest {
 		tick(p);
 		ServerPlayer reborn = helper.getLevel().getServer().getPlayerList()
 				.respawn(p, true, Entity.RemovalReason.KILLED);
+		tick(reborn);
 		near(helper, value(reborn, Attributes.BLOCK_BREAK_SPEED), 1.28, "apos renascer com a peca");
 		helper.assertValueEqual(ourModifiers(reborn, Attributes.BLOCK_BREAK_SPEED), 1L, "modificadores apos renascer");
 		reborn.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
