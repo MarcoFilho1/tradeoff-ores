@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Gera as texturas 16x16 dos minerios (Python 3, so biblioteca padrao).
+"""Gera as texturas dos minerios (Python 3, so biblioteca padrao).
 
-Porta do algoritmo dos rascunhos aprovados (drawStone, drawOre, drawIngot).
+Porta do algoritmo dos rascunhos aprovados (drawStone, drawOre, drawIngot) e das
+placas incrustadas (PLACAS em .superpowers/brainstorm/*/content/estilos-v8.html):
+camada de placas da armadura (64x32, formato humanoid/humanoid_leggings do jogo) e
+placa pequena na cabeca das ferramentas fundidas.
 Deterministico: a semente e fixa por minerio. Para um novo minerio (Plano 2),
 acrescente uma entrada em ORES.
 
@@ -21,8 +24,10 @@ STONES = {
 }
 
 ORES = [
+    # emblem: simbolo no escudo do peito (X = claro, H = brilho); Celerita = seta para baixo.
     {"id": "celerita", "stone": "tuff", "seed": 1001,
-     "pal": ["#7a4100", "#d98c10", "#ffc23d", "#fff1a8"]},
+     "pal": ["#7a4100", "#d98c10", "#ffc23d", "#fff1a8"],
+     "emblem": ["X..X", ".HX."]},
 ]
 
 
@@ -51,7 +56,10 @@ class Img:
 
     def px(self, x, y, col):
         if 0 <= x < self.w and 0 <= y < self.h:
-            self.p[y * self.w + x] = hexrgba(col)
+            self.p[y * self.w + x] = hexrgba(col) if isinstance(col, str) else col
+
+    def get(self, x, y):
+        return self.p[y * self.w + x]
 
     def save(self, path):
         raw = b"".join(
@@ -187,6 +195,167 @@ def draw_fragment(img, pal):
     img.px(7, 7, pal[2])
 
 
+# ---------- placas na armadura ----------
+
+# Pixels opacos em iron, diamond e netherite ao mesmo tempo (texturas do jogo 26.1.2,
+# entity/equipment/humanoid e humanoid_leggings). A placa so pinta onde as tres bases
+# tem pixel, para nunca ficar solta sobre a pele.
+MASK_HUMANOID = [
+    "........########................................................",
+    "........########................................................",
+    "........########................................................",
+    "........########................................................",
+    "........########................................................",
+    "........########................................................",
+    "........########................................................",
+    "........########................................................",
+    "################################................................",
+    "################################................................",
+    "################################................................",
+    "#########..##..#################................................",
+    "####.......##.......############................................",
+    "........................########................................",
+    "..........................####..................................",
+    "................................................................",
+    "........####................................####................",
+    "........####................................####................",
+    "........####................................####................",
+    "........####................................####................",
+    "................######....########....##################........",
+    "................######....##############################........",
+    "................#######..###############################........",
+    "................##############################........##........",
+    "................##############################........##........",
+    "................########################........................",
+    "...######.......########################........................",
+    "########################################........................",
+    "########################################........................",
+    "################.....######......######.........................",
+    "################......####......................................",
+    "################................................................",
+]
+MASK_LEGGINGS = ["." * 64] * 16 + ["....####" + "." * 56] * 4 + ["#" * 16 + "." * 48] * 7 + [
+    "##################....####....##########........................",
+    "########################################........................",
+] + ["." * 16 + "#" * 24 + "." * 24] * 3
+
+# Caixas do modelo humanoide: (u, v, largura, altura, profundidade). Faces na textura:
+# lado direito do jogador (u, v+p), frente (u+p, v+p), lado esquerdo (u+p+l, v+p),
+# costas (u+2p+l, v+p), topo (u+p, v). Os membros esquerdos usam a mesma regiao espelhada.
+BOX = {"head": (0, 0, 8, 8, 8), "body": (16, 16, 8, 12, 4),
+       "arm": (40, 16, 4, 12, 4), "leg": (0, 16, 4, 12, 4)}
+
+
+class Face:
+    """Pinta numa face da caixa com coordenadas locais (0,0 = canto de cima a esquerda,
+    vista de fora). mirror espelha na horizontal. Respeita a mascara das bases."""
+
+    def __init__(self, img, mask, box, face, mirror=False):
+        u, v, w, h, d = BOX[box]
+        self.img, self.mask, self.mirror = img, mask, mirror
+        self.ox, self.oy, self.fw, self.fh = {
+            "right": (u, v + d, d, h), "front": (u + d, v + d, w, h),
+            "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h),
+            "top": (u + d, v, w, d)}[face]
+
+    def px(self, x, y, c):
+        if not (0 <= x < self.fw and 0 <= y < self.fh):
+            return
+        if self.mirror:
+            x = self.fw - 1 - x
+        tx, ty = self.ox + x, self.oy + y
+        if self.mask[ty][tx] == "#":
+            self.img.px(tx, ty, c)
+
+    def row(self, y, x0, x1, c):
+        for x in range(x0, x1 + 1):
+            self.px(x, y, c)
+
+    def pts(self, lst, c):
+        for x, y in lst:
+            self.px(x, y, c)
+
+    def map(self, rows, x0, y0, cols):
+        for j, r in enumerate(rows):
+            for i, ch in enumerate(r):
+                if ch in cols:
+                    self.px(x0 + i, y0 + j, cols[ch])
+
+
+def draw_plates(ore):
+    """PLACAS do rascunho aprovado, levado para o formato de armadura do jogo.
+    Devolve (camada humanoid, camada humanoid_leggings)."""
+    d, m, l, h = ore["pal"]
+    hum, leg = Img(64, 32), Img(64, 32)
+    F = lambda box, face, mirror=False: Face(hum, MASK_HUMANOID, box, face, mirror)
+
+    # capacete: faixa arredondada na testa com brilho no meio, faixa nos lados e
+    # placa de bochecha (desce na metade de tras, onde o capacete do jogo desce).
+    f = F("head", "front")
+    f.row(0, 1, 6, l); f.row(1, 0, 7, m); f.row(2, 1, 6, d); f.px(3, 1, h); f.px(4, 1, l)
+    for face, mirror in (("right", False), ("left", True)):
+        f = F("head", face, mirror)
+        f.row(0, 0, 7, m); f.row(1, 0, 7, d)
+        f.map([".LL.", "LMMM", ".MM."], 1, 2, {"L": l, "M": m}); f.px(2, 3, h)
+    f = F("head", "back")
+    f.row(0, 0, 7, m); f.row(1, 1, 6, m); f.row(2, 2, 5, d)
+
+    # peitoral: escudo no meio do peito com o simbolo do minerio e cantos nos ombros.
+    f = F("body", "front")
+    f.map(["MMMMMM", "MLLLLM", "MLLLLM", "MLLLLM", ".MLLM.", "..MM.."], 1, 3, {"M": d, "L": m})
+    f.map(ore["emblem"], 2, 4, {"X": l, "L": h, "H": h})
+    f.pts([(0, 0), (1, 0), (6, 0), (7, 0), (0, 1), (7, 1)], m)
+    f = F("body", "back")
+    f.map([".MMMM.", "MLLLLM", ".MLLM.", "..MM.."], 1, 2, {"M": d, "L": m}); f.px(3, 3, l)
+
+    # bracos: ombreiras de 3 a 4 pixels com a borda de baixo arredondada.
+    for face in ("right", "front", "left", "back"):
+        f = F("arm", face)
+        f.row(0, 0, 3, l); f.row(1, 0, 3, m); f.row(2, 0, 3, m)
+        f.pts([(1, 3), (2, 3)], m); f.pts([(0, 3), (3, 3)], d)
+        if face == "front":
+            f.px(1, 1, h)
+    f = F("arm", "top")
+    for y in range(4):
+        f.row(y, 0, 3, m)
+    f.px(1, 1, l)
+
+    # botas: biqueira na frente e uma faixa na sola em volta (linhas 8-11 da perna).
+    f = F("leg", "front")
+    f.row(11, 0, 3, m); f.pts([(1, 10), (2, 10)], m); f.px(1, 11, l)
+    for face in ("right", "left", "back"):
+        F("leg", face).row(11, 0, 3, m)
+
+    # perneiras: joelheira oval na frente e placas menores nos lados, junto do joelho.
+    G = lambda face, mirror=False: Face(leg, MASK_LEGGINGS, "leg", face, mirror)
+    f = G("front")
+    f.map([".MM.", "MLLM", "MLLM", ".MM."], 0, 2, {"M": m, "L": l}); f.px(1, 3, h)
+    G("right").map([".M.", "MLM", ".M."], 1, 2, {"M": m, "L": l})
+    G("left").map([".M.", "MLM", ".M."], 0, 2, {"M": m, "L": l})
+    return hum, leg
+
+
+# ---------- placa nas ferramentas ----------
+
+# Canto de cima a esquerda da placa 2x2 na cabeca de cada ferramenta (o desenho das
+# bases ferro, diamante e netherite e o mesmo). As posicoes foram escolhidas para a
+# sombra, na linha de baixo, cair sobre pixel da ferramenta nas tres bases.
+TOOL_PLATE = {"pickaxe": (8, 2), "axe": (8, 3), "shovel": (11, 3), "hoe": (9, 2), "sword": (4, 8)}
+# Preto com 22% de opacidade, igual a sombra das placas do rascunho. So nas ferramentas:
+# a camada da armadura usa render cortado (sem meia transparencia), entao fica sem sombra.
+SHADE = (0, 0, 0, 56)
+
+
+def draw_tool_plate(ore, tool):
+    d, m, l, h = ore["pal"]
+    img = Img()
+    x, y = TOOL_PLATE[tool]
+    img.px(x, y + 2, SHADE); img.px(x + 1, y + 2, SHADE)
+    img.px(x, y, l); img.px(x + 1, y, h)
+    img.px(x, y + 1, m); img.px(x + 1, y + 1, d)
+    return img
+
+
 def main():
     for o in ORES:
         oid = o["id"]
@@ -207,6 +376,12 @@ def main():
         img = Img()
         draw_ingot(img, o["pal"])
         img.save(os.path.join(TEX, "item", oid + "_ingot.png"))
+
+        hum, leg = draw_plates(o)
+        hum.save(os.path.join(TEX, "entity", "equipment", "humanoid", "plates_" + oid + ".png"))
+        leg.save(os.path.join(TEX, "entity", "equipment", "humanoid_leggings", "plates_" + oid + ".png"))
+        for tool in TOOL_PLATE:
+            draw_tool_plate(o, tool).save(os.path.join(TEX, "item", "overlay", oid + "_" + tool + ".png"))
         print("ok", oid)
 
 
