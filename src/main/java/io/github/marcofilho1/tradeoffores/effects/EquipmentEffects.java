@@ -49,6 +49,9 @@ public final class EquipmentEffects {
 	/** Remove todos os modificadores do mod e aplica os que o equipamento atual pede. */
 	public static void recompute(ServerPlayer player) {
 		clear(player);
+		if (activeFullSet(player).orElse(null) != OreType.CELERITA) {
+			MiningMomentum.reset(player);
+		}
 		apply(player, "armor", EffectMath.armorModifiers(wornPieces(player)));
 		ItemStack hand = player.getItemBySlot(EquipmentSlot.MAINHAND);
 		Optional<Fusion> fusion = fusionOf(hand);
@@ -105,7 +108,9 @@ public final class EquipmentEffects {
 					return;
 				}
 				for (AttributeModifier modifier : List.copyOf(instance.getModifiers())) {
-					if (modifier.id().toString().startsWith(NAMESPACE_PREFIX)) {
+					String id = modifier.id().toString();
+					// "set/" guarda o embalo de mineracao; quem cuida dele e MiningMomentum.
+					if (id.startsWith(NAMESPACE_PREFIX) && !id.startsWith(NAMESPACE_PREFIX + AttributeIds.SET_PREFIX)) {
 						instance.removeModifier(modifier.id());
 					}
 				}

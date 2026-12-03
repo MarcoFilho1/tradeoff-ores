@@ -13,6 +13,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 /** Traduz os ids do nucleo puro (sem namespace) para atributos e operacoes do jogo. */
 public final class AttributeIds {
+	/** Os modificadores de conjunto ficam fora da limpeza que EquipmentEffects faz a cada troca de equipamento. */
+	public static final String SET_PREFIX = "set/";
+
 	private AttributeIds() {}
 
 	public static Optional<Holder.Reference<Attribute>> holder(String attributeId) {
@@ -30,5 +33,10 @@ public final class AttributeIds {
 	/** Ex.: tradeoff_ores:armor/block_break_speed/add_multiplied_base. */
 	public static Identifier modifierId(String group, String attributeId, AttrOp op) {
 		return Identifier.fromNamespaceAndPath("tradeoff_ores", group + "/" + attributeId + "/" + op.name().toLowerCase(Locale.ROOT));
+	}
+
+	/** Modificador de beneficio de conjunto, ex.: tradeoff_ores:set/celerita_momentum. */
+	public static Identifier setModifierId(String name) {
+		return Identifier.fromNamespaceAndPath("tradeoff_ores", SET_PREFIX + name);
 	}
 }
