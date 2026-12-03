@@ -3,15 +3,21 @@ package io.github.marcofilho1.tradeoffores.datagen;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import io.github.marcofilho1.tradeoffores.TradeoffOres;
 import io.github.marcofilho1.tradeoffores.core.OreType;
+import io.github.marcofilho1.tradeoffores.fusion.FusionSmithingRecipe;
 import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
 import io.github.marcofilho1.tradeoffores.registry.ModItems;
+import io.github.marcofilho1.tradeoffores.registry.ModTags;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.Recipe;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -36,6 +42,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 							.requires(fragment, 4)
 							.unlockedBy(getHasName(fragment), has(fragment))
 							.save(output, ore.id() + "_ingot_from_fragments");
+					// fusao na mesa de ferraria, sem molde; aceita qualquer item da tag de lingotes do minerio
+					output.accept(ResourceKey.create(Registries.RECIPE, TradeoffOres.id("fusion_" + ore.id())),
+							new FusionSmithingRecipe(new Recipe.CommonInfo(true), ore, tag(ModTags.ingots(ore))), null);
 				}
 			}
 		};
