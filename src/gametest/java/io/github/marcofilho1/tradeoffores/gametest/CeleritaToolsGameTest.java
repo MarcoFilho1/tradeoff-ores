@@ -24,10 +24,22 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.world.InteractionResult;
 
 /** Comportamentos das ferramentas fundidas com Celerita: machado, pa, enxada e picareta. */
 public class CeleritaToolsGameTest {
+	/** Posicao absoluta que o callback de protecao do teste veta. Null fora do teste da enxada. */
+	private static volatile BlockPos deniedPos = null;
+
+	static {
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			BlockPos denied = deniedPos;
+			return denied != null && denied.equals(hit.getBlockPos()) ? InteractionResult.FAIL : InteractionResult.PASS;
+		});
+	}
+
 	private static ItemStack fused(Item item) {
 		ItemStack stack = new ItemStack(item);
 		stack.set(ModComponents.FUSION, new Fusion(OreType.CELERITA));
@@ -251,6 +263,22 @@ public class CeleritaToolsGameTest {
 		for (int x = 1; x <= 3; x++) {
 			helper.assertBlockPresent(Blocks.FARMLAND, new BlockPos(x, 1, 2));
 		}
+		helper.succeed();
+	}
+
+	/** Um mod de protecao veta um bloco da area pelo UseBlockCallback: so esse bloco fica sem arar. */
+	@GameTest
+	public void enxadaRespeitaProtecaoDeTerreno(GameTestHelper helper) {
+		dirtPatch(helper);
+		ServerPlayer p = player(helper, fused(Items.DIAMOND_HOE));
+		deniedPos = helper.absolutePos(new BlockPos(3, 1, 3));
+		try {
+			till(helper, p, new BlockPos(2, 1, 2));
+		} finally {
+			deniedPos = null;
+		}
+		helper.assertBlockPresent(Blocks.DIRT, new BlockPos(3, 1, 3));
+		helper.assertTrue(countFarmland(helper) == 8, "devia arar 8, arou " + countFarmland(helper));
 		helper.succeed();
 	}
 

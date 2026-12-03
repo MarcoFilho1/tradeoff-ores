@@ -28,6 +28,7 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 @Mixin(EquipmentLayerRenderer.class)
 abstract class EquipmentLayerRendererMixin {
 	@Inject(
+			require = 0,
 			method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;"
 					+ "Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;"
 					+ "Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;"

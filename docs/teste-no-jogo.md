@@ -16,22 +16,23 @@ ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é
 
 ### 1. Minério da Celerita
 
-1. Mude para o modo sobrevivência e vá para baixo de Y 0. Use `/tp @s ~ -30 ~` se precisar.
+1. Mude para o modo sobrevivência e vá para baixo de Y 0. Se precisar, use `/tp @s ~ -30 ~`.
 2. Explore cavernas e anote a hora de início.
-3. Procure blocos de tufo ou deepslate com cristais âmbar. As veias têm 3 blocos.
-4. Se não achar nenhum, execute `/locate feature tradeoff_ores:ore_celerita`.
-5. Anote quantos blocos de minério você achou por hora de exploração.
-6. Quebre um bloco com picareta de diamante. Confirme que cai 1 celerita bruta.
-7. Se você usar picareta de ferro, confirme que o bloco não solta nada.
-8. Funda a celerita bruta no forno. Confirme que sai 1 fragmento de celerita.
-9. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
-10. Confirme que os nomes aparecem em português e em inglês.
+3. Procure blocos de tufo ou deepslate com cristais âmbar. As veias têm de 1 a 3 blocos.
+4. Para confirmar que a geração funciona, fique em cima de deepslate e execute `/place feature tradeoff_ores:ore_celerita ~ ~ ~`. Confirme que aparece minério.
+5. Para achar veias naturais, explore cavernas abaixo de Y 0 no modo espectador. O comando `/locate` não acha veias.
+6. Anote quantos blocos de minério você achou por hora de exploração.
+7. Quebre um bloco com picareta de diamante. Confirme que cai 1 celerita bruta.
+8. Se você usar picareta de ferro, confirme que o bloco não solta nada.
+9. Funda a celerita bruta no forno. Confirme que sai 1 fragmento de celerita.
+10. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
+11. Confirme que os nomes aparecem em português e em inglês.
 
-Nota: a frequência das veias não foi ajustada (3 blocos por veia, 2 veias por parte do mundo, de Y −64 a 0). Diga se achou minério demais ou de menos.
+Nota: a frequência das veias não foi ajustada (veias de 1 a 3 blocos, 2 veias por parte do mundo, de Y −64 a 0). Diga se achou minério demais ou de menos.
 
 ### 2. Fusão de cada peça e cada ferramenta
 
-Use o modo criativo para pegar as peças base e os lingotes. Use `/give @s tradeoff_ores:celerita_ingot 64`, se o item não aparecer na aba de criativo.
+Use o modo criativo para pegar as peças base e os lingotes. Se o item não aparecer na aba de criativo, use `/give @s tradeoff_ores:celerita_ingot 64`.
 
 Lingotes por peça: peitoral 4, calça 3, capacete 2, botas 2, picareta 3, machado 3, espada 2, enxada 2, pá 1.
 
@@ -63,13 +64,15 @@ Depois confirme estes casos:
 1. Sem nenhuma peça vestida, execute `/attribute @s minecraft:block_break_speed get` e `/attribute @s minecraft:movement_speed get`. Anote os dois valores.
 2. Vista uma peça fundida de cada vez.
 3. Execute os dois comandos de novo.
-4. Compare com a dica. Exemplo: o peitoral de netherite deve dar block_break_speed 1,28 e movement_speed igual a 93% do valor anotado.
+4. Compare com a dica. Exemplo, só para o peitoral de netherite: block_break_speed 1,28 e movement_speed igual a 93% do valor anotado. Peças de ferro, peças de diamante e o conjunto completo dão outros números (o conjunto completo dá 80% da velocidade base). Use sempre o número da dica da peça.
 5. Repita com peças de ferro (50%) e de diamante (80%). O benefício muda com a base. O custo de movimento fica igual.
 6. Se um número não bater com a dica, anote a peça, a base, o valor da dica e o valor do comando.
 7. Tire a peça e confirme que os valores voltam ao padrão.
 8. Mude para o modo sobrevivência, morra com o peitoral no inventário e renasça. Vista o peitoral e confirme os mesmos valores, sem velocidade acumulada.
 
 ### 5. Embalo de mineração
+
+Use o modo sobrevivência. No modo criativo a durabilidade não cai.
 
 1. Vista as 4 peças de celerita (de qualquer base). Se você não vestir as 4, o embalo não existe.
 2. Quebre blocos de pedra em fila, um depois do outro.
@@ -80,12 +83,12 @@ Depois confirme estes casos:
 
 ### 6. Comportamento de cada ferramenta
 
-Teste cada ferramenta nas três bases quando possível.
+Use o modo sobrevivência, porque no modo criativo a durabilidade não cai. Teste cada ferramenta nas três bases quando possível.
 
 Picareta
 1. Quebre pedra. Confirme que cava mais rápido (+20% ferro, +32% diamante, +40% netherite).
 2. Confirme que a durabilidade cai 2× mais rápido que a de uma picareta comum.
-3. Bata em um mob. Confirme que o dano de ataque também sobe ou desce com o fator ×2 (veja a dica).
+3. Bata em um mob. Confirme que cada golpe gasta 4 de durabilidade (no jogo comum são 2 por golpe, vezes 2).
 
 Machado
 1. Plante uma árvore de carvalho e corte o tronco por baixo, em pé. Confirme que o machado derruba os troncos acima, até 4 (ferro), 6 (diamante) ou 8 (netherite), contando o tronco cortado.
@@ -97,15 +100,15 @@ Machado
 7. Confirme que o machado derruba só troncos do mesmo bloco, e só para cima. Galhos laterais ficam.
 
 Pá
-1. Cave terra com a pá. Confirme que o bloco de cima também quebra, se a pá for a ferramenta certa para ele.
-2. Cave areia sobre um bloco de pedra. Confirme que a pedra não quebra com a pá.
+1. Cave um bloco de terra que tem outro bloco de terra em cima. Confirme que o bloco de cima também quebra, porque a pá é a ferramenta certa para ele.
+2. Cave um bloco de terra que tem um bloco de pedra em cima. Confirme que a pedra não quebra, porque a pá não é a ferramenta certa para ela.
 3. Confirme que a pá cava 20% mais devagar (veja a dica).
 
 Enxada
 1. Use a enxada de ferro em grama. Confirme que ela ara uma linha de 3 blocos.
 2. Use a enxada de diamante ou de netherite. Confirme que ela ara uma área de 3×3.
 3. Confirme que cada bloco arado gasta durabilidade ×3.
-4. Bata em um mob. Confirme o fator ×3 no dano de ataque (veja a dica).
+4. Bata em um mob. Confirme que cada golpe gasta 6 de durabilidade (no jogo comum são 2 por golpe, vezes 3).
 
 Espada
 1. Bata em um mob. Confirme que a espada ataca mais rápido e dá 1 de dano a menos, como a dica diz.

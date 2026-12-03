@@ -6,7 +6,7 @@ Status: test build 0.1.0 (Plan 1). Only one ore exists: **Celerita** (Celerite, 
 
 ## What Celerita does
 
-- Ore: deepslate/tuff veins below Y 0. Needs a diamond pickaxe. Drops raw celerita. Smelt it to a shard, then craft 4 shards into 1 ingot.
+- Ore: deepslate/tuff veins below Y 0. Needs a diamond pickaxe. Drops raw celerita. Smelt it to a fragment, then craft 4 fragments into 1 ingot.
 - Fusion: put iron, diamond or netherite armor or a tool with ingots at the smithing table. No smithing template is needed.
 - Armor: faster block breaking, slower movement. The full set adds mining momentum (+4% per block, up to +20%).
 - Tools: pickaxe, axe, shovel, hoe and sword each get a benefit and a cost. Iron gives 50% of the benefit, diamond 80%, netherite 100%. The cost is always 100%.
@@ -33,12 +33,12 @@ See [docs/teste-no-jogo.md](docs/teste-no-jogo.md) (Portuguese).
 - Axe: fells only logs of the same block, going upward, at most 4/6/8 logs (iron/diamond/netherite) including the cut log. It works only if the logs touch natural leaves. Crouching disables it. Known limit: cutting a wall log that touches a trunk diagonally can still fell that tree.
 - Shovel: also breaks the block above, if the shovel is the correct tool for it.
 - Hoe: a line of 3 (iron) or 3x3 (diamond, netherite). Each tilled block costs durability x3.
-- The pickaxe (x2) and hoe (x3) factors also apply to attack damage.
+- The pickaxe (x2) and hoe (x3) factors also apply to the durability lost per hit on a mob (4 and 6, against 2 in vanilla). They do not change attack damage.
 - Mining momentum counts only blocks with hardness above 0.
 - Armor plates have no drop shadow (cutout render type). The owner may decide on this.
 - The vanilla item definitions (`assets/minecraft/items`) are overridden for the 15 fusable tools.
 - License: provisional, All Rights Reserved.
-- Worldgen is untuned: veins of size 3, 2 per chunk, Y -64 to 0, in deepslate and tuff.
+- Worldgen is untuned: veins of up to 3 blocks, 2 per chunk, Y -64 to 0, in deepslate and tuff.
 
 ## Development
 

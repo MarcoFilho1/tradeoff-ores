@@ -16,6 +16,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -48,6 +49,7 @@ public final class MiningMomentum {
 			entry.tracker().onBreak(tick);
 			setModifier(serverPlayer, entry.tracker().bonus(tick));
 		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> ENTRIES.clear());
 		ServerTickEvents.END_SERVER_TICK.register(MiningMomentum::tick);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> reset(handler.getPlayer()));
 		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> reset(oldPlayer));
@@ -55,9 +57,8 @@ public final class MiningMomentum {
 
 	/** Apaga o rastreador e o modificador do jogador. */
 	public static void reset(ServerPlayer player) {
-		if (ENTRIES.remove(player.getUUID()) != null) {
-			setModifier(player, 0.0);
-		}
+		ENTRIES.remove(player.getUUID());
+		setModifier(player, 0.0);
 	}
 
 	private static void tick(MinecraftServer server) {

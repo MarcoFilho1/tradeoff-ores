@@ -18,8 +18,10 @@ import io.github.marcofilho1.tradeoffores.fusion.FusionTargets;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -31,6 +33,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 
 /**
  * Comportamentos das ferramentas da Celerita que nao sao atributos:
@@ -42,6 +45,13 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
  * </ul>
  * Agachado, cada uma age so no bloco alvo. Os blocos extras passam por
  * {@code ServerPlayerGameMode.destroyBlock}: drops, estatisticas, eventos e protecoes valem.
+ *
+ * <p>Ordem de processamento: o {@code PlayerBlockBreakEvents.AFTER} da Fabric dispara dentro de
+ * {@code Block.destroy}, antes do {@code mineBlock}/{@code playerDestroy} do bloco original. Por isso os
+ * blocos extras sao tratados antes da durabilidade e dos drops do primeiro bloco. E proposital e
+ * foi conferido contra duplicacao de drops (BUSY impede reentrada; cada bloco sai uma vez).
+ * Cada posicao extra tambem passa por {@code mayInteract} e {@code mayUseItemAt}; na enxada,
+ * tambem pelo {@link UseBlockCallback} (mods de protecao de terreno).
  */
 public final class CeleritaToolBehaviors {
 	/** Exaustao (fome) por tronco extra derrubado. */
@@ -103,7 +113,7 @@ public final class CeleritaToolBehaviors {
 			if (!toolStillInHand(player, tool)) {
 				return;
 			}
-			if (level.getBlockState(pos).is(log) && breakExtra(level, player, tool, pos)) {
+			if (level.getBlockState(pos).is(log) && breakExtra(level, player, tool, pos, Direction.UP)) {
 				player.causeFoodExhaustion(EXHAUSTION_PER_EXTRA_LOG);
 			}
 		}
@@ -111,7 +121,7 @@ public final class CeleritaToolBehaviors {
 
 	private static void breakAbove(Level level, ServerPlayer player, ItemStack tool, BlockPos pos) {
 		if (toolStillInHand(player, tool)) {
-			breakExtra(level, player, tool, pos.above());
+			breakExtra(level, player, tool, pos.above(), Direction.UP);
 		}
 	}
 
@@ -119,7 +129,10 @@ public final class CeleritaToolBehaviors {
 	 * Quebra um bloco extra pelo caminho normal do jogador, se ele nao e ar, nao e inquebravel e a
 	 * ferramenta e a certa para ter o drop.
 	 */
-	private static boolean breakExtra(Level level, ServerPlayer player, ItemStack tool, BlockPos pos) {
+	private static boolean breakExtra(Level level, ServerPlayer player, ItemStack tool, BlockPos pos, Direction face) {
+		if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, face, tool)) {
+			return false;
+		}
 		BlockState state = level.getBlockState(pos);
 		if (state.isAir() || state.getDestroySpeed(level, pos) < 0.0f || !tool.isCorrectToolForDrops(state)) {
 			return false;
@@ -161,6 +174,13 @@ public final class CeleritaToolBehaviors {
 				}
 				BlockPos pos = toBlockPos(area.get(i));
 				BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), context.getClickedFace(), pos, false);
+				if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), tool)) {
+					continue;
+				}
+				// Mods de protecao de terreno vetam pelo UseBlockCallback.
+				if (UseBlockCallback.EVENT.invoker().interact(player, level, context.getHand(), hit) != InteractionResult.PASS) {
+					continue;
+				}
 				hoe.useOn(new UseOnContext(level, player, context.getHand(), tool, hit));
 			}
 		} finally {

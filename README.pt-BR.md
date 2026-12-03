@@ -33,12 +33,12 @@ Veja [docs/teste-no-jogo.md](docs/teste-no-jogo.md).
 - Machado: derruba só troncos do mesmo bloco, para cima, no máximo 4/6/8 troncos (ferro/diamante/netherite), contando o tronco cortado. Só funciona se os troncos tocam folhas naturais. Agachar desliga o efeito. Limite conhecido: cortar um tronco de parede que toca um tronco de árvore na diagonal ainda pode derrubar essa árvore.
 - Pá: quebra também o bloco de cima, se a pá for a ferramenta certa para ele.
 - Enxada: linha de 3 blocos (ferro) ou 3×3 (diamante e netherite). Cada bloco arado gasta durabilidade ×3.
-- Os fatores da picareta (×2) e da enxada (×3) valem também para o dano de ataque.
+- Os fatores da picareta (×2) e da enxada (×3) valem também para a durabilidade gasta por golpe em um mob (4 e 6, contra 2 no jogo comum). Eles não mudam o dano de ataque.
 - O embalo de mineração conta só blocos com dureza maior que 0.
 - As placas da armadura não têm sombra (renderização cutout). O dono pode decidir sobre isso.
 - As definições de item do jogo (`assets/minecraft/items`) são substituídas para as 15 ferramentas que aceitam fusão.
 - Licença provisória: todos os direitos reservados.
-- A geração do mundo não foi ajustada: veias de tamanho 3, 2 por parte do mundo, Y −64 a 0, no deepslate e no tufo.
+- A geração do mundo não foi ajustada: veias de até 3 blocos, 2 por parte do mundo, Y −64 a 0, no deepslate e no tufo.
 
 ## Desenvolvimento
 
