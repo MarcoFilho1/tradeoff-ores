@@ -12,6 +12,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.level.GameType;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
@@ -55,7 +56,9 @@ public final class SetPerks {
 	/** Com o conjunto da Vitalita, vida abaixo de 4 coracoes e recarga livre: Regeneracao I. */
 	public static void vitalitaCheck(ServerPlayer player, long now) {
 		// Antes de tryUse: morto, criativo ou espectador nao gasta a recarga.
-		if (!player.isAlive() || player.isCreative() || player.isSpectator()
+		// Le o modo do ServerPlayerGameMode (o que o servidor guarda); o jogador de teste devolve CREATIVE em gameMode().
+		GameType mode = player.gameMode.getGameModeForPlayer();
+		if (player.isDeadOrDying() || mode == GameType.CREATIVE || mode == GameType.SPECTATOR
 				|| PlayerEffectState.fullSet(player).orElse(null) != OreType.VITALITA
 				|| player.getHealth() >= VITALITA_HEALTH_LIMIT
 				|| !PlayerEffectState.vitalitaCooldown(player).tryUse(now)) {

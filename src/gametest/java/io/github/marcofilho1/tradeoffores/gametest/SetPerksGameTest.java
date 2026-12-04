@@ -104,7 +104,7 @@ public class SetPerksGameTest {
 	public void vitalitaNaoRegeneraMorto(GameTestHelper helper) {
 		ServerPlayer p = wearing(helper, OreType.VITALITA);
 		p.setHealth(0.0f);
-		helper.assertFalse(p.isAlive(), "devia estar morto");
+		helper.assertTrue(p.isDeadOrDying(), "devia estar morto");
 		SetPerks.vitalitaCheck(p, 1000);
 		helper.assertFalse(p.hasEffect(MobEffects.REGENERATION), "morto nao ganha efeito");
 		helper.succeed();
