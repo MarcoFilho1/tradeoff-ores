@@ -50,8 +50,28 @@ public final class EquipmentEffects {
 				recompute(player);
 			}
 		});
-		ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> recompute(newPlayer));
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> recompute(handler.getPlayer()));
+		ServerPlayerEvents.AFTER_RESPAWN.register(EquipmentEffects::onRespawn);
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> onJoin(handler.getPlayer()));
+	}
+
+	/**
+	 * Ao entrar, o jogo ja leu a vida salva sem os modificadores (temporarios) e cortou no maximo
+	 * comum. Depois de refazer os modificadores, devolve a vida salva.
+	 */
+	public static void onJoin(ServerPlayer player) {
+		recompute(player);
+		PlayerEffectState.restoreLoadedHealth(player);
+	}
+
+	/**
+	 * Voltando vivo do End, restoreFrom copia a vida antes dos modificadores voltarem e corta no
+	 * maximo comum. Depois de refazer os modificadores, copia a vida de novo.
+	 */
+	public static void onRespawn(ServerPlayer oldPlayer, ServerPlayer newPlayer, boolean alive) {
+		recompute(newPlayer);
+		if (alive) {
+			newPlayer.setHealth(oldPlayer.getHealth());
+		}
 	}
 
 	/**

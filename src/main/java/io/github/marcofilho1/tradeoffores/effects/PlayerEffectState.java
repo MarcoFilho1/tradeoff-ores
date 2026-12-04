@@ -24,12 +24,20 @@ public final class PlayerEffectState {
 	private static final Entry EMPTY = new Entry(Map.of(), Optional.empty());
 	// Escrito na thread do servidor; o cliente do mundo local so chega ate o teste de isClientSide.
 	private static final Map<UUID, Entry> ENTRIES = new ConcurrentHashMap<>();
+	/** Vida salva maior que a vida carregada: o jogo cortou ao maximo sem os modificadores (temporarios). */
+	private static final Map<UUID, Float> LOADED_HEALTH = new ConcurrentHashMap<>();
 
 	private PlayerEffectState() {}
 
 	public static void init() {
-		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ENTRIES.remove(handler.getPlayer().getUUID()));
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> ENTRIES.clear());
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			ENTRIES.remove(handler.getPlayer().getUUID());
+			LOADED_HEALTH.remove(handler.getPlayer().getUUID());
+		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			ENTRIES.clear();
+			LOADED_HEALTH.clear();
+		});
 	}
 
 	/** Valor do efeito especial (ex.: {@code SpecialSpec.EXHAUSTION}); 0 sem efeito. */
@@ -47,6 +55,19 @@ public final class PlayerEffectState {
 			ENTRIES.remove(player.getUUID());
 		} else {
 			ENTRIES.put(player.getUUID(), new Entry(Map.copyOf(specials), fullSet));
+		}
+	}
+
+	/** Chamado ao carregar o jogador quando a vida salva passou do maximo de entao. */
+	public static void stashLoadedHealth(ServerPlayer player, float savedHealth) {
+		LOADED_HEALTH.put(player.getUUID(), savedHealth);
+	}
+
+	/** Devolve a vida salva, uma vez, depois que os modificadores voltaram; setHealth nao passa do maximo. */
+	static void restoreLoadedHealth(ServerPlayer player) {
+		Float saved = LOADED_HEALTH.remove(player.getUUID());
+		if (saved != null && saved > player.getHealth()) {
+			player.setHealth(saved);
 		}
 	}
 

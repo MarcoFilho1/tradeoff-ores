@@ -1,14 +1,17 @@
 package io.github.marcofilho1.tradeoffores.gametest;
 
 import io.github.marcofilho1.tradeoffores.core.OreType;
+import io.github.marcofilho1.tradeoffores.effects.EquipmentEffects;
 import io.github.marcofilho1.tradeoffores.fusion.Fusion;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -18,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -92,6 +96,40 @@ public class OreEffectsGameTest {
 		near(helper, p.getMaxHealth(), 28.0 - 8.0 * 0.35, "vida maxima sem o peitoral");
 		near(helper, p.getHealth(), p.getMaxHealth(), "vida");
 		helper.assertTrue(p.isAlive(), "jogador devia estar vivo");
+		helper.succeed();
+	}
+
+	/** Sair e entrar: salva o jogador e carrega num jogador novo, como o jogo faz antes do JOIN. */
+	@GameTest
+	public void vidaExtraVoltaDepoisDeSairEEntrar(GameTestHelper helper) {
+		ServerPlayer p = player(helper);
+		wear(p, NETHERITE_SET, OreType.VITALITA);
+		p.setHealth(p.getMaxHealth());
+		var registries = helper.getLevel().registryAccess();
+		TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+		p.saveWithoutId(out);
+		CompoundTag saved = out.buildResult();
+		saved.remove("UUID");
+		ServerPlayer back = player(helper);
+		back.load(TagValueInput.create(ProblemReporter.DISCARDING, registries, saved));
+		// O jogo le a vida antes dos modificadores (temporarios) e corta no maximo comum.
+		near(helper, back.getHealth(), 20.0, "vida logo depois de carregar");
+		EquipmentEffects.onJoin(back);
+		near(helper, back.getMaxHealth(), 28.0, "vida maxima depois do JOIN");
+		near(helper, back.getHealth(), 28.0, "vida depois do JOIN");
+		helper.succeed();
+	}
+
+	/** Sair do End: o jogo recria o jogador vivo (keepEverything) e dispara AFTER_RESPAWN. */
+	@GameTest
+	public void vidaExtraVoltaAoSairDoEnd(GameTestHelper helper) {
+		ServerPlayer p = player(helper);
+		wear(p, NETHERITE_SET, OreType.VITALITA);
+		p.setHealth(p.getMaxHealth());
+		ServerPlayer back = helper.getLevel().getServer().getPlayerList()
+				.respawn(p, true, Entity.RemovalReason.CHANGED_DIMENSION);
+		near(helper, back.getMaxHealth(), 28.0, "vida maxima depois de sair do End");
+		near(helper, back.getHealth(), 28.0, "vida depois de sair do End");
 		helper.succeed();
 	}
 
