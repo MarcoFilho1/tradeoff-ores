@@ -86,6 +86,7 @@ public final class EquipmentEffects {
 			MiningMomentum.reset(player);
 		}
 		PlayerEffectState.set(player, EffectMath.armorSpecials(worn), fullSet);
+		SetPerks.apply(player, PlayerEffectState.fullSet(player));
 
 		Map<Identifier, Wanted> wanted = new HashMap<>();
 		collect(wanted, "armor", EffectMath.armorModifiers(worn));

@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+import io.github.marcofilho1.tradeoffores.core.CooldownTracker;
 import io.github.marcofilho1.tradeoffores.core.OreType;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -26,6 +27,8 @@ public final class PlayerEffectState {
 	private static final Map<UUID, Entry> ENTRIES = new ConcurrentHashMap<>();
 	/** Vida salva maior que a vida carregada: o jogo cortou ao maximo sem os modificadores (temporarios). */
 	private static final Map<UUID, Float> LOADED_HEALTH = new ConcurrentHashMap<>();
+	/** Recarga da regeneracao do conjunto da Vitalita, uma por jogador. */
+	private static final Map<UUID, CooldownTracker> VITALITA_COOLDOWNS = new ConcurrentHashMap<>();
 
 	private PlayerEffectState() {}
 
@@ -33,10 +36,12 @@ public final class PlayerEffectState {
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
 			ENTRIES.remove(handler.getPlayer().getUUID());
 			LOADED_HEALTH.remove(handler.getPlayer().getUUID());
+			VITALITA_COOLDOWNS.remove(handler.getPlayer().getUUID());
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			ENTRIES.clear();
 			LOADED_HEALTH.clear();
+			VITALITA_COOLDOWNS.clear();
 		});
 	}
 
@@ -56,6 +61,11 @@ public final class PlayerEffectState {
 		} else {
 			ENTRIES.put(player.getUUID(), new Entry(Map.copyOf(specials), fullSet));
 		}
+	}
+
+	/** Recarga da regeneracao da Vitalita; criada no primeiro uso. */
+	static CooldownTracker vitalitaCooldown(ServerPlayer player) {
+		return VITALITA_COOLDOWNS.computeIfAbsent(player.getUUID(), id -> new CooldownTracker(SetPerks.VITALITA_COOLDOWN_TICKS));
 	}
 
 	/** Chamado ao carregar o jogador quando a vida salva passou do maximo de entao. */
