@@ -1,0 +1,42 @@
+package io.github.marcofilho1.tradeoffores;
+
+import io.github.marcofilho1.tradeoffores.effects.EquipmentEffects;
+import io.github.marcofilho1.tradeoffores.effects.MiningMomentum;
+import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
+import io.github.marcofilho1.tradeoffores.fusion.ModRecipes;
+import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
+import io.github.marcofilho1.tradeoffores.registry.ModItems;
+import io.github.marcofilho1.tradeoffores.tools.CeleritaToolBehaviors;
+import io.github.marcofilho1.tradeoffores.worldgen.ModOreFeatures;
+
+import net.minecraft.resources.Identifier;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+
+import net.minecraft.world.item.CreativeModeTabs;
+
+public class TradeoffOres implements ModInitializer {
+	public static final String MOD_ID = "tradeoff_ores";
+
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+
+	@Override
+	public void onInitialize() {
+		ModBlocks.init();
+		ModItems.init();
+		ModComponents.init();
+		ModRecipes.init();
+		ModOreFeatures.init();
+		EquipmentEffects.init();
+		MiningMomentum.init();
+		CeleritaToolBehaviors.init();
+
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output ->
+				ModItems.all().forEach(output::accept));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output ->
+				ModBlocks.oreBlocks().values().forEach(output::accept));
+	}
+}

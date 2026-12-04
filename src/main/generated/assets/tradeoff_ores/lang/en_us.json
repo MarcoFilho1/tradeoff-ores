@@ -1,0 +1,19 @@
+{
+  "block.tradeoff_ores.celerita_ore": "Celerite ore",
+  "item.tradeoff_ores.celerita_fragment": "Celerite fragment",
+  "item.tradeoff_ores.celerita_ingot": "Celerite ingot",
+  "item.tradeoff_ores.raw_celerita": "Raw celerite",
+  "tradeoff_ores.ore.celerita": "Celerite",
+  "tradeoff_ores.tooltip.attr.attack_damage": "%s damage",
+  "tradeoff_ores.tooltip.attr.attack_speed": "%s attack speed",
+  "tradeoff_ores.tooltip.attr.block_break_speed": "%s mining speed",
+  "tradeoff_ores.tooltip.attr.movement_speed": "%s movement speed",
+  "tradeoff_ores.tooltip.celerita.axe_benefit": "Fells up to %s logs at once",
+  "tradeoff_ores.tooltip.celerita.axe_cost": "Each extra log costs durability and hunger",
+  "tradeoff_ores.tooltip.celerita.hoe_area": "Tills a 3×3 area",
+  "tradeoff_ores.tooltip.celerita.hoe_line": "Tills a line of 3 blocks",
+  "tradeoff_ores.tooltip.celerita.shovel_benefit": "Also breaks the block above",
+  "tradeoff_ores.tooltip.durability": "Uses ×%s durability",
+  "tradeoff_ores.tooltip.set.celerita": "Full set: mining momentum (+4% per block, up to +20%)",
+  "tradeoff_ores.tooltip.strength": "Base strength: %s"
+}

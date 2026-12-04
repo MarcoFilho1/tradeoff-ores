@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_celerita": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tradeoff_ores:raw_celerita"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tradeoff_ores:celerita_fragment_from_smelting_raw_celerita"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_celerita"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tradeoff_ores:celerita_fragment_from_smelting_raw_celerita"
+    ]
+  }
+}

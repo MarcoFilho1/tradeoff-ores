@@ -1,0 +1,28 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_sword"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/celerita_sword"
+            }
+          ]
+        },
+        "when": "celerita"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/iron_sword"
+    },
+    "property": "tradeoff_ores:fused_ore"
+  }
+}
