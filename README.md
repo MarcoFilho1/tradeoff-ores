@@ -37,7 +37,7 @@ See [docs/teste-no-jogo.md](docs/teste-no-jogo.md) (Portuguese).
 - Mining momentum counts only blocks with hardness above 0.
 - Armor plates have no drop shadow (cutout render type). The owner may decide on this.
 - The vanilla item definitions (`assets/minecraft/items`) are overridden for the 15 fusable tools.
-- License: provisional, All Rights Reserved.
+- License: MIT (see LICENSE).
 - Worldgen is untuned: veins of up to 3 blocks, 2 per chunk, Y -64 to 0, in deepslate and tuff.
 
 ## Development

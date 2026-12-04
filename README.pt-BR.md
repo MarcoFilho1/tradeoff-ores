@@ -37,7 +37,7 @@ Veja [docs/teste-no-jogo.md](docs/teste-no-jogo.md).
 - O embalo de mineração conta só blocos com dureza maior que 0.
 - As placas da armadura não têm sombra (renderização cutout). O dono pode decidir sobre isso.
 - As definições de item do jogo (`assets/minecraft/items`) são substituídas para as 15 ferramentas que aceitam fusão.
-- Licença provisória: todos os direitos reservados.
+- Licença: MIT (veja o arquivo LICENSE).
 - A geração do mundo não foi ajustada: veias de até 3 blocos, 2 por parte do mundo, Y −64 a 0, no deepslate e no tufo.
 
 ## Desenvolvimento
