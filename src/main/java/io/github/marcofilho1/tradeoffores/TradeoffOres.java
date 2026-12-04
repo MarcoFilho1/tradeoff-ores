@@ -2,6 +2,7 @@ package io.github.marcofilho1.tradeoffores;
 
 import io.github.marcofilho1.tradeoffores.effects.EquipmentEffects;
 import io.github.marcofilho1.tradeoffores.effects.MiningMomentum;
+import io.github.marcofilho1.tradeoffores.effects.PlayerEffectState;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 import io.github.marcofilho1.tradeoffores.fusion.ModRecipes;
 import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
@@ -30,6 +31,7 @@ public class TradeoffOres implements ModInitializer {
 		ModComponents.init();
 		ModRecipes.init();
 		ModOreFeatures.init();
+		PlayerEffectState.init();
 		EquipmentEffects.init();
 		MiningMomentum.init();
 		CeleritaToolBehaviors.init();

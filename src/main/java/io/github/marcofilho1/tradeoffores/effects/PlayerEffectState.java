@@ -1,0 +1,59 @@
+package io.github.marcofilho1.tradeoffores.effects;
+
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+import io.github.marcofilho1.tradeoffores.core.OreType;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+
+/**
+ * Efeitos especiais da armadura (os que nao sao atributo) e o conjunto completo de cada jogador.
+ * {@link EquipmentEffects#recompute} preenche; mixins e comportamentos leem. Fica so no servidor:
+ * no cliente as leituras dao 0 e vazio, mesmo no mundo de um jogador, onde o UUID e o mesmo.
+ */
+public final class PlayerEffectState {
+	private record Entry(Map<String, Double> specials, Optional<OreType> fullSet) {}
+
+	private static final Entry EMPTY = new Entry(Map.of(), Optional.empty());
+	// Escrito na thread do servidor; o cliente do mundo local so chega ate o teste de isClientSide.
+	private static final Map<UUID, Entry> ENTRIES = new ConcurrentHashMap<>();
+
+	private PlayerEffectState() {}
+
+	public static void init() {
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ENTRIES.remove(handler.getPlayer().getUUID()));
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> ENTRIES.clear());
+	}
+
+	/** Valor do efeito especial (ex.: {@code SpecialSpec.EXHAUSTION}); 0 sem efeito. */
+	public static double special(Player player, String key) {
+		return entry(player).specials().getOrDefault(key, 0.0);
+	}
+
+	/** Minerio do conjunto completo de armadura fundida que o jogador veste, se houver. */
+	public static Optional<OreType> fullSet(Player player) {
+		return entry(player).fullSet();
+	}
+
+	static void set(ServerPlayer player, Map<String, Double> specials, Optional<OreType> fullSet) {
+		if (specials.isEmpty() && fullSet.isEmpty()) {
+			ENTRIES.remove(player.getUUID());
+		} else {
+			ENTRIES.put(player.getUUID(), new Entry(Map.copyOf(specials), fullSet));
+		}
+	}
+
+	private static Entry entry(Player player) {
+		if (player.level().isClientSide()) {
+			return EMPTY;
+		}
+		return ENTRIES.getOrDefault(player.getUUID(), EMPTY);
+	}
+}

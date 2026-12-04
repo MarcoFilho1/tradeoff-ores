@@ -1,6 +1,7 @@
 package io.github.marcofilho1.tradeoffores.effects;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -18,8 +19,11 @@ import io.github.marcofilho1.tradeoffores.fusion.Fusion;
 import io.github.marcofilho1.tradeoffores.fusion.FusionTargets;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 
+import net.minecraft.core.Holder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +37,10 @@ public final class EquipmentEffects {
 	private static final String NAMESPACE_PREFIX = "tradeoff_ores:";
 	private static final EquipmentSlot[] ARMOR_SLOTS =
 			{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+	/** Atributos que algum perfil usa; os perfis sao fixos, entao a lista e feita uma vez. */
+	private static final Set<String> USED_ATTRIBUTE_IDS = usedAttributeIds();
+
+	private record Wanted(Holder<Attribute> attribute, AttributeModifier modifier) {}
 
 	private EquipmentEffects() {}
 
@@ -46,20 +54,35 @@ public final class EquipmentEffects {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> recompute(handler.getPlayer()));
 	}
 
-	/** Remove todos os modificadores do mod e aplica os que o equipamento atual pede. */
+	/**
+	 * Compara o que o equipamento atual pede com o que o jogador tem: tira so os modificadores do
+	 * mod que sairam e poe ou atualiza os outros. Assim um modificador que continua (ex.: vida extra
+	 * da Vitalita) nunca sai, e trocar o item da mao nao mexe na armadura.
+	 */
 	public static void recompute(ServerPlayer player) {
-		clear(player);
-		if (activeFullSet(player).orElse(null) != OreType.CELERITA) {
+		List<WornPiece> worn = wornPieces(player);
+		Optional<OreType> fullSet = EffectMath.fullSet(worn);
+		if (fullSet.orElse(null) != OreType.CELERITA) {
 			MiningMomentum.reset(player);
 		}
-		apply(player, "armor", EffectMath.armorModifiers(wornPieces(player)));
+		PlayerEffectState.set(player, EffectMath.armorSpecials(worn), fullSet);
+
+		Map<Identifier, Wanted> wanted = new HashMap<>();
+		collect(wanted, "armor", EffectMath.armorModifiers(worn));
 		ItemStack hand = player.getItemBySlot(EquipmentSlot.MAINHAND);
 		Optional<Fusion> fusion = fusionOf(hand);
 		if (fusion.isPresent()) {
 			var kind = FusionTargets.toolKind(hand.getItem());
 			var tier = FusionTargets.tier(hand.getItem());
 			if (kind.isPresent() && tier.isPresent()) {
-				apply(player, "tool", EffectMath.toolModifiers(kind.get(), fusion.get().ore(), tier.get()));
+				collect(wanted, "tool", EffectMath.toolModifiers(kind.get(), fusion.get().ore(), tier.get()));
+			}
+		}
+		removeStale(player, wanted);
+		for (Wanted w : wanted.values()) {
+			AttributeInstance instance = player.getAttribute(w.attribute());
+			if (instance != null && !w.modifier().equals(instance.getModifier(w.modifier().id()))) {
+				instance.addOrUpdateTransientModifier(w.modifier());
 			}
 		}
 	}
@@ -90,18 +113,16 @@ public final class EquipmentEffects {
 		return worn;
 	}
 
-	private static void apply(ServerPlayer player, String group, Map<AttrKey, Double> modifiers) {
+	private static void collect(Map<Identifier, Wanted> wanted, String group, Map<AttrKey, Double> modifiers) {
 		modifiers.forEach((key, amount) -> AttributeIds.holder(key.attributeId()).ifPresent(holder -> {
-			AttributeInstance instance = player.getAttribute(holder);
-			if (instance != null) {
-				instance.addOrUpdateTransientModifier(new AttributeModifier(
-						AttributeIds.modifierId(group, key.attributeId(), key.op()), amount, AttributeIds.operation(key.op())));
-			}
+			Identifier id = AttributeIds.modifierId(group, key.attributeId(), key.op());
+			wanted.put(id, new Wanted(holder, new AttributeModifier(id, amount, AttributeIds.operation(key.op()))));
 		}));
 	}
 
-	private static void clear(ServerPlayer player) {
-		for (String attributeId : usedAttributeIds()) {
+	/** Tira os modificadores do mod que o equipamento atual nao pede mais. */
+	private static void removeStale(ServerPlayer player, Map<Identifier, Wanted> wanted) {
+		for (String attributeId : USED_ATTRIBUTE_IDS) {
 			AttributeIds.holder(attributeId).ifPresent(holder -> {
 				AttributeInstance instance = player.getAttribute(holder);
 				if (instance == null) {
@@ -109,8 +130,9 @@ public final class EquipmentEffects {
 				}
 				for (AttributeModifier modifier : List.copyOf(instance.getModifiers())) {
 					String id = modifier.id().toString();
-					// "set/" guarda o embalo de mineracao; quem cuida dele e MiningMomentum.
-					if (id.startsWith(NAMESPACE_PREFIX) && !id.startsWith(NAMESPACE_PREFIX + AttributeIds.SET_PREFIX)) {
+					// "set/" guarda os beneficios de conjunto; quem cuida deles e MiningMomentum (e os proximos).
+					if (id.startsWith(NAMESPACE_PREFIX) && !id.startsWith(NAMESPACE_PREFIX + AttributeIds.SET_PREFIX)
+							&& !wanted.containsKey(modifier.id())) {
 						instance.removeModifier(modifier.id());
 					}
 				}
@@ -121,12 +143,12 @@ public final class EquipmentEffects {
 	private static Set<String> usedAttributeIds() {
 		Set<String> ids = new LinkedHashSet<>();
 		for (OreType ore : OreType.values()) {
-			OreProfiles.of(ore).ifPresent(p -> collect(p, ids));
+			OreProfiles.of(ore).ifPresent(p -> collectIds(p, ids));
 		}
 		return ids;
 	}
 
-	private static void collect(OreProfile p, Set<String> ids) {
+	private static void collectIds(OreProfile p, Set<String> ids) {
 		p.armorBenefitCap().forEach(s -> ids.add(s.attributeId()));
 		p.armorCostCap().forEach(s -> ids.add(s.attributeId()));
 		p.toolBenefit().values().forEach(l -> l.forEach((AttrSpec s) -> ids.add(s.attributeId())));
