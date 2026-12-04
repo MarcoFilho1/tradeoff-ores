@@ -5,8 +5,7 @@ Porta do algoritmo dos rascunhos aprovados (drawStone, drawOre, drawIngot) e das
 placas incrustadas (PLACAS em .superpowers/brainstorm/*/content/estilos-v8.html):
 camada de placas da armadura (64x32, formato humanoid/humanoid_leggings do jogo) e
 placa pequena na cabeca das ferramentas fundidas.
-Deterministico: a semente e fixa por minerio. Para um novo minerio (Plano 2),
-acrescente uma entrada em ORES.
+Deterministico: a semente e fixa por minerio. Para um novo minerio, acrescente uma entrada em ORES.
 
 Uso: python3 tools/gen_textures.py
 """
@@ -21,6 +20,12 @@ STONES = {
     "tuff": {"pal": ["#4f5049", "#5f6058", "#6e6f66", "#7f8076"], "w": [2, 4, 4, 2]},
     "stone": {"pal": ["#646464", "#747474", "#848484", "#959595"], "w": [2, 4, 4, 2]},
     "deepslate": {"pal": ["#2c2c31", "#38383d", "#444449", "#515157"], "w": [2, 4, 4, 2], "hstreak": True},
+    # pedra com manchas de musgo (Vitalita): pedra comum + aglomerados verdes
+    "mossy": {"pal": ["#646464", "#747474", "#848484", "#959595"], "w": [2, 4, 4, 2],
+              "moss": ["#24521f", "#3f8f3a", "#6cc45a"]},
+    # bloco de espeleotema (Pluminita): marrom-terroso com veios verticais
+    "dripstone": {"pal": ["#6b5240", "#7d6350", "#8f7560", "#a28b75"], "w": [2, 4, 4, 2], "vstreak": True},
+    "calcite": {"pal": ["#cdcdc7", "#dadad4", "#e6e6e1", "#f2f2ee"], "w": [2, 4, 4, 2]},
 }
 
 ORES = [
@@ -28,6 +33,22 @@ ORES = [
     {"id": "celerita", "stone": "tuff", "seed": 1001,
      "pal": ["#7a4100", "#d98c10", "#ffc23d", "#fff1a8"],
      "emblem": ["X..X", ".HX."]},
+    {"id": "brasita", "stone": "stone", "seed": 1002,
+     "pal": ["#5e0b0b", "#b0231b", "#ec4a30", "#ffb08a"],
+     "emblem": [".X..", "XHX."]},  # brasa
+    {"id": "vitalita", "stone": "mossy", "seed": 1003,
+     "pal": ["#8a2350", "#e05f97", "#f59cc0", "#ffe0ec"],
+     "leaf": ["#24521f", "#3f8f3a", "#6cc45a"],
+     "emblem": ["XHHX", ".XX."]},  # coracao
+    {"id": "pluminita", "stone": "dripstone", "seed": 1004,
+     "pal": ["#24527d", "#5aa6e0", "#a8dcff", "#ffffff"],
+     "emblem": [".HX.", "X..X"]},  # seta para cima
+    {"id": "zefirita", "stone": "calcite", "seed": 1005,
+     "pal": ["#0b3f3c", "#e4f7f4", "#ffffff", "#7fe6da"],
+     "emblem": ["XXX.", ".HXX"]},  # duas rajadas de vento
+    {"id": "umbrita", "stone": "deepslate", "seed": 1006,
+     "pal": ["#1a0a30", "#4b1c80", "#8a4fd6", "#e2c8ff"],
+     "emblem": ["XXXX", ".HH."]},  # olho
 ]
 
 
@@ -104,6 +125,19 @@ def draw_stone(img, kind, r):
             if s.get("hstreak") and y % 4 == 1:
                 w = [5, 4, 1, 0]
             img.px(x, y, pick_w(r, s["pal"], w))
+    if s.get("vstreak"):
+        for x in range(16):
+            if x % 4 == 1:
+                for y in range(16):
+                    if r() < 0.7:
+                        img.px(x, y, s["pal"][0] if r() < 0.5 else s["pal"][1])
+    if s.get("moss"):
+        m = s["moss"]
+        for _ in range(5):
+            cx, cy = int(r() * 16), int(r() * 16)
+            for dx, dy in [(0, 0), (1, 0), (0, 1), (-1, 0), (1, 1)]:
+                if r() < 0.75:
+                    img.px(cx + dx, cy + dy, pick_w(r, m, [2, 4, 2]))
 
 
 def draw_crystals(img, pal, r, centers, shape, count):
@@ -363,6 +397,9 @@ def main():
         img = Img()
         draw_stone(img, o["stone"], r)
         draw_ore(img, o["pal"], r)
+        if o.get("leaf"):
+            for (lx, ly), c in zip([(1, 1), (14, 4), (5, 10), (12, 14), (9, 0)], shuffle(r, o["leaf"] + o["leaf"])):
+                img.px(lx, ly, c)
         img.save(os.path.join(TEX, "block", oid + "_ore.png"))
 
         img = Img()

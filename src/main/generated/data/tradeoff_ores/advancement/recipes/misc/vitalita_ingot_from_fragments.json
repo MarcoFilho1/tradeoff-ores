@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tradeoff_ores:vitalita_ingot_from_fragments"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vitalita_fragment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tradeoff_ores:vitalita_fragment"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vitalita_fragment"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tradeoff_ores:vitalita_ingot_from_fragments"
+    ]
+  }
+}

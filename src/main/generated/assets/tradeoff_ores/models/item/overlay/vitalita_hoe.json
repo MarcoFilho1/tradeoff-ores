@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "tradeoff_ores:item/overlay/vitalita_hoe"
+  }
+}

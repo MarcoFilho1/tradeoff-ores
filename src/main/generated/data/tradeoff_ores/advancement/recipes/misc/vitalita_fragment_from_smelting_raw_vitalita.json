@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_vitalita": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tradeoff_ores:raw_vitalita"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tradeoff_ores:vitalita_fragment_from_smelting_raw_vitalita"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_vitalita"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tradeoff_ores:vitalita_fragment_from_smelting_raw_vitalita"
+    ]
+  }
+}

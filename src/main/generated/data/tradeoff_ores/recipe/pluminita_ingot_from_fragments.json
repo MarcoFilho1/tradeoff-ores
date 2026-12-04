@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tradeoff_ores:pluminita_fragment",
+    "tradeoff_ores:pluminita_fragment",
+    "tradeoff_ores:pluminita_fragment",
+    "tradeoff_ores:pluminita_fragment"
+  ],
+  "result": {
+    "id": "tradeoff_ores:pluminita_ingot"
+  }
+}

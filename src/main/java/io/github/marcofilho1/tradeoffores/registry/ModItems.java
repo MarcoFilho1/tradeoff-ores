@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import io.github.marcofilho1.tradeoffores.TradeoffOres;
-import io.github.marcofilho1.tradeoffores.core.OreProfiles;
 import io.github.marcofilho1.tradeoffores.core.OreType;
 
 import net.minecraft.core.Registry;
@@ -15,7 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 
-/** Itens dos minerios (bruto, fragmento, lingote). So registra os tipos que tem perfil. */
+/** Itens dos minerios (bruto, fragmento, lingote). */
 public final class ModItems {
 	private static final Map<OreType, Item> RAW = new EnumMap<>(OreType.class);
 	private static final Map<OreType, Item> FRAGMENT = new EnumMap<>(OreType.class);
@@ -23,9 +22,6 @@ public final class ModItems {
 
 	static {
 		for (OreType ore : OreType.values()) {
-			if (OreProfiles.of(ore).isEmpty()) {
-				continue;
-			}
 			RAW.put(ore, simple("raw_" + ore.id()));
 			FRAGMENT.put(ore, simple(ore.id() + "_fragment"));
 			INGOT.put(ore, simple(ore.id() + "_ingot"));
@@ -58,7 +54,7 @@ public final class ModItems {
 	private static Item get(Map<OreType, Item> map, OreType ore) {
 		Item item = map.get(ore);
 		if (item == null) {
-			throw new IllegalArgumentException("Minerio sem perfil: " + ore);
+			throw new IllegalArgumentException("Minerio sem item: " + ore);
 		}
 		return item;
 	}

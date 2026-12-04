@@ -12,11 +12,91 @@
             },
             {
               "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/umbrita_shovel"
+            }
+          ]
+        },
+        "when": "umbrita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_shovel"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/vitalita_shovel"
+            }
+          ]
+        },
+        "when": "vitalita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_shovel"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/brasita_shovel"
+            }
+          ]
+        },
+        "when": "brasita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_shovel"
+            },
+            {
+              "type": "minecraft:model",
               "model": "tradeoff_ores:item/overlay/celerita_shovel"
             }
           ]
         },
         "when": "celerita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_shovel"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/zefirita_shovel"
+            }
+          ]
+        },
+        "when": "zefirita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_shovel"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/pluminita_shovel"
+            }
+          ]
+        },
+        "when": "pluminita"
       }
     ],
     "fallback": {

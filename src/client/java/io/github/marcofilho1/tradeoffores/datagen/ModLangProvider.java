@@ -11,7 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 
-/** Nomes em pt_br e en_us. Plano 2 acrescenta uma linha por minerio. */
+/** Nomes em pt_br e en_us. Uma entrada por minerio. */
 public class ModLangProvider extends FabricLanguageProvider {
 	private final boolean pt;
 
@@ -26,7 +26,21 @@ public class ModLangProvider extends FabricLanguageProvider {
 			case CELERITA -> pt
 					? new String[] {"Celerita", "Minério de celerita", "Celerita bruta", "Fragmento de celerita", "Lingote de celerita"}
 					: new String[] {"Celerite", "Celerite ore", "Raw celerite", "Celerite fragment", "Celerite ingot"};
-			default -> throw new IllegalStateException("Sem nomes para " + ore);
+			case BRASITA -> pt
+					? new String[] {"Brasita", "Minério de brasita", "Brasita bruta", "Fragmento de brasita", "Lingote de brasita"}
+					: new String[] {"Brasite", "Brasite ore", "Raw brasite", "Brasite fragment", "Brasite ingot"};
+			case VITALITA -> pt
+					? new String[] {"Vitalita", "Minério de vitalita", "Vitalita bruta", "Fragmento de vitalita", "Lingote de vitalita"}
+					: new String[] {"Vitalite", "Vitalite ore", "Raw vitalite", "Vitalite fragment", "Vitalite ingot"};
+			case PLUMINITA -> pt
+					? new String[] {"Pluminita", "Minério de pluminita", "Pluminita bruta", "Fragmento de pluminita", "Lingote de pluminita"}
+					: new String[] {"Pluminite", "Pluminite ore", "Raw pluminite", "Pluminite fragment", "Pluminite ingot"};
+			case ZEFIRITA -> pt
+					? new String[] {"Zefirita", "Minério de zefirita", "Zefirita bruta", "Fragmento de zefirita", "Lingote de zefirita"}
+					: new String[] {"Zephyrite", "Zephyrite ore", "Raw zephyrite", "Zephyrite fragment", "Zephyrite ingot"};
+			case UMBRITA -> pt
+					? new String[] {"Umbrita", "Minério de umbrita", "Umbrita bruta", "Fragmento de umbrita", "Lingote de umbrita"}
+					: new String[] {"Umbrite", "Umbrite ore", "Raw umbrite", "Umbrite fragment", "Umbrite ingot"};
 		};
 	}
 

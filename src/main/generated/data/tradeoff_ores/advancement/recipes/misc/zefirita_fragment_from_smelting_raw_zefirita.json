@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_zefirita": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tradeoff_ores:raw_zefirita"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tradeoff_ores:zefirita_fragment_from_smelting_raw_zefirita"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_zefirita"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tradeoff_ores:zefirita_fragment_from_smelting_raw_zefirita"
+    ]
+  }
+}
