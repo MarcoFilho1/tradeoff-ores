@@ -84,6 +84,33 @@ public class SetPerksGameTest {
 	}
 
 	@GameTest
+	public void vitalitaNaoGastaRecargaCriativoOuEspectador(GameTestHelper helper) {
+		ServerPlayer p = wearing(helper, OreType.VITALITA);
+		p.setHealth(6.0f);
+		p.setGameMode(GameType.CREATIVE);
+		SetPerks.vitalitaCheck(p, 1000);
+		helper.assertFalse(p.hasEffect(MobEffects.REGENERATION), "criativo nao regenera");
+		p.setGameMode(GameType.SPECTATOR);
+		SetPerks.vitalitaCheck(p, 1000);
+		helper.assertFalse(p.hasEffect(MobEffects.REGENERATION), "espectador nao regenera");
+		p.setGameMode(GameType.SURVIVAL);
+		p.setHealth(6.0f);
+		SetPerks.vitalitaCheck(p, 1000);
+		helper.assertTrue(p.hasEffect(MobEffects.REGENERATION), "a recarga nao devia ter sido gasta");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void vitalitaNaoRegeneraMorto(GameTestHelper helper) {
+		ServerPlayer p = wearing(helper, OreType.VITALITA);
+		p.setHealth(0.0f);
+		helper.assertFalse(p.isAlive(), "devia estar morto");
+		SetPerks.vitalitaCheck(p, 1000);
+		helper.assertFalse(p.hasEffect(MobEffects.REGENERATION), "morto nao ganha efeito");
+		helper.succeed();
+	}
+
+	@GameTest
 	public void pluminitaQuedaPelaMetade(GameTestHelper helper) {
 		ServerPlayer p = wearing(helper, OreType.PLUMINITA);
 		helper.assertTrue(Math.abs(p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER) - 0.5) < EPS,

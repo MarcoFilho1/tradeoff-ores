@@ -54,7 +54,9 @@ public final class SetPerks {
 
 	/** Com o conjunto da Vitalita, vida abaixo de 4 coracoes e recarga livre: Regeneracao I. */
 	public static void vitalitaCheck(ServerPlayer player, long now) {
-		if (PlayerEffectState.fullSet(player).orElse(null) != OreType.VITALITA
+		// Antes de tryUse: morto, criativo ou espectador nao gasta a recarga.
+		if (!player.isAlive() || player.isCreative() || player.isSpectator()
+				|| PlayerEffectState.fullSet(player).orElse(null) != OreType.VITALITA
 				|| player.getHealth() >= VITALITA_HEALTH_LIMIT
 				|| !PlayerEffectState.vitalitaCooldown(player).tryUse(now)) {
 			return;
