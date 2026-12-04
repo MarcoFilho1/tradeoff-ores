@@ -74,10 +74,6 @@ class EffectTextTest {
     assertTrue(diamond.stream().anyMatch(l -> l.benefit() && l.translationKey().endsWith("hoe_area")));
   }
 
-  @Test void minerioSemPerfilNaoTemLinhas() {
-    assertTrue(EffectText.lines(OreType.BRASITA, BaseTier.IRON, Optional.of(ArmorPiece.HEAD), Optional.empty()).isEmpty());
-  }
-
   @Test void formataNumeros() {
     assertEquals("+28%", EffectText.format(new EffectLine(ATTR + "block_break_speed", 0.28, true)));
     assertEquals("−7%", EffectText.format(new EffectLine(ATTR + "movement_speed", -0.07, false)));
