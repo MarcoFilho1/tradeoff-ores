@@ -1,6 +1,7 @@
 package io.github.marcofilho1.tradeoffores.registry;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -72,7 +73,8 @@ public final class ModBlocks {
 	}
 
 	public static Map<OreType, Block> oreBlocks() {
-		return Map.copyOf(ORE_BLOCKS);
+		// Copia em ordem do enum OreType (Map.copyOf tem ordem aleatoria e quebra o datagen).
+		return Collections.unmodifiableMap(new EnumMap<>(ORE_BLOCKS));
 	}
 
 	/** Brasita de deepslate (bloco extra da Brasita). */
