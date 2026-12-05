@@ -1,12 +1,12 @@
-# Plano 3 — Raridade e equilíbrio (rascunho)
+# Plano 3 — Raridade e equilíbrio
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-Estado: **rascunho**. O coordenador revisa antes da execução. Os números de geração da Tarefa 1 são **proposta, dono aprova**.
+Estado: **aprovado pelo dono em 2026-12-05** (números da Tarefa 1 e Brasita de deepslate).
 
 **Goal:** Levar a raridade dos 6 minérios até a meta do spec (seção 6: "44 blocos em algumas horas no bioma certo"), aplicar as decisões do dono sobre o teste no jogo e fechar os itens "minor (deferred)" dos Planos 1 e 2 que ainda existem no código.
 
-**Architecture:** A geração continua em JSON (`data/tradeoff_ores/worldgen/*`) e em `ModOreFeatures`. Este plano muda só números de geração (`count`, faixa de altura, alvos, raio do `near_fluid`). Um levantamento automático (`OreSurveyGameTest`, já nesta branch) mede blocos por chunk com a geração real do Overworld, sem cliente gráfico, e confere cada mudança. As decisões do dono mudam dois comportamentos pequenos: a linha da picareta de ferro da Brasita e o embalo da Celerita com a picareta da Brasita. O resto são testes que faltam e correções pequenas.
+**Architecture:** A geração continua em JSON (`data/tradeoff_ores/worldgen/*`) e em `ModOreFeatures`. Este plano muda números de geração (`count`, faixa de altura, alvos) e acrescenta um bloco: a Brasita de deepslate (decisão do dono). Um levantamento automático (`OreSurveyGameTest`, já nesta branch) mede blocos por chunk com a geração real do Overworld, sem cliente gráfico, e confere cada mudança. As decisões do dono mudam dois comportamentos pequenos: a linha da picareta de ferro da Brasita e o embalo da Celerita com a picareta da Brasita. O resto são testes que faltam e correções pequenas.
 
 **Tech Stack:** igual aos Planos 1 e 2 — Java 25, Fabric Loader 0.20.1 + Fabric API 0.155.3+26.1.2, Loom 1.15.5, nomes oficiais da Mojang, JUnit 5, Fabric GameTest API, datagen da Fabric API.
 
@@ -16,7 +16,7 @@ Estado: **rascunho**. O coordenador revisa antes da execução. Os números de g
 
 - Tudo dos Planos 1 e 2 continua valendo (pesos, força da base, custo em 100%, lingotes por peça, permissões das ferramentas de área, ids dos modificadores, nada de mudança no design).
 - **Não mudar o design:** números de benefício e custo do spec, novos minérios, tamanho da veia (spec 6: "veias de 1 a 3 blocos", hoje `size` 3). Isso é do dono.
-- Números de geração (frequência e faixa de altura) são do construtor (spec 12), mas neste plano o dono aprova a tabela da Tarefa 1 antes da execução.
+- Números de geração (frequência e faixa de altura) são do construtor (spec 12); o dono aprovou a tabela da Tarefa 1. Outros blocos novos são mudança de design: parar e perguntar.
 - Sem cliente gráfico para medir: usar `OreSurveyGameTest` (comando abaixo). Não abrir `runClient` no Mac do dono.
 - Toda classe nova de gametest entra à mão em `src/gametest/resources/fabric.mod.json`.
 - Commits sem linhas de atribuição. Branch `feature/plano-3-raridade`, a partir de `develop`. Sem push e sem merge até o dono pedir.
@@ -100,41 +100,61 @@ Outros pontos medidos:
 
 ### Task 1: Ajuste de raridade
 
+**Aprovado pelo dono em 2026-12-05.** Meta: cerca de 4 horas de mineração em galerias no lugar certo para 44 blocos. O tamanho da veia continua 3.
+
 **Files:**
 - Modify: `src/main/resources/data/tradeoff_ores/worldgen/placed_feature/ore_*.json` (`count`, faixa de altura)
-- Modify: `src/main/resources/data/tradeoff_ores/worldgen/configured_feature/ore_brasita.json` (alvos, se o dono aprovar a opção A)
-- Modify: `src/gametest/java/.../gametest/OreSurvey.java` (`BANDS` igual à geração nova)
+- Modify: `src/main/resources/data/tradeoff_ores/worldgen/configured_feature/ore_brasita.json` (dois alvos)
+- Modify: `registry/ModBlocks.java`, `registry/ModItems.java` (bloco novo da Brasita de deepslate e o item do bloco)
+- Modify: datagen em `src/client/java/.../datagen/*` (saque, tags `mineable/pickaxe` e `needs_diamond_tool`, modelo do bloco e do item, idioma `pt_br` e `en_us`)
+- Modify: `tools/gen_textures.py`; Create: `textures/block/deepslate_brasita_ore.png` (só depois da aprovação da prévia)
+- Modify: `src/gametest/java/.../gametest/OreBlocksGameTest.java`, `.../gametest/OreSurvey.java` (`BANDS` igual à geração nova; a contagem da Brasita soma os dois blocos)
 - Create: `src/gametest/java/.../gametest/OreGenNumbersGameTest.java`
 - Modify: `README.md`, `README.pt-BR.md` (linha "Worldgen is untuned"), `docs/teste-no-jogo.md`
 
-**Proposta, dono aprova** (meta: cerca de 4 horas de mineração em galerias no lugar certo para 44 blocos; tamanho da veia continua 3):
+**Números aprovados:**
 
-| Minério | Hoje | Proposta | Motivo | Horas estimadas (medido – rocha) |
+| Minério | Hoje | Novo | Motivo | Horas estimadas (medido – rocha) |
 |---|---|---|---|---|
 | Celerita | 2, Y −64..0 | **18**, Y −64..0 | ×9 para sair de ~37 h para ~4 h; a faixa já é toda deepslate | 4,3 – 4,0 |
-| Brasita | 24, Y 0..64, pedra, raio 5 | **Opção A: 48, Y −64..64, pedra e deepslate, raio 5** | Lava fica 4,5× mais comum na faixa (2,39% contra 0,53%), sobretudo nos lagos de lava abaixo de Y −54. A densidade perto da lava continua igual (dobra `count` e dobra a faixa). Custo da geração: 2× o de hoje | ~3 h perto de lava |
-| | | Opção B: 64, Y 0..64, só pedra, raio 8 | Sem Brasita em deepslate (a textura é de pedra). Lava a até 8 blocos: 1,37%. Custo: cerca de 10× o de hoje (raio 8 olha 4913 blocos por tentativa) | ~3 h perto de lava |
+| Brasita | 24, Y 0..64, pedra, raio 5 | **48, Y −64..64, pedra e deepslate, lava raio 5** | Lava fica 4,5× mais comum na faixa (2,39% contra 0,53%), sobretudo nos lagos de lava abaixo de Y −54. A densidade perto da lava continua igual (dobra `count` e dobra a faixa). Custo da geração: 2× o de hoje | ~3 h perto de lava |
 | Vitalita | 4, Y −64..64 | **64**, Y −64..64 | ×16: o bioma tem muita argila, musgo, água e ar, então só cerca de 1/3 das tentativas acham pedra | 7 – 2,3 |
 | Pluminita | 4, Y −64..64 | **52**, Y −64..64 | ×13; metade das tentativas cai fora de pedra e espeleotema | 5,8 – 2,8 |
-| Zefirita | 6, Y 100..256 | **92**, Y 100..256 | ×15; boa parte da faixa é ar acima da montanha. Opção para conferir na execução: faixa Y 100..200, com `count` proporcional | 8,4 – 1,9 |
+| Zefirita | 6, Y 100..256 | **92**, Y 100..256 | ×15; boa parte da faixa é ar acima da montanha | 8,4 – 1,9 |
 | Umbrita | 4, Y −64..−20 | **13**, Y −64..−20 | ×3,3; a faixa é estreita e toda deepslate | 4,3 – 3,9 |
 
-Decisões do dono antes da execução:
-- Aprovar a tabela (ou mudar a meta de horas; as contagens escalam em proporção direta).
-- Brasita: opção A (aparece também em deepslate, com a textura de pedra) ou opção B (só pedra, geração mais cara).
+**Brasita de deepslate (decisão do dono, 2026-12-05).** Na deepslate nasce um bloco novo, como o ferro de deepslate do jogo:
+
+| Campo | Valor |
+|---|---|
+| id | `tradeoff_ores:deepslate_brasita_ore` (e o item do bloco) |
+| Nome `en_us` | `Deepslate brasite ore` (mesmo padrão de `Brasite ore`) |
+| Nome `pt_br` | `Minério de brasita de ardosiabissal` (o jogo usa "Minério de Ferro de Ardosiabissal"; o mod usa minúsculas, como em "Minério de brasita") |
+| Dureza / resistência | 4,5 / 3,0 |
+| Som | `deepslate` |
+| Ferramenta | picareta de diamante ou melhor (`needs_diamond_tool`, `mineable/pickaxe`) |
+| Saque | 1 `raw_brasita`; Fortuna como os brutos do jogo; Toque de seda dá o próprio bloco |
+| Textura | cor e cristais da Brasita sobre a pedra `deepslate` do `gen_textures.py` |
+| Geração | a feature `ore_brasita` tem dois alvos, como o jogo: `#minecraft:stone_ore_replaceables` → `brasita_ore`; `#minecraft:deepslate_ore_replaceables` → `deepslate_brasita_ore` |
+
+- O bloco novo conta como Brasita em tudo que lê o minério do bloco (por exemplo, a picareta da Brasita trata minério como "não é pedra"; conferir que a regra vale para os dois blocos).
+- **PARADA:** a textura do bloco novo precisa da aprovação do dono. Gerar a prévia (PNG ampliado, ao lado da Brasita de pedra e do ferro de deepslate do jogo) em `.superpowers/previas-plano-3/`, não fazer commit da textura e esperar. O resto da tarefa pode seguir; o commit da textura entra depois da aprovação.
 
 Observações:
 - Tentativas fora do bioma param no filtro `minecraft:biome` e custam pouco. As contagens altas da Vitalita, Pluminita e Zefirita não pesam na geração.
 - Com Fortuna III, as horas caem para cerca de metade (spec 13).
 
-- [ ] **Step 1: Esperar a aprovação do dono** da tabela e da opção da Brasita. Não seguir sem aprovação.
-- [ ] **Step 2: Escrever `OreGenNumbersGameTest`**: para cada minério, ler o `PlacedFeature` do registro e conferir `count`, `min_inclusive`, `max_inclusive` iguais à tabela aprovada; para a Brasita, conferir que a lista de colocação tem `NearFluidPlacement` com lava e o raio aprovado (fecha o item "teste de lava da Brasita é inerte" do Plano 2). Conferir também que `ModOreFeatures.biomes` põe cada placed feature na lista de features de um bioma certo e não põe num bioma errado (Vitalita em `lush_caves` e não em `plains`; Zefirita em `stony_peaks` e não em `desert`; etc.).
-- [ ] **Step 3: Rodar** `./gradlew runGameTest`. Esperado: FAIL nos números.
-- [ ] **Step 4: Mudar os JSON** e `OreSurvey.BANDS` (e os alvos da Brasita, na opção A).
-- [ ] **Step 5: Rodar** `./gradlew test runGameTest`. Esperado: PASS.
+- [x] **Step 1: Aprovação do dono** da tabela e da Brasita de deepslate (2026-12-05).
+- [ ] **Step 2: Escrever os testes**:
+  - `OreBlocksGameTest`: a Brasita de deepslate com picareta de diamante → 1 `raw_brasita`; com picareta de ferro → nada; com Toque de seda → o bloco; dureza 4,5.
+  - `OreGenNumbersGameTest`: para cada minério, ler o `PlacedFeature` do registro e conferir `count`, `min_inclusive` e `max_inclusive` iguais à tabela; para a Brasita, conferir que a lista de colocação tem `NearFluidPlacement` com lava e raio 5 (fecha o item "teste de lava da Brasita é inerte" do Plano 2), e que a feature configurada tem os dois alvos certos. Conferir também que `ModOreFeatures.biomes` põe cada placed feature na lista de features de um bioma certo e não põe num bioma errado (Vitalita em `lush_caves` e não em `desert`; Zefirita em `stony_peaks` e não em `desert`; etc.). Atenção: no servidor de gametest o Overworld é plano, então `foundInOverworld` (Celerita, Brasita) só pega planície; o teste desses dois usa `plains`.
+  - `OreGenGameTest`: a feature da Brasita coloca `deepslate_brasita_ore` num bloco de deepslate com lava ao lado.
+- [ ] **Step 3: Rodar** `./gradlew runGameTest`. Esperado: FAIL nos testes novos.
+- [ ] **Step 4: Implementar** o bloco novo (registro, datagen, textura provisória fora do commit), os JSON e `OreSurvey.BANDS`.
+- [ ] **Step 5: Rodar** `./gradlew runDatagen test runGameTest`. Esperado: PASS.
 - [ ] **Step 6: Medir de novo**: apagar `build/run/gameTest/ore-survey-*.csv` e rodar o levantamento nas 6 seeds. Esperado: horas (média geométrica) entre 2 e 6 para cada minério. Se um minério ficar fora, ajustar o `count` dele em proporção e medir de novo (no máximo 2 rodadas; depois, levar ao dono).
-- [ ] **Step 7: Atualizar** a linha de geração dos READMEs e a seção de cada minério em `docs/teste-no-jogo.md` com os números novos.
-- [ ] **Step 8: Commit** `feat: raridade dos 6 minérios perto da meta do spec`.
+- [ ] **Step 7: Atualizar** a linha de geração dos READMEs e a seção de cada minério em `docs/teste-no-jogo.md` com os números novos e o bloco novo.
+- [ ] **Step 8: Commit** `feat: raridade dos 6 minérios perto da meta do spec` (sem a textura); depois da aprovação do dono, commit `feat: textura da Brasita de deepslate`.
 
 ---
 
