@@ -5,14 +5,11 @@ import java.util.Optional;
 
 import io.github.marcofilho1.tradeoffores.core.AreaShape;
 import io.github.marcofilho1.tradeoffores.core.BaseTier;
-import io.github.marcofilho1.tradeoffores.core.Direction2D;
 import io.github.marcofilho1.tradeoffores.core.OreType;
 import io.github.marcofilho1.tradeoffores.core.ToolKind;
 import io.github.marcofilho1.tradeoffores.core.TreeFeller;
 import io.github.marcofilho1.tradeoffores.core.TreeFeller.Pos;
-import io.github.marcofilho1.tradeoffores.fusion.Fusion;
 import io.github.marcofilho1.tradeoffores.fusion.FusionTargets;
-import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -79,11 +76,7 @@ public final class CeleritaToolBehaviors {
 
 	/** Tipo da ferramenta se ela e fundida com Celerita. */
 	private static Optional<ToolKind> celeritaToolKind(ItemStack stack) {
-		Fusion fusion = stack.get(ModComponents.FUSION);
-		if (fusion == null || fusion.ore() != OreType.CELERITA) {
-			return Optional.empty();
-		}
-		return FusionTargets.toolKind(stack.getItem());
+		return AreaBreaking.fusedToolKind(stack, OreType.CELERITA);
 	}
 
 	private static void fellTree(ServerLevel level, ServerPlayer player, ItemStack tool, BlockPos start, BlockState brokenState) {
@@ -94,9 +87,9 @@ public final class CeleritaToolBehaviors {
 		// So o mesmo bloco do tronco quebrado conta (outra madeira, tora sem casca ou bloco de
 		// madeira de uma construcao ao lado ficam).
 		Block log = brokenState.getBlock();
-		List<Pos> logs = TreeFeller.collect(toPos(start),
-				p -> level.getBlockState(toBlockPos(p)).is(log),
-				p -> isNaturalLeaf(level.getBlockState(toBlockPos(p))),
+		List<Pos> logs = TreeFeller.collect(AreaBreaking.toPos(start),
+				p -> level.getBlockState(AreaBreaking.toBlockPos(p)).is(log),
+				p -> isNaturalLeaf(level.getBlockState(AreaBreaking.toBlockPos(p))),
 				TreeFeller.maxLogs(tier));
 		// O primeiro e o tronco que o jogador ja quebrou.
 		List<BlockPos> extra = logs.stream().skip(1).map(AreaBreaking::toBlockPos).toList();
@@ -130,13 +123,13 @@ public final class CeleritaToolBehaviors {
 		}
 		BaseTier tier = FusionTargets.tier(tool.getItem()).orElseThrow();
 		BlockPos center = context.getClickedPos();
-		List<Pos> area = AreaShape.hoeArea(tier, toPos(center), facing(player));
+		List<Pos> area = AreaShape.hoeArea(tier, AreaBreaking.toPos(center), AreaBreaking.facing(player));
 		AreaBreaking.runBusy(player, () -> {
 			for (int i = 1; i < area.size(); i++) {
 				if (tool.isEmpty()) {
 					return;
 				}
-				BlockPos pos = toBlockPos(area.get(i));
+				BlockPos pos = AreaBreaking.toBlockPos(area.get(i));
 				BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), context.getClickedFace(), pos, false);
 				if (!AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)) {
 					continue;
@@ -148,22 +141,5 @@ public final class CeleritaToolBehaviors {
 				hoe.useOn(new UseOnContext(level, player, context.getHand(), tool, hit));
 			}
 		});
-	}
-
-	private static Direction2D facing(ServerPlayer player) {
-		return switch (player.getDirection()) {
-			case NORTH -> Direction2D.NORTH;
-			case EAST -> Direction2D.EAST;
-			case WEST -> Direction2D.WEST;
-			default -> Direction2D.SOUTH;
-		};
-	}
-
-	private static Pos toPos(BlockPos pos) {
-		return AreaBreaking.toPos(pos);
-	}
-
-	private static BlockPos toBlockPos(Pos pos) {
-		return AreaBreaking.toBlockPos(pos);
 	}
 }

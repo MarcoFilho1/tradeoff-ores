@@ -2,11 +2,18 @@ package io.github.marcofilho1.tradeoffores.tools;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 
+import io.github.marcofilho1.tradeoffores.core.Direction2D;
+import io.github.marcofilho1.tradeoffores.core.OreType;
+import io.github.marcofilho1.tradeoffores.core.ToolKind;
 import io.github.marcofilho1.tradeoffores.core.TreeFeller.Pos;
+import io.github.marcofilho1.tradeoffores.fusion.Fusion;
+import io.github.marcofilho1.tradeoffores.fusion.FusionTargets;
+import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -85,6 +92,25 @@ public final class AreaBreaking {
 
 	public static boolean toolStillInHand(ServerPlayer player, ItemStack tool) {
 		return !tool.isEmpty() && player.getMainHandItem() == tool;
+	}
+
+	/** Tipo da ferramenta se o item e uma ferramenta fundida com o minerio dado. */
+	public static Optional<ToolKind> fusedToolKind(ItemStack stack, OreType ore) {
+		Fusion fusion = stack.get(ModComponents.FUSION);
+		if (fusion == null || fusion.ore() != ore) {
+			return Optional.empty();
+		}
+		return FusionTargets.toolKind(stack.getItem());
+	}
+
+	/** Direcao horizontal para onde o jogador olha. */
+	public static Direction2D facing(ServerPlayer player) {
+		return switch (player.getDirection()) {
+			case NORTH -> Direction2D.NORTH;
+			case EAST -> Direction2D.EAST;
+			case WEST -> Direction2D.WEST;
+			default -> Direction2D.SOUTH;
+		};
 	}
 
 	public static Pos toPos(BlockPos pos) {

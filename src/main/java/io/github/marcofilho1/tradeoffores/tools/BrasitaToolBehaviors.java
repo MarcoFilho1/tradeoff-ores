@@ -6,13 +6,10 @@ import java.util.Optional;
 import io.github.marcofilho1.tradeoffores.core.AreaShape;
 import io.github.marcofilho1.tradeoffores.core.AreaShape.Face;
 import io.github.marcofilho1.tradeoffores.core.BaseTier;
-import io.github.marcofilho1.tradeoffores.core.Direction2D;
 import io.github.marcofilho1.tradeoffores.core.OreType;
 import io.github.marcofilho1.tradeoffores.core.ToolKind;
 import io.github.marcofilho1.tradeoffores.core.ToolNumbers;
-import io.github.marcofilho1.tradeoffores.fusion.Fusion;
 import io.github.marcofilho1.tradeoffores.fusion.FusionTargets;
-import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -71,11 +68,7 @@ public final class BrasitaToolBehaviors {
 
 	/** Tipo da ferramenta se ela e fundida com Brasita. */
 	private static Optional<ToolKind> brasitaToolKind(ItemStack stack) {
-		Fusion fusion = stack.get(ModComponents.FUSION);
-		if (fusion == null || fusion.ore() != OreType.BRASITA) {
-			return Optional.empty();
-		}
-		return FusionTargets.toolKind(stack.getItem());
+		return AreaBreaking.fusedToolKind(stack, OreType.BRASITA);
 	}
 
 	/**
@@ -134,7 +127,7 @@ public final class BrasitaToolBehaviors {
 			return;
 		}
 		BaseTier tier = FusionTargets.tier(tool.getItem()).orElseThrow();
-		List<BlockPos> extra = AreaShape.hoeArea(tier, AreaBreaking.toPos(center), facing(player))
+		List<BlockPos> extra = AreaShape.hoeArea(tier, AreaBreaking.toPos(center), AreaBreaking.facing(player))
 				.stream().skip(1).map(AreaBreaking::toBlockPos).toList();
 		int harvested = AreaBreaking.breakExtra(player, level, tool, extra, BrasitaToolBehaviors::isMatureCrop);
 		player.causeFoodExhaustion(EXHAUSTION_PER_EXTRA_CROP * harvested);
@@ -144,12 +137,4 @@ public final class BrasitaToolBehaviors {
 		return state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state);
 	}
 
-	private static Direction2D facing(ServerPlayer player) {
-		return switch (player.getDirection()) {
-			case NORTH -> Direction2D.NORTH;
-			case EAST -> Direction2D.EAST;
-			case WEST -> Direction2D.WEST;
-			default -> Direction2D.SOUTH;
-		};
-	}
 }

@@ -29,6 +29,9 @@ public final class PlayerEffectState {
 	private static final Map<UUID, Float> LOADED_HEALTH = new ConcurrentHashMap<>();
 	/** Recarga da regeneracao do conjunto da Vitalita, uma por jogador. */
 	private static final Map<UUID, CooldownTracker> VITALITA_COOLDOWNS = new ConcurrentHashMap<>();
+	/** Recarga da cura da picareta da Vitalita, uma por jogador. */
+	private static final Map<UUID, CooldownTracker> PICKAXE_COOLDOWNS = new ConcurrentHashMap<>();
+	public static final long VITALITA_PICKAXE_COOLDOWN_TICKS = 200;
 
 	private PlayerEffectState() {}
 
@@ -37,11 +40,13 @@ public final class PlayerEffectState {
 			ENTRIES.remove(handler.getPlayer().getUUID());
 			LOADED_HEALTH.remove(handler.getPlayer().getUUID());
 			VITALITA_COOLDOWNS.remove(handler.getPlayer().getUUID());
+			PICKAXE_COOLDOWNS.remove(handler.getPlayer().getUUID());
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			ENTRIES.clear();
 			LOADED_HEALTH.clear();
 			VITALITA_COOLDOWNS.clear();
+			PICKAXE_COOLDOWNS.clear();
 		});
 	}
 
@@ -66,6 +71,11 @@ public final class PlayerEffectState {
 	/** Recarga da regeneracao da Vitalita; criada no primeiro uso. */
 	static CooldownTracker vitalitaCooldown(ServerPlayer player) {
 		return VITALITA_COOLDOWNS.computeIfAbsent(player.getUUID(), id -> new CooldownTracker(SetPerks.VITALITA_COOLDOWN_TICKS));
+	}
+
+	/** Recarga da cura da picareta da Vitalita; criada no primeiro uso. */
+	public static CooldownTracker vitalitaPickaxeCooldown(ServerPlayer player) {
+		return PICKAXE_COOLDOWNS.computeIfAbsent(player.getUUID(), id -> new CooldownTracker(VITALITA_PICKAXE_COOLDOWN_TICKS));
 	}
 
 	/** Chamado ao carregar o jogador quando a vida salva passou do maximo de entao. */
