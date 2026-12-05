@@ -54,6 +54,7 @@ public class ModLangProvider extends FabricLanguageProvider {
 			builder.add(ModItems.fragment(ore), n[3]);
 			builder.add(ModItems.ingot(ore), n[4]);
 		}
+		builder.add(ModBlocks.deepslateBrasitaOre(), pt ? "Minério de brasita de ardosiabissal" : "Deepslate brasite ore");
 		tooltips(builder);
 	}
 

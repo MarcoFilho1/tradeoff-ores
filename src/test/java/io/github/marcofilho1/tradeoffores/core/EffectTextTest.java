@@ -175,7 +175,7 @@ class EffectTextTest {
   @Test void todaChaveEmitidaExisteNosArquivosDeIdioma() throws Exception {
     for (String lang : List.of("pt_br", "en_us")) {
       String json = java.nio.file.Files.readString(
-          java.nio.file.Path.of("src/main/generated/assets/tradeoff_ores/lang/" + lang + ".json"));
+          io.github.marcofilho1.tradeoffores.ProjectPaths.resolve("src/main/generated/assets/tradeoff_ores/lang/" + lang + ".json"));
       java.util.Set<String> missing = new java.util.TreeSet<>();
       java.util.function.Consumer<String> check = key -> {
         if (!json.contains("\"" + key + "\"")) missing.add(key);

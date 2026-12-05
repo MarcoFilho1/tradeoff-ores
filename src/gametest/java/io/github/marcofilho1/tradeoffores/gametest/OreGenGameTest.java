@@ -8,6 +8,7 @@ import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
 import io.github.marcofilho1.tradeoffores.worldgen.NearFluidPlacement;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
@@ -94,6 +95,47 @@ public class OreGenGameTest {
 	public void featuresColocamMinerioBrasita(GameTestHelper helper) {
 		helper.setBlock(CENTER.offset(4, 0, 0), Blocks.LAVA);
 		featurePlacesOre(helper, OreType.BRASITA, Blocks.STONE);
+	}
+
+	@GameTest
+	public void featuresColocamMinerioBrasitaDeDeepslate(GameTestHelper helper) {
+		// A feature configurada nao olha para a lava (isso e do posicionamento); aqui so a troca por deepslate.
+		for (int x = 0; x <= 6; x++) {
+			for (int y = 0; y <= 6; y++) {
+				for (int z = 0; z <= 6; z++) {
+					helper.setBlock(new BlockPos(x, y, z), Blocks.DEEPSLATE);
+				}
+			}
+		}
+		Block ore = BuiltInRegistries.BLOCK.getValue(TradeoffOres.id("deepslate_brasita_ore"));
+		helper.assertTrue(ore != Blocks.AIR, "bloco deepslate_brasita_ore nao registrado");
+		ServerLevel level = helper.getLevel();
+		ConfiguredFeature<?, ?> feature = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE)
+				.getOrThrow(ResourceKey.create(Registries.CONFIGURED_FEATURE, TradeoffOres.id("ore_brasita"))).value();
+		boolean placed = false;
+		for (int attempt = 0; attempt < 50 && !placed; attempt++) {
+			placed = feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(),
+					helper.absolutePos(CENTER));
+		}
+		helper.assertTrue(placed, "feature ore_brasita nao colocou nada em deepslate");
+		int found = 0;
+		int stone = 0;
+		for (int x = 0; x <= 6; x++) {
+			for (int y = 0; y <= 6; y++) {
+				for (int z = 0; z <= 6; z++) {
+					var state = helper.getBlockState(new BlockPos(x, y, z));
+					if (state.is(ore)) {
+						found++;
+					}
+					if (state.is(ModBlocks.oreBlock(OreType.BRASITA))) {
+						stone++;
+					}
+				}
+			}
+		}
+		helper.assertTrue(found >= 1, "nenhum deepslate_brasita_ore apareceu");
+		helper.assertTrue(stone == 0, "a deepslate nao deveria receber brasita_ore de pedra");
+		helper.succeed();
 	}
 
 	@GameTest

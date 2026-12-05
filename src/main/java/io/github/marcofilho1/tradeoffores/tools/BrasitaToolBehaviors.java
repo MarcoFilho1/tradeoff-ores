@@ -56,7 +56,8 @@ public final class BrasitaToolBehaviors {
 			if (kind.isEmpty()) {
 				return;
 			}
-			AreaBreaking.runBusy(serverPlayer, () -> {
+			// Os blocos extras da picareta nao dao embalo; so o bloco principal conta.
+			AreaBreaking.runBusy(serverPlayer, kind.get() != ToolKind.PICKAXE, () -> {
 				switch (kind.get()) {
 					case PICKAXE -> breakStoneArea(serverLevel, serverPlayer, tool, pos, state);
 					case HOE -> harvestArea(serverLevel, serverPlayer, tool, pos, state);
@@ -89,7 +90,7 @@ public final class BrasitaToolBehaviors {
 			return;
 		}
 		BaseTier tier = FusionTargets.tier(tool.getItem()).orElseThrow();
-		List<BlockPos> extra = AreaShape.faceArea(tier, AreaBreaking.toPos(center), toFace(aimedFace(player, center)))
+		List<BlockPos> extra = AreaShape.faceArea(tier, AreaBreaking.toPos(center), toFace(aimedFace(player, center)), AreaBreaking.facing(player))
 				.stream().skip(1).map(AreaBreaking::toBlockPos).toList();
 		AreaBreaking.breakExtra(player, level, tool, extra,
 				state -> state.is(BlockTags.BASE_STONE_OVERWORLD) && tool.isCorrectToolForDrops(state));

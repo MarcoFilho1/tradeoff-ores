@@ -22,5 +22,6 @@ public class ModLootProvider extends FabricBlockLootSubProvider {
 			// bruto com Fortuna; Toque de Seda da o proprio bloco
 			add(ModBlocks.oreBlock(ore), createOreDrop(ModBlocks.oreBlock(ore), ModItems.raw(ore)));
 		}
+		add(ModBlocks.deepslateBrasitaOre(), createOreDrop(ModBlocks.deepslateBrasitaOre(), ModItems.raw(OreType.BRASITA)));
 	}
 }

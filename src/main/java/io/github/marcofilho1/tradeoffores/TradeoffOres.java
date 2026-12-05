@@ -49,6 +49,6 @@ public class TradeoffOres implements ModInitializer {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output ->
 				ModItems.all().forEach(output::accept));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output ->
-				ModBlocks.oreBlocks().values().forEach(output::accept));
+				ModBlocks.allOreBlocks().forEach(output::accept));
 	}
 }

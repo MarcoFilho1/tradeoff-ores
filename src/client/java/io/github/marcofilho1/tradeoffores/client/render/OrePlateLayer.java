@@ -1,9 +1,7 @@
 package io.github.marcofilho1.tradeoffores.client.render;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
 import io.github.marcofilho1.tradeoffores.TradeoffOres;
+import io.github.marcofilho1.tradeoffores.core.PresenceCache;
 import io.github.marcofilho1.tradeoffores.fusion.Fusion;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 
@@ -25,9 +23,14 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class OrePlateLayer {
 	/** Texturas que existem no pacote: minerio sem arte de placa nao desenha nada. */
-	private static final Map<Identifier, Boolean> PRESENT = new ConcurrentHashMap<>();
+	private static final PresenceCache<Identifier> PRESENT = new PresenceCache<>(OrePlateLayer::exists);
 
 	private OrePlateLayer() {}
+
+	/** Esquece quais texturas existem; chamado quando os recursos do cliente recarregam. */
+	public static void clearCache() {
+		PRESENT.clear();
+	}
 
 	/** Textura da placa: tradeoff_ores:textures/entity/equipment/<camada>/plates_<minerio>.png. */
 	public static Identifier texture(EquipmentClientInfo.LayerType layerType, String oreId) {
@@ -57,7 +60,7 @@ public final class OrePlateLayer {
 			return;
 		}
 		Identifier texture = texture(layerType, fusion.ore().id());
-		if (!PRESENT.computeIfAbsent(texture, OrePlateLayer::exists)) {
+		if (!PRESENT.isPresent(texture)) {
 			return;
 		}
 		collector.order(order).submitModel(

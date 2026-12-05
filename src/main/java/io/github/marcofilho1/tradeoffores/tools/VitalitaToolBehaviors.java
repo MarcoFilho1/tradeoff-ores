@@ -39,10 +39,11 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
  *   <li>machado: folha de carvalho ou carvalho-escuro pode soltar uma maca extra;
  *   <li>pa: grama pode soltar uma semente de trigo e uma muda de carvalho extras;
  *   <li>enxada: ao arar, cada plantacao proxima (2 blocos na horizontal, 1 na vertical) que ainda nao
- *       esta madura cresce um estagio com {@link ToolNumbers#growChance}; 0,5 de exaustao por uso. Agachado nao cresce nada (so ara) e nao gasta exaustao;
- *       cada alvo passa por {@link AreaBreaking#mayActAt}.
- *       Cresce so quem tem a propriedade {@code age} (trigo, cenoura, batata, abobora, melancia,
- *       beterraba, frutinha...); blocos sem {@code age} (grama, mudas) ficam como estao;
+ *       esta madura cresce um estagio com {@link ToolNumbers#growChance}; cada alvo passa por
+ *       {@link AreaBreaking#mayActAt}. Gasta 0,5 de exaustao so se pelo menos uma dessas plantacoes
+ *       (permitida e ainda nao madura) existe, mesmo quando o sorteio falha. Agachado nao cresce nada
+ *       (so ara) e nao gasta exaustao. Cresce so {@code CropBlock} (trigo, cenoura, batata,
+ *       beterraba...); outros blocos (abobora, frutinha, grama, mudas) ficam como estao;
  *   <li>espada: depois de causar dano corpo a corpo, cura 15% x forca do dano sofrido pelo alvo.
  * </ul>
  * Os sorteios usam {@link #setRandomForTesting}; em producao, o sorteio do nivel. Em modo criativo
@@ -139,16 +140,23 @@ public final class VitalitaToolBehaviors {
 		}
 		BaseTier tier = FusionTargets.tier(tool.getItem()).orElseThrow();
 		BlockPos center = context.getClickedPos();
+		boolean acted = false;
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-GROW_RADIUS, -GROW_HEIGHT, -GROW_RADIUS),
 				center.offset(GROW_RADIUS, GROW_HEIGHT, GROW_RADIUS))) {
 			BlockState state = level.getBlockState(pos);
-			if (state.getBlock() instanceof CropBlock
-					&& AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)
-					&& roll(level) < ToolNumbers.growChance(tier)) {
+			// Decisao do dono (2026-12-05): a fome so vale quando ha lavoura que a enxada faz crescer.
+			if (!(state.getBlock() instanceof CropBlock crop) || crop.isMaxAge(state)
+					|| !AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)) {
+				continue;
+			}
+			acted = true;
+			if (roll(level) < ToolNumbers.growChance(tier)) {
 				growOneStage(level, pos.immutable(), state);
 			}
 		}
-		player.causeFoodExhaustion(HOE_EXHAUSTION);
+		if (acted) {
+			player.causeFoodExhaustion(HOE_EXHAUSTION);
+		}
 	}
 
 	/** Sobe um estagio de {@link CropBlock} (trigo, cenoura, batata, beterraba...), se nao esta no maximo. */

@@ -65,6 +65,7 @@ dependencies {
 
 test {
 	useJUnitPlatform()
+	systemProperty "project.dir", projectDir.absolutePath
 }
 
 processResources {
@@ -86,3 +87,20 @@ java {
 	targetCompatibility = JavaVersion.VERSION_25
 }
 
+
+// Levantamento de raridade dos minerios (OreSurveyGameTest), sem cliente grafico:
+//   ./gradlew runGameTest -PoreSurvey -PoreSurveySeeds=1 -PgametestFilter="tradeoff_ores_test:ore_survey_*"
+// (uma seed por execucao: o nivel extra nao solta memoria; o resumo junta os CSV de build/run/gameTest)
+// Sem as propriedades, o runGameTest roda como sempre (so o teste curto do levantamento).
+loom.runs.matching { it.name == "gameTest" }.configureEach {
+	if (project.hasProperty("oreSurvey")) {
+		vmArg "-Dtradeoff_ores.survey=full"
+		vmArg "-Xmx6G"
+		if (project.hasProperty("oreSurveySeeds")) {
+			vmArg "-Dtradeoff_ores.survey.seeds=${project.property('oreSurveySeeds')}"
+		}
+	}
+	if (project.hasProperty("gametestFilter")) {
+		vmArg "-Dfabric-api.gametest.filter=${project.property('gametestFilter')}"
+	}
+}

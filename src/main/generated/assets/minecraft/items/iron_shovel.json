@@ -12,11 +12,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/zefirita_shovel"
+              "model": "tradeoff_ores:item/overlay/celerita_shovel"
             }
           ]
         },
-        "when": "zefirita"
+        "when": "celerita"
       },
       {
         "model": {
@@ -60,11 +60,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/celerita_shovel"
+              "model": "tradeoff_ores:item/overlay/pluminita_shovel"
             }
           ]
         },
-        "when": "celerita"
+        "when": "pluminita"
       },
       {
         "model": {
@@ -76,11 +76,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/pluminita_shovel"
+              "model": "tradeoff_ores:item/overlay/zefirita_shovel"
             }
           ]
         },
-        "when": "pluminita"
+        "when": "zefirita"
       },
       {
         "model": {

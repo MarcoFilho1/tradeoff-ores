@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import org.jspecify.annotations.Nullable;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,20 +22,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 
 /**
- * Placas do minerio por cima da armadura. O ponto e a leitura do enfeite (unico
- * ItemStack.get do metodo), depois das camadas da base: nesse ponto nextOrder e a ordem
+ * Placas do minerio por cima da armadura. O ponto e o GETSTATIC de
+ * DataComponents.TRIM (a leitura do enfeite, unica no metodo), depois das camadas da base: nesse ponto nextOrder e a ordem
  * que o enfeite vai usar, entao a placa usa nextOrder + 1 e fica por cima dos dois.
  */
 @Mixin(EquipmentLayerRenderer.class)
 abstract class EquipmentLayerRendererMixin {
 	@Inject(
-			require = 0,
+			require = 1,
 			method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;"
 					+ "Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;"
 					+ "Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;"
 					+ "Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
-			at = @At(value = "INVOKE",
-					target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;"))
+			at = @At(value = "FIELD", opcode = Opcodes.GETSTATIC,
+					target = "Lnet/minecraft/core/component/DataComponents;TRIM:Lnet/minecraft/core/component/DataComponentType;"))
 	private <S> void tradeoffOres$submitOrePlates(
 			EquipmentClientInfo.LayerType layerType,
 			ResourceKey<EquipmentAsset> equipmentAssetId,

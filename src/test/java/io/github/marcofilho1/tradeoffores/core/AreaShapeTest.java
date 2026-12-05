@@ -41,7 +41,7 @@ class AreaShapeTest {
 
 	@Test
 	void faceDeFerroPorCimaFaz3() {
-		List<Pos> area = AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.UP);
+		List<Pos> area = AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.UP, Direction2D.NORTH);
 		assertEquals(3, Set.copyOf(area).size());
 		assertEquals(C, area.get(0));
 		for (Pos p : area) assertEquals(64, p.y());
@@ -49,13 +49,13 @@ class AreaShapeTest {
 
 	@Test
 	void faceDeFerroDoLadoFazLinhaHorizontal() {
-		List<Pos> area = AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.EAST);
+		List<Pos> area = AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.EAST, Direction2D.NORTH);
 		assertEquals(Set.of(new Pos(10, 64, 9), C, new Pos(10, 64, 11)), Set.copyOf(area));
 	}
 
 	@Test
 	void faceNorteDeNetheriteFaz3x3NoMesmoZ() {
-		List<Pos> area = AreaShape.faceArea(BaseTier.NETHERITE, C, AreaShape.Face.NORTH);
+		List<Pos> area = AreaShape.faceArea(BaseTier.NETHERITE, C, AreaShape.Face.NORTH, Direction2D.NORTH);
 		assertEquals(9, Set.copyOf(area).size());
 		assertEquals(C, area.get(0));
 		for (Pos p : area) {
@@ -66,8 +66,48 @@ class AreaShapeTest {
 
 	@Test
 	void faceDeCimaDeDiamanteFaz3x3NoMesmoY() {
-		List<Pos> area = AreaShape.faceArea(BaseTier.DIAMOND, C, AreaShape.Face.DOWN);
+		List<Pos> area = AreaShape.faceArea(BaseTier.DIAMOND, C, AreaShape.Face.DOWN, Direction2D.EAST);
 		assertEquals(9, Set.copyOf(area).size());
 		for (Pos p : area) assertEquals(64, p.y());
+	}
+
+	@Test
+	void ferroParaCimaOlhandoLesteFazLinhaNoEixoZ() {
+		List<Pos> area = AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.UP, Direction2D.EAST);
+		assertEquals(C, area.get(0));
+		assertEquals(Set.of(C, new Pos(10, 64, 9), new Pos(10, 64, 11)), Set.copyOf(area));
+		area = AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.UP, Direction2D.WEST);
+		assertEquals(Set.of(C, new Pos(10, 64, 9), new Pos(10, 64, 11)), Set.copyOf(area));
+	}
+
+	@Test
+	void ferroParaCimaOlhandoNorteFazLinhaNoEixoX() {
+		List<Pos> area = AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.UP, Direction2D.NORTH);
+		assertEquals(Set.of(C, new Pos(9, 64, 10), new Pos(11, 64, 10)), Set.copyOf(area));
+		area = AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.UP, Direction2D.SOUTH);
+		assertEquals(Set.of(C, new Pos(9, 64, 10), new Pos(11, 64, 10)), Set.copyOf(area));
+	}
+
+	@Test
+	void ferroParaBaixoSegueOOlharComoParaCima() {
+		assertEquals(Set.of(C, new Pos(10, 64, 9), new Pos(10, 64, 11)),
+				Set.copyOf(AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.DOWN, Direction2D.EAST)));
+		assertEquals(Set.of(C, new Pos(9, 64, 10), new Pos(11, 64, 10)),
+				Set.copyOf(AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.DOWN, Direction2D.NORTH)));
+	}
+
+	@Test
+	void ferroFaceNorteNaoMudaComOOlhar() {
+		assertEquals(Set.of(C, new Pos(9, 64, 10), new Pos(11, 64, 10)),
+				Set.copyOf(AreaShape.faceArea(BaseTier.IRON, C, AreaShape.Face.NORTH, Direction2D.EAST)));
+	}
+
+	@Test
+	void diamanteParaCimaContinua3x3() {
+		for (Direction2D d : Direction2D.values()) {
+			List<Pos> area = AreaShape.faceArea(BaseTier.DIAMOND, C, AreaShape.Face.UP, d);
+			assertEquals(9, Set.copyOf(area).size());
+			for (Pos q : area) assertEquals(64, q.y());
+		}
 	}
 }

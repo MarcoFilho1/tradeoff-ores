@@ -1,6 +1,6 @@
 # Roteiro de teste no jogo
 
-Este roteiro tem duas partes. As seções 9 a 14 cobrem os outros cinco minérios do Plano 2. A parte A é para o dono do projeto. A parte B é para o construtor (comandos de desenvolvimento).
+Este roteiro tem duas partes. As seções 9 a 13 cobrem os outros cinco minérios. A seção 14 traz as perguntas ao dono. A parte A é para o dono do projeto. A parte B é para o construtor (comandos de desenvolvimento).
 
 ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é uma versão de teste e pode corromper ou perder dados do mundo.
 
@@ -10,7 +10,7 @@ ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é
 
 1. Crie uma instância nova e separada do Fabric para o Minecraft 26.1.2. Não use a instância principal.
 2. Instale Fabric Loader 0.20.1 ou mais novo e o Fabric API para 26.1.2.
-3. Copie `tradeoff-ores-0.2.0.jar` para a pasta `mods` da instância nova.
+3. Copie `tradeoff-ores-0.3.0.jar` para a pasta `mods` da instância nova.
 4. Abra o jogo e crie um mundo novo no modo criativo.
 5. Se você usa outros mods, teste primeiro só com este mod. Depois adicione os outros, um de cada vez.
 
@@ -28,7 +28,7 @@ ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é
 10. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
 11. Confirme que os nomes aparecem em português e em inglês.
 
-Nota: a frequência das veias não foi ajustada (veias de 1 a 3 blocos, 2 veias por parte do mundo, de Y −64 a 0). Diga se achou minério demais ou de menos.
+Nota: a frequência das veias foi medida (veias de 1 a 3 blocos, 18 tentativas por chunk, de Y −64 a 0). A estimativa é cerca de 4 horas de mineração em galerias para 44 blocos. Diga se achou minério demais ou de menos.
 
 ### 2. Fusão de cada peça e cada ferramenta
 
@@ -141,12 +141,13 @@ Nota: as placas da armadura não têm sombra própria (elas usam renderização 
 ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário, o seu modo de jogo e os blocos do mundo.
 
 Achar o minério
-1. A Brasita aparece em qualquer bioma do mundo comum, então `/locate biome` não ajuda. Vá para as cavernas entre Y 0 e 64. Use `/locate biome minecraft:dripstone_caves` ou `/locate biome minecraft:lush_caves` só para chegar a cavernas grandes.
-2. Procure cavernas com lava entre Y 0 e 64. A Brasita aparece só a até 5 blocos de lava, em pedra. Ela pode ser rara. Diga se achou de menos.
+1. A Brasita aparece em qualquer bioma do mundo comum, então `/locate biome` não ajuda. Vá para as cavernas entre Y −64 e 64. Use `/locate biome minecraft:dripstone_caves` ou `/locate biome minecraft:lush_caves` só para chegar a cavernas grandes.
+2. Procure cavernas com lava entre Y −64 e 64, sobretudo os lagos de lava abaixo de Y −54. A Brasita aparece só a até 5 blocos de lava. Na pedra ela é o Minério de brasita. Na deepslate ela é o Minério de brasita de ardosiabissal (bloco novo, dureza 4,5, mesmo bruto). São 48 tentativas por chunk, e a estimativa é cerca de 3 horas perto de lava para 44 blocos. Diga se achou de menos.
 3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
-4. Se não achar minério, cave um buraco de 1 bloco e fique com os pés dentro de um bloco de pedra (ou granito, diorito, andesito). A veia só troca o bloco de destino (pedra, granito, diorito ou andesito); no ar nada acontece. Execute `/place feature tradeoff_ores:ore_brasita ~ ~ ~`. Confirme que aparece minério. O `/place feature` não testa a regra da lava: a veia nasce mesmo longe dela. O comando `/locate` não acha veias.
-5. Quebre um bloco com picareta de diamante. Confirme que cai 1 brasita bruta. Com picareta de ferro, confirme que não cai nada.
-6. Funda a brasita bruta no forno. Confirme que sai 1 fragmento. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
+4. Se não achar minério, cave um buraco de 1 bloco e fique com os pés dentro de um bloco de pedra (ou granito, diorito, andesito) ou de deepslate. A veia troca pedra por Minério de brasita e deepslate por Minério de brasita de ardosiabissal; no ar nada acontece. Execute `/place feature tradeoff_ores:ore_brasita ~ ~ ~`. Confirme que aparece minério. O `/place feature` não testa a regra da lava: a veia nasce mesmo longe dela. O comando `/locate` não acha veias.
+5. Quebre um bloco com picareta de diamante. Confirme que cai 1 brasita bruta. Com picareta de ferro, confirme que não cai nada. Repita com o Minério de brasita de ardosiabissal: ele também solta 1 brasita bruta, e o Toque de Seda solta o próprio bloco. Confirme que a picareta da Brasita não quebra nenhum dos dois blocos na área 3×3.
+6. Confira o bloco de deepslate: procure Minério de brasita de ardosiabissal na deepslate perto de lava, abaixo de Y 0. Quebre com picareta de diamante e confirme 1 brasita bruta. Quebre com Toque de Seda e confirme que cai o próprio bloco.
+7. Funda a brasita bruta no forno. Confirme que sai 1 fragmento. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
 
 Fundir e conferir os números
 1. Pegue lingotes com `/give @s tradeoff_ores:brasita_ingot 64` e peças base no modo criativo.
@@ -160,7 +161,7 @@ Conjunto
 3. Bata em um mob com o conjunto e sem ele. Confirme que a repulsão recebida cai.
 
 Ferramentas
-1. Picareta: quebre pedra. Confirme linha de 3 (ferro) ou 3×3 (diamante, netherite). Confirme que só a pedra quebra e que terra e minérios ficam. Agache e confirme que quebra só 1 bloco. Cave para baixo com a de ferro e confirme que a linha segue o eixo x.
+1. Picareta: quebre pedra. Confirme linha de 3 (ferro) ou 3×3 (diamante, netherite). Confirme que só a pedra quebra e que terra e minérios ficam. Agache e confirme que quebra só 1 bloco. Cave para baixo com a de ferro e confirme que a linha de 3 fica atravessada ao seu olhar, da esquerda para a direita (norte ou sul: eixo x; leste ou oeste: eixo z).
 2. Machado: ataque um mob com escudo (zumbi com escudo ou outro jogador). Confirme que o escudo fica desligado por mais tempo que com um machado comum.
 3. Pá: bata em um mob. Confirme a repulsão maior. Confirme com `/attribute @s minecraft:attack_knockback get` o valor 1,0 (netherite).
 4. Enxada: use em plantações maduras. Confirme que ela colhe a área e não replanta. Confirme que a fome cai um pouco.
@@ -172,7 +173,7 @@ ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário,
 
 Achar o minério
 1. Execute `/locate biome minecraft:lush_caves` e vá até o bioma. Se o comando não achar o bioma, crie um mundo novo ou explore mais longe.
-2. Procure minério no teto e nas paredes das cavernas exuberantes.
+2. Procure minério no teto e nas paredes das cavernas exuberantes. São 64 tentativas por chunk (Y −64 a 64), e a estimativa é cerca de 4 horas para 44 blocos.
 3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
 4. Se não achar minério, cave um buraco de 1 bloco e fique com os pés dentro de um bloco de pedra (ou granito, diorito, andesito). A veia só troca o bloco de destino (pedra, granito, diorito ou andesito); no ar nada acontece. Execute `/place feature tradeoff_ores:ore_vitalita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
 5. Quebre um bloco com picareta de diamante. Confirme que cai 1 vitalita bruta. Com picareta de ferro, confirme que não cai nada.
@@ -195,7 +196,8 @@ Ferramentas
 2. Machado: corte folhas de carvalho. Confirme que caem mais maçãs. Teste com Fortuna e Toque de Seda: os extras ignoram os dois.
 3. Pá: cave grama. Confirme sementes de trigo e mudas extras.
 4. Enxada: ara perto de plantações novas. Confirme que elas crescem um estágio às vezes e que a fome cai. Agache e confirme que não cresce nada.
-5. Espada: bata em um mob com vida baixa. Confirme que você cura 15% do dano.
+5. Enxada: ara longe de plantações. Confirme que a fome não cai.
+6. Espada: bata em um mob com vida baixa. Confirme que você cura 15% do dano.
 
 ### 11. Pluminita (Salto)
 
@@ -203,7 +205,7 @@ ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário,
 
 Achar o minério
 1. Execute `/locate biome minecraft:dripstone_caves` e vá até o bioma. Se o comando não achar o bioma, crie um mundo novo ou explore mais longe.
-2. Procure minério nas paredes e nos blocos de espeleotema. Ela pode ser rara. Diga se achou de menos.
+2. Procure minério nas paredes e nos blocos de espeleotema. São 52 tentativas por chunk (Y −64 a 64), e a estimativa é cerca de 4 horas para 44 blocos. Diga se achou de menos.
 3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
 4. Se não achar minério, cave um buraco de 1 bloco e fique com os pés dentro de um bloco de pedra ou de dripstone. A veia só troca o bloco de destino (pedra, granito, diorito, andesito ou dripstone); no ar nada acontece. Execute `/place feature tradeoff_ores:ore_pluminita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
 5. Quebre um bloco com picareta de diamante. Confirme que cai 1 pluminita bruta. Com picareta de ferro, confirme que não cai nada.
@@ -233,7 +235,7 @@ ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário,
 
 Achar o minério
 1. Execute `/locate biome minecraft:jagged_peaks` e vá até o bioma. Se o comando não achar o bioma, crie um mundo novo ou explore mais longe.
-2. Suba acima de Y 100. A Zefirita aparece em pedra e calcita dos picos (`minecraft:jagged_peaks`, `minecraft:frozen_peaks` e `minecraft:stony_peaks`).
+2. Suba acima de Y 100. São 92 tentativas por chunk (Y 100 a 256), e a estimativa é cerca de 4 horas para 44 blocos, sem contar a viagem. Os picos são um bioma raro. A Zefirita aparece em pedra e calcita dos picos (`minecraft:jagged_peaks`, `minecraft:frozen_peaks` e `minecraft:stony_peaks`).
 3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
 4. Se não achar minério, cave um buraco de 1 bloco e fique com os pés dentro de um bloco de pedra ou de calcita. A veia só troca o bloco de destino (pedra, granito, diorito, andesito ou calcita); no ar nada acontece. Execute `/place feature tradeoff_ores:ore_zefirita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
 5. Quebre um bloco com picareta de diamante. Confirme que cai 1 zefirita bruta. Com picareta de ferro, confirme que não cai nada.
@@ -262,7 +264,7 @@ ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário,
 
 Achar o minério
 1. Execute `/locate biome minecraft:deep_dark` e vá até o bioma. Se o comando não achar o bioma, crie um mundo novo ou explore mais longe.
-2. Procure minério no Deep Dark, abaixo de Y −20. Cuidado com o Warden.
+2. Procure minério no Deep Dark, abaixo de Y −20. São 13 tentativas por chunk (Y −64 a −20), e a estimativa é cerca de 4 horas para 44 blocos. Cuidado com o Warden.
 3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
 4. Se não achar minério, cave um buraco de 1 bloco e fique com os pés dentro de um bloco de deepslate ou de tufo. A veia só troca o bloco de destino (deepslate ou tufo); no ar nada acontece. Execute `/place feature tradeoff_ores:ore_umbrita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
 5. Quebre um bloco com picareta de diamante. Confirme que cai 1 umbrita bruta. Com picareta de ferro, confirme que não cai nada.
@@ -287,14 +289,21 @@ Ferramentas
 
 ### 14. Perguntas para o dono
 
-Responda cada pergunta depois de jogar.
+O dono respondeu as perguntas 1 a 4 e 6 em 2026-12-05. A pergunta 5 espera o teste final.
 
-1. Pá da Pluminita: o lançamento sobe cerca de 1,25 bloco. No meio da queda, ele age como um pulo novo. A altura é boa?
-2. Picareta de ferro da Brasita: ao cavar para baixo ou para cima, ela quebra a linha no eixo x fixo. Isso parece estranho?
-3. Celerita: o embalo de mineração conta os blocos extras do machado e da pá. Isso é bom?
-4. Enxada da Celerita: cada bloco arado gasta ×3 de durabilidade. A conta é justa na área 3×3?
-5. Brasita e Pluminita: elas ficaram raras nos seus lugares? Diga quantos blocos você achou por hora.
-6. O conjunto da Celerita soma os blocos extras da picareta da Brasita (3×3 chega a +20% de uma vez). Fica assim?
+Respondidas:
+
+1. Pá da Pluminita: a altura é boa. Sem mudança.
+2. Picareta de ferro da Brasita: corrigido. Para cima ou para baixo, a linha de 3 fica atravessada ao olhar horizontal, da esquerda para a direita (norte ou sul: eixo x; leste ou oeste: eixo z).
+3. Embalo da Celerita: continua contando os blocos extras do machado e da pá. Sem mudança.
+4. Enxada da Celerita: ×3 de durabilidade por bloco fica como está. Sem mudança.
+5. Raridade dos 6 minérios: a medição do Plano 3 ajustou os valores. A resposta final vem do teste do dono (pergunta aberta 1).
+6. Embalo e a picareta da Brasita: corrigido. O embalo conta só o bloco principal, não os blocos extras.
+
+Perguntas ainda abertas:
+
+1. Raridade dos 6 minérios: a estimativa é cerca de 4 horas de mineração em galerias para 44 blocos. Depois de jogar a versão final, diga se eles ficaram raros demais ou comuns demais. Diga quantos blocos você achou por hora.
+2. Golpe em área da espada: o golpe em área da espada usa o dano normal. Ele não usa o multiplicador do minério e não usa o bônus de "pelas costas". Só o alvo principal recebe o multiplicador. Isso está certo para você?
 
 ## Parte B: comandos do construtor
 
@@ -306,3 +315,4 @@ Responda cada pergunta depois de jogar.
 6. Confirme que, na barra de itens, as ferramentas fundidas mostram a placa pequena e a picareta comum (último espaço) fica igual ao do jogo.
 7. Para o Iris, execute `./gradlew runClient -Piris`. Esse comando adiciona Iris e Sodium à execução de desenvolvimento. O Iris trava dentro do teste de cliente, por isso a conferência com shader é manual.
 8. Na primeira vez, feche o jogo e ponha o pacote de shader na pasta `run/shaderpacks`. Execute o comando de novo e siga a seção 7.
+9. Para medir a raridade, execute `./gradlew runGameTest -PoreSurvey -PoreSurveySeeds=<seed> -PgametestFilter="tradeoff_ores_test:ore_survey_*"`. Use uma seed por execução.
