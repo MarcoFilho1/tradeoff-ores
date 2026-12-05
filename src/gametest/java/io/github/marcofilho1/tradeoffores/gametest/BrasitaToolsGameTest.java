@@ -4,6 +4,7 @@ package io.github.marcofilho1.tradeoffores.gametest;
 import io.github.marcofilho1.tradeoffores.core.OreType;
 import io.github.marcofilho1.tradeoffores.fusion.Fusion;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
+import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -99,6 +100,18 @@ public class BrasitaToolsGameTest {
 		helper.assertBlockPresent(Blocks.IRON_ORE, new BlockPos(1, 1, 3));
 		helper.assertBlockPresent(Blocks.CHEST, new BlockPos(3, 3, 3));
 		helper.assertBlockPresent(Blocks.BEDROCK, new BlockPos(3, 1, 3));
+		helper.assertTrue(countWall(helper, Blocks.STONE) == 0, "a pedra em volta devia sair, sobraram " + countWall(helper, Blocks.STONE));
+		helper.succeed();
+	}
+
+	@GameTest
+	public void picaretaNaoQuebraBrasitaDeDeepslateNemDePedra(GameTestHelper helper) {
+		ServerPlayer p = facingWall(helper, fused(Items.NETHERITE_PICKAXE));
+		helper.setBlock(new BlockPos(1, 1, 3), ModBlocks.deepslateBrasitaOre());
+		helper.setBlock(new BlockPos(3, 3, 3), ModBlocks.oreBlock(OreType.BRASITA));
+		breakAt(helper, p, new BlockPos(2, 2, 3));
+		helper.assertBlockPresent(ModBlocks.deepslateBrasitaOre(), new BlockPos(1, 1, 3));
+		helper.assertBlockPresent(ModBlocks.oreBlock(OreType.BRASITA), new BlockPos(3, 3, 3));
 		helper.assertTrue(countWall(helper, Blocks.STONE) == 0, "a pedra em volta devia sair, sobraram " + countWall(helper, Blocks.STONE));
 		helper.succeed();
 	}

@@ -6,7 +6,10 @@ import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
 import io.github.marcofilho1.tradeoffores.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
@@ -84,6 +87,53 @@ public class OreBlocksGameTest {
 	@GameTest
 	public void brasitaToqueDeSedaDaOBloco(GameTestHelper helper) {
 		silkTouchDropsBlock(helper, OreType.BRASITA);
+	}
+
+	// Brasita de deepslate: o bloco vem do registro pelo id, para o teste falhar se ele nao existir.
+	private static Block deepslateBrasita(GameTestHelper helper) {
+		Identifier id = TradeoffOres.id("deepslate_brasita_ore");
+		helper.assertTrue(BuiltInRegistries.BLOCK.containsKey(id), "bloco " + id + " nao registrado");
+		return BuiltInRegistries.BLOCK.getValue(id);
+	}
+
+	@GameTest
+	public void brasitaDeDeepslateComPicaretaDeDiamanteDaBruto(GameTestHelper helper) {
+		helper.setBlock(ORE, deepslateBrasita(helper));
+		ServerPlayer player = playerWith(helper, new ItemStack(Items.DIAMOND_PICKAXE));
+		player.gameMode.destroyBlock(helper.absolutePos(ORE));
+		helper.succeedWhen(() -> helper.assertItemEntityPresent(ModItems.raw(OreType.BRASITA), ORE, 3.0));
+	}
+
+	@GameTest
+	public void brasitaDeDeepslateComPicaretaDeFerroNaoDaNada(GameTestHelper helper) {
+		helper.setBlock(ORE, deepslateBrasita(helper));
+		ServerPlayer player = playerWith(helper, new ItemStack(Items.IRON_PICKAXE));
+		player.gameMode.destroyBlock(helper.absolutePos(ORE));
+		helper.runAfterDelay(5, () -> {
+			helper.assertItemEntityNotPresent(ModItems.raw(OreType.BRASITA), ORE, 3.0);
+			helper.succeed();
+		});
+	}
+
+	@GameTest
+	public void brasitaDeDeepslateToqueDeSedaDaOBloco(GameTestHelper helper) {
+		Block block = deepslateBrasita(helper);
+		helper.setBlock(ORE, block);
+		ItemStack pick = new ItemStack(Items.DIAMOND_PICKAXE);
+		pick.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+				.getOrThrow(Enchantments.SILK_TOUCH), 1);
+		ServerPlayer player = playerWith(helper, pick);
+		player.gameMode.destroyBlock(helper.absolutePos(ORE));
+		helper.succeedWhen(() -> helper.assertItemEntityPresent(block.asItem(), ORE, 3.0));
+	}
+
+	@GameTest
+	public void brasitaDeDeepslateTemDureza4e5(GameTestHelper helper) {
+		Block block = deepslateBrasita(helper);
+		helper.assertTrue(block.defaultBlockState().getDestroySpeed(helper.getLevel(), helper.absolutePos(ORE)) == 4.5f,
+				"dureza esperada 4,5");
+		helper.assertTrue(block.getExplosionResistance() == 3.0f, "resistencia esperada 3,0");
+		helper.succeed();
 	}
 
 	@GameTest

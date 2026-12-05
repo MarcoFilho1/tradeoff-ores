@@ -53,6 +53,12 @@ ORES = [
      "emblem": [".XX.", "XDXX"], "emblem_cols": {"X": 3, "D": 0}},  # olho com a pupila escura
 ]
 
+# Variantes so do bloco (sem bruto, lingote nem ferramentas): mesmo minerio sobre outra pedra.
+# A semente e a do minerio base, entao os cristais ficam no mesmo lugar, como no ferro de deepslate.
+BLOCK_VARIANTS = [
+    {"id": "deepslate_brasita", "base": "brasita", "stone": "deepslate"},
+]
+
 
 def rng(seed):
     """mulberry32, igual ao rascunho."""
@@ -428,6 +434,16 @@ def main():
         for tool in TOOL_PLATE:
             draw_tool_plate(o, tool).save(os.path.join(TEX, "item", "overlay", oid + "_" + tool + ".png"))
         print("ok", oid)
+
+    by_id = {o["id"]: o for o in ORES}
+    for v in BLOCK_VARIANTS:
+        base = by_id[v["base"]]
+        r = rng(base["seed"])
+        img = Img()
+        draw_stone(img, v["stone"], r)
+        draw_ore(img, base["pal"], r)
+        img.save(os.path.join(TEX, "block", v["id"] + "_ore.png"))
+        print("ok", v["id"])
 
 
 if __name__ == "__main__":

@@ -76,7 +76,7 @@ Veja [docs/teste-no-jogo.md](docs/teste-no-jogo.md).
 - As placas da armadura não têm sombra (renderização cutout). O dono pode decidir sobre isso.
 - As definições de item do jogo (`assets/minecraft/items`) são substituídas para as 15 ferramentas que aceitam fusão.
 - Licença: MIT (veja o arquivo LICENSE).
-- A geração do mundo não foi ajustada: veias de até 3 blocos. Veias por parte do mundo: Celerita 2, Brasita 24 tentativas (só perto de lava), Vitalita 4, Pluminita 4, Zefirita 6, Umbrita 4. Brasita e Pluminita podem ser raras nos seus lugares.
+- A geração do mundo está ajustada para cerca de 4 horas de mineração em galerias, no lugar certo, para cada 44 blocos de minério (veias de até 3 blocos). Tentativas por chunk: Celerita 18 (Y −64 a 0), Brasita 48 (Y −64 a 64, só perto de lava; a pedra dá o Minério de brasita e a deepslate dá o Minério de brasita de ardosiabissal), Vitalita 64, Pluminita 52, Zefirita 92 (Y 100 a 256), Umbrita 13 (Y −64 a −20). Muitas tentativas falham: caem fora da rocha do bioma, no ar ou na água.
 
 ## Desenvolvimento
 

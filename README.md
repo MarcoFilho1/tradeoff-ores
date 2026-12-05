@@ -76,7 +76,7 @@ See [docs/teste-no-jogo.md](docs/teste-no-jogo.md) (Portuguese).
 - Armor plates have no drop shadow (cutout render type). The owner may decide on this.
 - The vanilla item definitions (`assets/minecraft/items`) are overridden for the 15 fusable tools.
 - License: MIT (see LICENSE).
-- Worldgen is untuned: veins of up to 3 blocks. Veins per chunk: Celerita 2, Brasita 24 attempts (only near lava), Vitalita 4, Pluminita 4, Zefirita 6, Umbrita 4. Brasita and Pluminita may be scarce in their places.
+- Worldgen is tuned for about 4 hours of tunnel mining per 44 blocks of ore, in the right place (veins of up to 3 blocks). Attempts per chunk: Celerita 18 (Y -64 to 0), Brasita 48 (Y -64 to 64, only near lava; stone gives Brasite ore and deepslate gives Deepslate brasite ore), Vitalita 64, Pluminita 52, Zefirita 92 (Y 100 to 256), Umbrita 13 (Y -64 to -20). Most attempts miss: they fall outside the biome rock, in air or in water.
 
 ## Development
 

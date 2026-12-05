@@ -1,9 +1,13 @@
 package io.github.marcofilho1.tradeoffores.gametest;
 
+import java.io.IOException;
 import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -72,7 +76,7 @@ public final class OreSurvey {
 	// em chunks de planicie; num mundo normal eles nascem em todo o Overworld com a mesma densidade.
 	static {
 		BANDS.put(OreType.CELERITA, new Band(-64, 0, Set.of(Biomes.PLAINS)));
-		BANDS.put(OreType.BRASITA, new Band(0, 64, Set.of(Biomes.PLAINS)));
+		BANDS.put(OreType.BRASITA, new Band(-64, 64, Set.of(Biomes.PLAINS)));
 		BANDS.put(OreType.VITALITA, new Band(-64, 64, Set.of(Biomes.LUSH_CAVES)));
 		BANDS.put(OreType.PLUMINITA, new Band(-64, 64, Set.of(Biomes.DRIPSTONE_CAVES)));
 		BANDS.put(OreType.ZEFIRITA, new Band(100, 256, Set.of(Biomes.JAGGED_PEAKS, Biomes.FROZEN_PEAKS, Biomes.STONY_PEAKS)));
@@ -127,8 +131,26 @@ public final class OreSurvey {
 		ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION,
 				TradeoffOres.id("survey_" + Long.toUnsignedString(seed)));
 		pendingSeed = seed;
-		return new SurveyLevel(server, (Executor) field(server, "executor"),
-				(LevelStorageSource.LevelStorageAccess) field(server, "storageSource"), key, stem, seed);
+		LevelStorageSource.LevelStorageAccess storage = (LevelStorageSource.LevelStorageAccess) field(server, "storageSource");
+		deleteSavedChunks(storage.getDimensionPath(key));
+		return new SurveyLevel(server, (Executor) field(server, "executor"), storage, key, stem, seed);
+	}
+
+	/**
+	 * O servidor salva os chunks do nivel extra ao parar. Sem apagar a pasta, uma segunda rodada com a
+	 * mesma seed leria chunks gerados com a geracao antiga e o levantamento mediria dados velhos.
+	 */
+	private static void deleteSavedChunks(Path dimensionDir) {
+		if (!Files.exists(dimensionDir)) {
+			return;
+		}
+		try (var paths = Files.walk(dimensionDir)) {
+			for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
+				Files.delete(path);
+			}
+		} catch (IOException e) {
+			throw new IllegalStateException("nao apagou " + dimensionDir, e);
+		}
 	}
 
 	/** Fracao das amostras de bioma do chunk, dentro da faixa do minerio, que sao do bioma dele. */
@@ -194,10 +216,14 @@ public final class OreSurvey {
 	/** Gera o chunk ate o fim e conta os blocos de cada minerio nele. */
 	public static Map<OreType, Count> count(ServerLevel level, ChunkPos pos) {
 		ChunkAccess chunk = level.getChunk(pos.x(), pos.z(), ChunkStatus.FULL, true);
-		Map<OreType, Block> blocks = new EnumMap<>(OreType.class);
+		// A Brasita tem dois blocos (pedra e deepslate); os dois contam como Brasita.
+		Map<OreType, List<Block>> blocks = new EnumMap<>(OreType.class);
 		for (OreType ore : OreType.values()) {
-			blocks.put(ore, ModBlocks.oreBlock(ore));
+			blocks.put(ore, ore == OreType.BRASITA
+					? List.of(ModBlocks.oreBlock(ore), ModBlocks.deepslateBrasitaOre())
+					: List.of(ModBlocks.oreBlock(ore)));
 		}
+		List<Block> allOres = ModBlocks.allOreBlocks();
 		int[] total = new int[OreType.values().length];
 		int[] exposed = new int[OreType.values().length];
 		int[] lowest = new int[OreType.values().length];
@@ -208,7 +234,7 @@ public final class OreSurvey {
 		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 		for (int i = 0; i < sections.length; i++) {
 			LevelChunkSection section = sections[i];
-			if (section.hasOnlyAir() || !section.maybeHas(s -> blocks.containsValue(s.getBlock()))) {
+			if (section.hasOnlyAir() || !section.maybeHas(s -> allOres.contains(s.getBlock()))) {
 				continue;
 			}
 			int baseY = chunk.getSectionYFromSectionIndex(i) << 4;
@@ -217,7 +243,7 @@ public final class OreSurvey {
 					for (int z = 0; z < 16; z++) {
 						Block block = section.getBlockState(x, y, z).getBlock();
 						for (OreType ore : OreType.values()) {
-							if (block != blocks.get(ore)) {
+							if (!blocks.get(ore).contains(block)) {
 								continue;
 							}
 							total[ore.ordinal()]++;

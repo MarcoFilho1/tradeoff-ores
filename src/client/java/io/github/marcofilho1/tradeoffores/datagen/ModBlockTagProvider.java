@@ -17,7 +17,7 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.Provider registries) {
-		ModBlocks.oreBlocks().values().forEach(block -> {
+		ModBlocks.allOreBlocks().forEach(block -> {
 			valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(block);
 			valueLookupBuilder(BlockTags.NEEDS_DIAMOND_TOOL).add(block);
 		});

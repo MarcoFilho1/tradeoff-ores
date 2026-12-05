@@ -36,7 +36,7 @@ public class ModModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateBlockStateModels(BlockModelGenerators generators) {
-		ModBlocks.oreBlocks().values().forEach(generators::createTrivialCube);
+		ModBlocks.allOreBlocks().forEach(generators::createTrivialCube);
 	}
 
 	@Override

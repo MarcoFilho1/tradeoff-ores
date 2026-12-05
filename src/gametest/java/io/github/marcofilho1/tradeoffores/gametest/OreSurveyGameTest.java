@@ -113,13 +113,10 @@ public class OreSurveyGameTest {
 
 	/**
 	 * Variantes do filtro de lava da Brasita: {minY, maxY, raio, alvo, nome}. A primeira e a geracao
-	 * atual; as outras sao opcoes para a proposta de raridade.
+	 * atual (pedra e deepslate, Y -64..64, raio 5).
 	 */
 	private static final Object[][] LAVA_VARIANTS = {
-		{0, 64, 5, BlockTags.STONE_ORE_REPLACEABLES, "atual: pedra, Y 0..64, raio 5"},
-		{-64, -1, 5, BlockTags.DEEPSLATE_ORE_REPLACEABLES, "deepslate, Y -64..-1, raio 5"},
-		{0, 64, 8, BlockTags.STONE_ORE_REPLACEABLES, "pedra, Y 0..64, raio 8"},
-		{-64, 64, 5, BlockTags.BASE_STONE_OVERWORLD, "pedra e deepslate, Y -64..64, raio 5"},
+		{-64, 64, 5, BlockTags.BASE_STONE_OVERWORLD, "atual: pedra e deepslate, Y -64..64, raio 5"},
 	};
 
 	private static final int[] ATTEMPT_SIZES = {3, 4, 5, 6, 8};
