@@ -12,11 +12,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/umbrita_pickaxe"
+              "model": "tradeoff_ores:item/overlay/zefirita_pickaxe"
             }
           ]
         },
-        "when": "umbrita"
+        "when": "zefirita"
       },
       {
         "model": {
@@ -44,11 +44,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/pluminita_pickaxe"
+              "model": "tradeoff_ores:item/overlay/vitalita_pickaxe"
             }
           ]
         },
-        "when": "pluminita"
+        "when": "vitalita"
       },
       {
         "model": {
@@ -76,11 +76,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/vitalita_pickaxe"
+              "model": "tradeoff_ores:item/overlay/pluminita_pickaxe"
             }
           ]
         },
-        "when": "vitalita"
+        "when": "pluminita"
       },
       {
         "model": {
@@ -92,11 +92,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/zefirita_pickaxe"
+              "model": "tradeoff_ores:item/overlay/umbrita_pickaxe"
             }
           ]
         },
-        "when": "zefirita"
+        "when": "umbrita"
       }
     ],
     "fallback": {

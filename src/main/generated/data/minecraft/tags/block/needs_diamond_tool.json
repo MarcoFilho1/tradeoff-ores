@@ -1,10 +1,10 @@
 {
   "values": [
-    "tradeoff_ores:umbrita_ore",
+    "tradeoff_ores:zefirita_ore",
     "tradeoff_ores:brasita_ore",
-    "tradeoff_ores:pluminita_ore",
-    "tradeoff_ores:celerita_ore",
     "tradeoff_ores:vitalita_ore",
-    "tradeoff_ores:zefirita_ore"
+    "tradeoff_ores:celerita_ore",
+    "tradeoff_ores:pluminita_ore",
+    "tradeoff_ores:umbrita_ore"
   ]
 }

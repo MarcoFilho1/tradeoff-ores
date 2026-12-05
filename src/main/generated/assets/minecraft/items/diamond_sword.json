@@ -12,11 +12,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/umbrita_sword"
+              "model": "tradeoff_ores:item/overlay/zefirita_sword"
             }
           ]
         },
-        "when": "umbrita"
+        "when": "zefirita"
       },
       {
         "model": {
@@ -44,11 +44,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/pluminita_sword"
+              "model": "tradeoff_ores:item/overlay/vitalita_sword"
             }
           ]
         },
-        "when": "pluminita"
+        "when": "vitalita"
       },
       {
         "model": {
@@ -76,11 +76,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/vitalita_sword"
+              "model": "tradeoff_ores:item/overlay/pluminita_sword"
             }
           ]
         },
-        "when": "vitalita"
+        "when": "pluminita"
       },
       {
         "model": {
@@ -92,11 +92,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/zefirita_sword"
+              "model": "tradeoff_ores:item/overlay/umbrita_sword"
             }
           ]
         },
-        "when": "zefirita"
+        "when": "umbrita"
       }
     ],
     "fallback": {

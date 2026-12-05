@@ -89,12 +89,12 @@ public class ModLangProvider extends FabricLanguageProvider {
 		b.add("tradeoff_ores.tooltip.celerita.hoe_line", pt ? "Ara uma linha de 3 blocos" : "Tills a line of 3 blocks");
 		b.add("tradeoff_ores.tooltip.celerita.hoe_area", pt ? "Ara uma área de 3×3 blocos" : "Tills a 3×3 area");
 		b.add("tradeoff_ores.tooltip.attr.attack_knockback", pt ? "%s de repulsão" : "%s knockback");
-		b.add("tradeoff_ores.tooltip.attr.max_health", pt ? "%s corações de vida máxima" : "%s hearts of max health");
+		b.add("tradeoff_ores.tooltip.attr.max_health", pt ? "%s de vida máxima (corações)" : "%s hearts of max health");
 		b.add("tradeoff_ores.tooltip.attr.jump_strength", pt ? "%s de força do pulo" : "%s jump strength");
-		b.add("tradeoff_ores.tooltip.attr.safe_fall_distance", pt ? "%s blocos de queda sem dano" : "%s blocks of safe fall");
+		b.add("tradeoff_ores.tooltip.attr.safe_fall_distance", pt ? "%s de queda sem dano (blocos)" : "%s blocks of safe fall");
 		b.add("tradeoff_ores.tooltip.attr.armor", pt ? "%s de proteção da armadura" : "%s armor protection");
-		b.add("tradeoff_ores.tooltip.attr.block_interaction_range", pt ? "%s bloco de alcance" : "%s block reach");
-		b.add("tradeoff_ores.tooltip.attr.entity_interaction_range", pt ? "%s bloco de alcance de ataque" : "%s attack reach");
+		b.add("tradeoff_ores.tooltip.attr.block_interaction_range", pt ? "%s de alcance (blocos)" : "%s block reach");
+		b.add("tradeoff_ores.tooltip.attr.entity_interaction_range", pt ? "%s de alcance de ataque (blocos)" : "%s attack reach");
 		b.add("tradeoff_ores.tooltip.special.exhaustion", pt ? "%s de exaustão (a fome cai mais rápido)" : "%s exhaustion (hunger drops faster)");
 		b.add("tradeoff_ores.tooltip.special.detection", pt ? "−%s de distância de detecção dos mobs" : "−%s mob detection distance");
 		b.add("tradeoff_ores.tooltip.brasita.pickaxe_line", pt ? "Quebra pedra em linha de 3 blocos" : "Breaks stone in a line of 3 blocks");
@@ -105,7 +105,7 @@ public class ModLangProvider extends FabricLanguageProvider {
 		b.add("tradeoff_ores.tooltip.brasita.hoe_area", pt ? "Colhe plantações maduras em área de 3×3" : "Harvests ripe crops in a 3×3 area");
 		b.add("tradeoff_ores.tooltip.brasita.hoe_cost", pt ? "Não replanta e gasta fome" : "Does not replant and costs hunger");
 		b.add("tradeoff_ores.tooltip.vitalita.pickaxe_heal", pt
-				? "Quebrar minério cura %s coração (1 vez a cada 10 s)" : "Breaking ore heals %s heart (once every 10 s)");
+				? "Quebrar minério cura %s (corações), 1 vez a cada 10 s" : "Breaking ore heals %s hearts (once every 10 s)");
 		b.add("tradeoff_ores.tooltip.vitalita.axe_apple", pt
 				? "Folhas dão uma maçã extra com %s de chance" : "Leaves drop an extra apple with %s chance");
 		b.add("tradeoff_ores.tooltip.vitalita.shovel_seed", pt
@@ -121,7 +121,7 @@ public class ModLangProvider extends FabricLanguageProvider {
 		b.add("tradeoff_ores.tooltip.pluminita.axe_air", pt
 				? "Cortar no ar: lentidão ÷%s (o jogo usa ÷5)" : "Chopping in the air: slowdown ÷%s (the game uses ÷5)");
 		b.add("tradeoff_ores.tooltip.pluminita.shovel_launch", pt
-				? "Shift + botão direito: joga 1 bloco para cima (recarga de %s s)" : "Shift + right click: launches you 1 block up (%s s cooldown)");
+				? "Shift + botão direito: joga cerca de 1 bloco para cima (recarga de %s s)" : "Shift + right click: launches you about 1 block up (%s s cooldown)");
 		b.add("tradeoff_ores.tooltip.pluminita.shovel_cost", pt ? "Gasta 2 de durabilidade por uso" : "Costs 2 durability per use");
 		b.add("tradeoff_ores.tooltip.pluminita.sword_air", pt ? "Golpes na queda causam ×%s de dano" : "Falling hits deal ×%s damage");
 		b.add("tradeoff_ores.tooltip.pluminita.sword_ground", pt ? "Golpes no chão causam ×%s de dano" : "Hits on the ground deal ×%s damage");
@@ -131,7 +131,7 @@ public class ModLangProvider extends FabricLanguageProvider {
 				? "Cavar sem barulho (%s de chance)" : "Digs silently (%s chance)");
 		b.add("tradeoff_ores.tooltip.umbrita.axe_blind", pt ? "O golpe deixa o alvo cego por %s s" : "The hit blinds the target for %s s");
 		b.add("tradeoff_ores.tooltip.umbrita.hoe_dark", pt
-				? "Plantações crescem no escuro em %s blocos ao redor" : "Crops grow in the dark within %s blocks");
+				? "Plantações crescem no escuro (raio em blocos: %s)" : "Crops grow in the dark within %s blocks");
 		b.add("tradeoff_ores.tooltip.umbrita.sword_back", pt ? "Golpes pelas costas causam ×%s de dano" : "Hits from behind deal ×%s damage");
 		b.add("tradeoff_ores.tooltip.umbrita.sword_front", pt ? "Golpes de frente causam ×%s de dano" : "Hits from the front deal ×%s damage");
 	}

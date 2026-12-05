@@ -172,16 +172,32 @@ class EffectTextTest {
     assertEquals("", EffectText.format(line));
   }
 
-  @Test void todaLinhaDeTodoMinerioTemTexto() {
-    for (OreType ore : OreType.values()) {
-      for (BaseTier tier : BaseTier.values()) {
-        for (ToolKind kind : ToolKind.values()) {
-          EffectText.lines(ore, tier, Optional.empty(), Optional.of(kind)).forEach(EffectText::format);
-        }
-        for (ArmorPiece piece : ArmorPiece.values()) {
-          EffectText.lines(ore, tier, Optional.of(piece), Optional.empty()).forEach(EffectText::format);
+  @Test void todaChaveEmitidaExisteNosArquivosDeIdioma() throws Exception {
+    for (String lang : List.of("pt_br", "en_us")) {
+      String json = java.nio.file.Files.readString(
+          java.nio.file.Path.of("src/main/generated/assets/tradeoff_ores/lang/" + lang + ".json"));
+      java.util.Set<String> missing = new java.util.TreeSet<>();
+      java.util.function.Consumer<String> check = key -> {
+        if (!json.contains("\"" + key + "\"")) missing.add(key);
+      };
+      for (OreType ore : OreType.values()) {
+        check.accept("tradeoff_ores.tooltip.set." + ore.id());
+        for (BaseTier tier : BaseTier.values()) {
+          for (ToolKind kind : ToolKind.values()) {
+            EffectText.lines(ore, tier, Optional.empty(), Optional.of(kind)).forEach(l -> {
+              EffectText.format(l);
+              check.accept(l.translationKey());
+            });
+          }
+          for (ArmorPiece piece : ArmorPiece.values()) {
+            EffectText.lines(ore, tier, Optional.of(piece), Optional.empty()).forEach(l -> {
+              EffectText.format(l);
+              check.accept(l.translationKey());
+            });
+          }
         }
       }
+      assertTrue(missing.isEmpty(), lang + " sem chaves: " + missing);
     }
   }
 

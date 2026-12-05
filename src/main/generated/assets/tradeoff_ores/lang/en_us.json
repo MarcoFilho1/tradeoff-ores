@@ -55,7 +55,7 @@
   "tradeoff_ores.tooltip.pluminita.axe_air": "Chopping in the air: slowdown ÷%s (the game uses ÷5)",
   "tradeoff_ores.tooltip.pluminita.pickaxe_air": "Mining in the air: slowdown ÷%s (the game uses ÷5)",
   "tradeoff_ores.tooltip.pluminita.shovel_cost": "Costs 2 durability per use",
-  "tradeoff_ores.tooltip.pluminita.shovel_launch": "Shift + right click: launches you 1 block up (%s s cooldown)",
+  "tradeoff_ores.tooltip.pluminita.shovel_launch": "Shift + right click: launches you about 1 block up (%s s cooldown)",
   "tradeoff_ores.tooltip.pluminita.sword_air": "Falling hits deal ×%s damage",
   "tradeoff_ores.tooltip.pluminita.sword_ground": "Hits on the ground deal ×%s damage",
   "tradeoff_ores.tooltip.set.brasita": "Full set: 60% less knockback",
@@ -76,7 +76,7 @@
   "tradeoff_ores.tooltip.vitalita.axe_apple": "Leaves drop an extra apple with %s chance",
   "tradeoff_ores.tooltip.vitalita.hoe_cost": "Costs hunger",
   "tradeoff_ores.tooltip.vitalita.hoe_grow": "When tilling, each nearby crop grows with %s chance",
-  "tradeoff_ores.tooltip.vitalita.pickaxe_heal": "Breaking ore heals %s heart (once every 10 s)",
+  "tradeoff_ores.tooltip.vitalita.pickaxe_heal": "Breaking ore heals %s hearts (once every 10 s)",
   "tradeoff_ores.tooltip.vitalita.shovel_sapling": "Dug grass gives an extra sapling with %s chance",
   "tradeoff_ores.tooltip.vitalita.shovel_seed": "Dug grass gives an extra seed with %s chance",
   "tradeoff_ores.tooltip.vitalita.sword_lifesteal": "Heals %s of the damage dealt"
