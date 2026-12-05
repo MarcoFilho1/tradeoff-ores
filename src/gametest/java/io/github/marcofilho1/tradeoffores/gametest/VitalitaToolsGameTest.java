@@ -289,6 +289,19 @@ public class VitalitaToolsGameTest {
 	}
 
 	@GameTest
+	public void enxadaSemPlantasGastaFome(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
+		helper.setBlock(new BlockPos(2, 0, 2), Blocks.DIRT);
+		BlockPos target = new BlockPos(2, 0, 2);
+		p.getAbilities().mayBuild = true;
+		float before = exhaustion(p);
+		till(helper, p, target);
+		helper.assertBlockPresent(Blocks.FARMLAND, target);
+		helper.assertTrue(exhaustion(p) > before, "area permitida sem plantas devia gastar exaustao");
+		helper.succeed();
+	}
+
+	@GameTest
 	public void enxadaGastaMeiaExaustao(GameTestHelper helper) {
 		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
 		BlockPos target = hoeSetup(helper, 3);

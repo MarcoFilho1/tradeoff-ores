@@ -161,7 +161,7 @@ Conjunto
 3. Bata em um mob com o conjunto e sem ele. Confirme que a repulsão recebida cai.
 
 Ferramentas
-1. Picareta: quebre pedra. Confirme linha de 3 (ferro) ou 3×3 (diamante, netherite). Confirme que só a pedra quebra e que terra e minérios ficam. Agache e confirme que quebra só 1 bloco. Cave para baixo com a de ferro e confirme que a linha segue o seu olhar (norte ou sul: eixo x; leste ou oeste: eixo z).
+1. Picareta: quebre pedra. Confirme linha de 3 (ferro) ou 3×3 (diamante, netherite). Confirme que só a pedra quebra e que terra e minérios ficam. Agache e confirme que quebra só 1 bloco. Cave para baixo com a de ferro e confirme que a linha de 3 fica atravessada ao seu olhar, da esquerda para a direita (norte ou sul: eixo x; leste ou oeste: eixo z).
 2. Machado: ataque um mob com escudo (zumbi com escudo ou outro jogador). Confirme que o escudo fica desligado por mais tempo que com um machado comum.
 3. Pá: bata em um mob. Confirme a repulsão maior. Confirme com `/attribute @s minecraft:attack_knockback get` o valor 1,0 (netherite).
 4. Enxada: use em plantações maduras. Confirme que ela colhe a área e não replanta. Confirme que a fome cai um pouco.
@@ -293,7 +293,7 @@ O dono respondeu as perguntas 1 a 4 e 6 em 2026-12-05. A pergunta 5 espera o tes
 Respondidas:
 
 1. Pá da Pluminita: a altura é boa. Sem mudança.
-2. Picareta de ferro da Brasita: corrigido. Para cima ou para baixo, a linha de 3 segue o olhar horizontal (norte ou sul: eixo x; leste ou oeste: eixo z).
+2. Picareta de ferro da Brasita: corrigido. Para cima ou para baixo, a linha de 3 fica atravessada ao olhar horizontal, da esquerda para a direita (norte ou sul: eixo x; leste ou oeste: eixo z).
 3. Embalo da Celerita: continua contando os blocos extras do machado e da pá. Sem mudança.
 4. Enxada da Celerita: ×3 de durabilidade por bloco fica como está. Sem mudança.
 5. Raridade dos 6 minérios: a medição do Plano 3 ajustou os valores. A resposta final vem do teste do dono (pergunta aberta 1).
@@ -302,7 +302,7 @@ Respondidas:
 Perguntas ainda abertas:
 
 1. Raridade dos 6 minérios: a estimativa é cerca de 4 horas de mineração em galerias para 44 blocos. Depois de jogar a versão final, diga se eles ficaram raros demais ou comuns demais. Diga quantos blocos você achou por hora.
-2. Varredura da espada: o golpe em área da espada usa o dano normal. Ele não usa o multiplicador do minério e não usa o bônus de "pelas costas". Só o alvo principal recebe o multiplicador. Isso está certo para você?
+2. Golpe em área da espada: o golpe em área da espada usa o dano normal. Ele não usa o multiplicador do minério e não usa o bônus de "pelas costas". Só o alvo principal recebe o multiplicador. Isso está certo para você?
 
 ## Parte B: comandos do construtor
 

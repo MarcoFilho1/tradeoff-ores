@@ -99,7 +99,7 @@ public class OreGenGameTest {
 
 	@GameTest
 	public void featuresColocamMinerioBrasitaDeDeepslate(GameTestHelper helper) {
-		helper.setBlock(CENTER.offset(4, 0, 0), Blocks.LAVA);
+		// A feature configurada nao olha para a lava (isso e do posicionamento); aqui so a troca por deepslate.
 		for (int x = 0; x <= 6; x++) {
 			for (int y = 0; y <= 6; y++) {
 				for (int z = 0; z <= 6; z++) {
@@ -107,7 +107,6 @@ public class OreGenGameTest {
 				}
 			}
 		}
-		helper.setBlock(CENTER.offset(4, 0, 0), Blocks.LAVA);
 		Block ore = BuiltInRegistries.BLOCK.getValue(TradeoffOres.id("deepslate_brasita_ore"));
 		helper.assertTrue(ore != Blocks.AIR, "bloco deepslate_brasita_ore nao registrado");
 		ServerLevel level = helper.getLevel();

@@ -142,13 +142,13 @@ public final class VitalitaToolBehaviors {
 		boolean acted = false;
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-GROW_RADIUS, -GROW_HEIGHT, -GROW_RADIUS),
 				center.offset(GROW_RADIUS, GROW_HEIGHT, GROW_RADIUS))) {
+			if (!AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)) {
+				continue;
+			}
+			acted = true;
 			BlockState state = level.getBlockState(pos);
-			if (state.getBlock() instanceof CropBlock
-					&& AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)) {
-				acted = true;
-				if (roll(level) < ToolNumbers.growChance(tier)) {
-					growOneStage(level, pos.immutable(), state);
-				}
+			if (state.getBlock() instanceof CropBlock && roll(level) < ToolNumbers.growChance(tier)) {
+				growOneStage(level, pos.immutable(), state);
 			}
 		}
 		if (acted) {
