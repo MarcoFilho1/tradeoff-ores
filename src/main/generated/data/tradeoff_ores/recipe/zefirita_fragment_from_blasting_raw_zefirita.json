@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "zefirita_fragment",
+  "ingredient": "tradeoff_ores:raw_zefirita",
+  "result": {
+    "id": "tradeoff_ores:zefirita_fragment"
+  }
+}

@@ -12,11 +12,91 @@
             },
             {
               "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/zefirita_axe"
+            }
+          ]
+        },
+        "when": "zefirita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_axe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/brasita_axe"
+            }
+          ]
+        },
+        "when": "brasita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_axe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/vitalita_axe"
+            }
+          ]
+        },
+        "when": "vitalita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_axe"
+            },
+            {
+              "type": "minecraft:model",
               "model": "tradeoff_ores:item/overlay/celerita_axe"
             }
           ]
         },
         "when": "celerita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_axe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/pluminita_axe"
+            }
+          ]
+        },
+        "when": "pluminita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_axe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/umbrita_axe"
+            }
+          ]
+        },
+        "when": "umbrita"
       }
     ],
     "fallback": {

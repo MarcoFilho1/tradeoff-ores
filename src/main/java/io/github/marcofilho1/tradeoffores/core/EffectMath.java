@@ -27,6 +27,22 @@ public final class EffectMath {
     return Collections.unmodifiableMap(out);
   }
 
+  public static Map<String, Double> armorSpecials(List<WornPiece> worn) {
+    Map<String, Double> out = new LinkedHashMap<>();
+    for (WornPiece w : worn) {
+      Optional<OreProfile> profile = OreProfiles.of(w.ore());
+      if (profile.isEmpty()) continue;
+      double weight = w.piece().weight();
+      for (SpecialSpec s : profile.get().armorSpecialBenefitCap()) {
+        out.merge(s.key(), s.cap() * weight * w.tier().strength(), Double::sum);
+      }
+      for (SpecialSpec s : profile.get().armorSpecialCostCap()) {
+        out.merge(s.key(), s.cap() * weight, Double::sum);
+      }
+    }
+    return Collections.unmodifiableMap(out);
+  }
+
   public static Map<AttrKey, Double> toolModifiers(ToolKind kind, OreType ore, BaseTier tier) {
     Map<AttrKey, Double> out = new LinkedHashMap<>();
     Optional<OreProfile> profile = OreProfiles.of(ore);

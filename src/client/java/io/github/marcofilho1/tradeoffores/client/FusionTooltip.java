@@ -53,7 +53,8 @@ public final class FusionTooltip {
 		out.add(Component.translatable("tradeoff_ores.tooltip.strength", EffectText.percent(tier.get().strength()))
 				.withStyle(ChatFormatting.GRAY));
 		for (EffectLine line : EffectText.lines(ore, tier.get(), piece, tool)) {
-			out.add(Component.translatable(line.translationKey(), EffectText.format(line))
+			Object[] args = EffectText.hasValue(line) ? new Object[] {EffectText.format(line)} : new Object[0];
+			out.add(Component.translatable(line.translationKey(), args)
 					.withStyle(line.benefit() ? ChatFormatting.GREEN : ChatFormatting.RED));
 		}
 		if (piece.isPresent() && EffectText.hasSetPerk(ore)) {

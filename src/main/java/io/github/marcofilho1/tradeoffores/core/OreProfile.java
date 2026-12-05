@@ -7,6 +7,8 @@ import java.util.Map;
 public record OreProfile(
     List<AttrSpec> armorBenefitCap,
     List<AttrSpec> armorCostCap,
+    List<SpecialSpec> armorSpecialBenefitCap,
+    List<SpecialSpec> armorSpecialCostCap,
     Map<ToolKind, List<AttrSpec>> toolBenefit,
     Map<ToolKind, List<AttrSpec>> toolCost,
     Map<ToolKind, Double> toolDurabilityMultiplier) {}

@@ -2,10 +2,16 @@ package io.github.marcofilho1.tradeoffores;
 
 import io.github.marcofilho1.tradeoffores.effects.EquipmentEffects;
 import io.github.marcofilho1.tradeoffores.effects.MiningMomentum;
+import io.github.marcofilho1.tradeoffores.effects.PlayerEffectState;
+import io.github.marcofilho1.tradeoffores.effects.SetPerks;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 import io.github.marcofilho1.tradeoffores.fusion.ModRecipes;
 import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
 import io.github.marcofilho1.tradeoffores.registry.ModItems;
+import io.github.marcofilho1.tradeoffores.tools.BrasitaToolBehaviors;
+import io.github.marcofilho1.tradeoffores.tools.PluminitaToolBehaviors;
+import io.github.marcofilho1.tradeoffores.tools.UmbritaToolBehaviors;
+import io.github.marcofilho1.tradeoffores.tools.VitalitaToolBehaviors;
 import io.github.marcofilho1.tradeoffores.tools.CeleritaToolBehaviors;
 import io.github.marcofilho1.tradeoffores.worldgen.ModOreFeatures;
 
@@ -30,9 +36,15 @@ public class TradeoffOres implements ModInitializer {
 		ModComponents.init();
 		ModRecipes.init();
 		ModOreFeatures.init();
+		PlayerEffectState.init();
 		EquipmentEffects.init();
 		MiningMomentum.init();
+		SetPerks.init();
 		CeleritaToolBehaviors.init();
+		BrasitaToolBehaviors.init();
+		VitalitaToolBehaviors.init();
+		PluminitaToolBehaviors.init();
+		UmbritaToolBehaviors.init();
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output ->
 				ModItems.all().forEach(output::accept));
