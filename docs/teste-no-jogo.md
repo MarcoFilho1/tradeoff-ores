@@ -1,6 +1,6 @@
 # Roteiro de teste no jogo
 
-Este roteiro tem duas partes. A parte A é para o dono do projeto. A parte B é para o construtor (comandos de desenvolvimento).
+Este roteiro tem duas partes. As seções 9 a 14 cobrem os outros cinco minérios do Plano 2. A parte A é para o dono do projeto. A parte B é para o construtor (comandos de desenvolvimento).
 
 ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é uma versão de teste e pode corromper ou perder dados do mundo.
 
@@ -10,7 +10,7 @@ ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é
 
 1. Crie uma instância nova e separada do Fabric para o Minecraft 26.1.2. Não use a instância principal.
 2. Instale Fabric Loader 0.20.1 ou mais novo e o Fabric API para 26.1.2.
-3. Copie `tradeoff-ores-0.1.0.jar` para a pasta `mods` da instância nova.
+3. Copie `tradeoff-ores-0.2.0.jar` para a pasta `mods` da instância nova.
 4. Abra o jogo e crie um mundo novo no modo criativo.
 5. Se você usa outros mods, teste primeiro só com este mod. Depois adicione os outros, um de cada vez.
 
@@ -136,9 +136,163 @@ Nota: as placas da armadura não têm sombra própria (elas usam renderização 
 4. Conflitos com outros mods. Envie uma foto da pasta `mods`.
 5. Sua opinião sobre as placas (cor, tamanho, sombra).
 
+### 9. Brasita (Força)
+
+ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário, o seu modo de jogo e os blocos do mundo.
+
+Achar o minério
+1. A Brasita aparece em qualquer bioma do mundo comum, então `/locate biome` não ajuda. Vá para as cavernas entre Y 0 e 64. Use `/locate biome minecraft:dripstone_caves` ou `/locate biome minecraft:lush_caves` só para chegar a cavernas grandes.
+2. Procure cavernas com lava entre Y 0 e 64. A Brasita aparece só a até 5 blocos de lava, em pedra. Ela pode ser rara. Diga se achou de menos.
+3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
+4. Se não achar minério, fique no bioma e execute `/place feature tradeoff_ores:ore_brasita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
+5. Quebre um bloco com picareta de diamante. Confirme que cai 1 brasita bruta. Com picareta de ferro, confirme que não cai nada.
+6. Funda a brasita bruta no forno. Confirme que sai 1 fragmento. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
+
+Fundir e conferir os números
+1. Pegue lingotes com `/give @s tradeoff_ores:brasita_ingot 64` e peças base no modo criativo.
+2. Funda as 4 peças de armadura e as 5 ferramentas na mesa de ferraria (ferro, depois diamante, depois netherite).
+3. Passe o mouse sobre cada peça. Confirme "Força da base" (50%, 80%, 100%) e que o custo fica em 100%.
+4. Se a dica citar um atributo, execute `/attribute @s minecraft:<atributo> get` sem a peça e com a peça. Compare com a dica. Se não bater, anote a peça, a base, o valor da dica e o valor do comando.
+
+Conjunto
+1. Vista as 4 peças. Confirme +5 de dano e −25% de velocidade de ataque no teto (com netherite).
+2. Confirme com `/attribute @s minecraft:knockback_resistance get` que o conjunto completo dá 0,6.
+3. Bata em um mob com o conjunto e sem ele. Confirme que a repulsão recebida cai.
+
+Ferramentas
+1. Picareta: quebre pedra. Confirme linha de 3 (ferro) ou 3×3 (diamante, netherite). Confirme que só a pedra quebra e que terra e minérios ficam. Agache e confirme que quebra só 1 bloco. Cave para baixo com a de ferro e confirme que a linha segue o eixo x.
+2. Machado: ataque um mob com escudo (zumbi com escudo ou outro jogador). Confirme que o escudo fica desligado por mais tempo que com um machado comum.
+3. Pá: bata em um mob. Confirme a repulsão maior. Confirme com `/attribute @s minecraft:attack_knockback get` o valor 1,0 (netherite).
+4. Enxada: use em plantações maduras. Confirme que ela colhe a área e não replanta. Confirme que a fome cai um pouco.
+5. Espada: confirme +3 de dano e ataque 20% mais lento.
+### 10. Vitalita (Vida)
+
+ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário, o seu modo de jogo e os blocos do mundo.
+
+Achar o minério
+1. Execute `/locate biome minecraft:lush_caves` e vá até o bioma. Se o comando não achar o bioma, crie um mundo novo ou explore mais longe.
+2. Procure minério no teto e nas paredes das cavernas exuberantes.
+3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
+4. Se não achar minério, fique no bioma e execute `/place feature tradeoff_ores:ore_vitalita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
+5. Quebre um bloco com picareta de diamante. Confirme que cai 1 vitalita bruta. Com picareta de ferro, confirme que não cai nada.
+6. Funda a vitalita bruta no forno. Confirme que sai 1 fragmento. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
+
+Fundir e conferir os números
+1. Pegue lingotes com `/give @s tradeoff_ores:vitalita_ingot 64` e peças base no modo criativo.
+2. Funda as 4 peças de armadura e as 5 ferramentas na mesa de ferraria (ferro, depois diamante, depois netherite).
+3. Passe o mouse sobre cada peça. Confirme "Força da base" (50%, 80%, 100%) e que o custo fica em 100%.
+4. Se a dica citar um atributo, execute `/attribute @s minecraft:<atributo> get` sem a peça e com a peça. Compare com a dica. Se não bater, anote a peça, a base, o valor da dica e o valor do comando.
+
+Conjunto
+1. Vista as 4 peças. Confirme com `/attribute @s minecraft:max_health get` que a vida máxima sobe até 28.
+2. Corra por um tempo. Confirme que a fome cai mais rápido.
+3. Com vida abaixo de 4 corações, confirme Regeneração I por 5 s. Confirme que a recarga é de 2 minutos.
+4. Morra e renasça com a armadura vestida. Confirme que a vida não fica errada.
+
+Ferramentas
+1. Picareta: quebre minérios. Confirme que cura até meio coração, no máximo a cada 10 s.
+2. Machado: corte folhas de carvalho. Confirme que caem mais maçãs. Teste com Fortuna e Toque de Seda: os extras ignoram os dois.
+3. Pá: cave grama. Confirme sementes de trigo e mudas extras.
+4. Enxada: ara perto de plantações novas. Confirme que elas crescem um estágio às vezes e que a fome cai. Agache e confirme que não cresce nada.
+5. Espada: bata em um mob com vida baixa. Confirme que você cura 15% do dano.
+### 11. Pluminita (Salto)
+
+ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário, o seu modo de jogo e os blocos do mundo.
+
+Achar o minério
+1. Execute `/locate biome minecraft:dripstone_caves` e vá até o bioma. Se o comando não achar o bioma, crie um mundo novo ou explore mais longe.
+2. Procure minério nas paredes e nos blocos de espeleotema. Ela pode ser rara. Diga se achou de menos.
+3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
+4. Se não achar minério, fique no bioma e execute `/place feature tradeoff_ores:ore_pluminita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
+5. Quebre um bloco com picareta de diamante. Confirme que cai 1 pluminita bruta. Com picareta de ferro, confirme que não cai nada.
+6. Funda a pluminita bruta no forno. Confirme que sai 1 fragmento. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
+
+Fundir e conferir os números
+1. Pegue lingotes com `/give @s tradeoff_ores:pluminita_ingot 64` e peças base no modo criativo.
+2. Funda as 4 peças de armadura e as 5 ferramentas na mesa de ferraria (ferro, depois diamante, depois netherite).
+3. Passe o mouse sobre cada peça. Confirme "Força da base" (50%, 80%, 100%) e que o custo fica em 100%.
+4. Se a dica citar um atributo, execute `/attribute @s minecraft:<atributo> get` sem a peça e com a peça. Compare com a dica. Se não bater, anote a peça, a base, o valor da dica e o valor do comando.
+
+Conjunto
+1. Vista as 4 peças. Confirme que o pulo fica mais alto (como Salto II).
+2. Caia de 8 blocos. Confirme que o dano é menor (+4 blocos sem dano e metade do dano).
+3. Confirme que a armadura protege 25% menos. Compare com `/attribute @s minecraft:armor get`.
+4. Pule sobre terra arada. Confirme que ela não vira terra.
+
+Ferramentas
+1. Picareta e machado: pule e cave no ar. Confirme que a lentidão some (netherite) ou diminui (ferro, diamante).
+2. Pá: com Shift + clique direito, no ar ou em um bloco, confirme o lançamento (cerca de 1,25 bloco), o gasto de 2 de durabilidade e a recarga.
+3. Enxada: confirme +1 bloco de alcance para arar.
+4. Espada: bata durante a queda. Confirme +50% de dano. No chão, o dano cai 15%.
+### 12. Zefirita (Vento)
+
+ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário, o seu modo de jogo e os blocos do mundo.
+
+Achar o minério
+1. Execute `/locate biome minecraft:jagged_peaks` e vá até o bioma. Se o comando não achar o bioma, crie um mundo novo ou explore mais longe.
+2. Suba acima de Y 100. A Zefirita aparece em pedra e calcita dos picos (`minecraft:jagged_peaks`, `minecraft:frozen_peaks` e `minecraft:stony_peaks`).
+3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
+4. Se não achar minério, fique no bioma e execute `/place feature tradeoff_ores:ore_zefirita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
+5. Quebre um bloco com picareta de diamante. Confirme que cai 1 zefirita bruta. Com picareta de ferro, confirme que não cai nada.
+6. Funda a zefirita bruta no forno. Confirme que sai 1 fragmento. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
+
+Fundir e conferir os números
+1. Pegue lingotes com `/give @s tradeoff_ores:zefirita_ingot 64` e peças base no modo criativo.
+2. Funda as 4 peças de armadura e as 5 ferramentas na mesa de ferraria (ferro, depois diamante, depois netherite).
+3. Passe o mouse sobre cada peça. Confirme "Força da base" (50%, 80%, 100%) e que o custo fica em 100%.
+4. Se a dica citar um atributo, execute `/attribute @s minecraft:<atributo> get` sem a peça e com a peça. Compare com a dica. Se não bater, anote a peça, a base, o valor da dica e o valor do comando.
+
+Conjunto
+1. Vista as 4 peças. Confirme +30% de velocidade e −4 de vida máxima.
+2. Corra por um tempo. Confirme que a fome não cai por correr.
+
+Ferramentas
+1. Picareta: confirme +1 bloco de alcance para cavar.
+2. Machado: bata em um mob. Confirme a repulsão maior.
+3. Pá: confirme +15% de velocidade com a pá na mão.
+4. Enxada: confirme +2 blocos de alcance para arar.
+5. Espada: confirme +1 bloco de alcance de ataque e −2 de dano.
+### 13. Umbrita (Sombra)
+
+ATENÇÃO: use só o mundo de teste. Os comandos abaixo mudam o seu inventário, o seu modo de jogo e os blocos do mundo.
+
+Achar o minério
+1. Execute `/locate biome minecraft:deep_dark` e vá até o bioma. Se o comando não achar o bioma, crie um mundo novo ou explore mais longe.
+2. Procure minério no Deep Dark, abaixo de Y −20. Cuidado com o Warden.
+3. Anote a hora de início. Conte quantos blocos de minério você acha por hora de exploração.
+4. Se não achar minério, fique no bioma e execute `/place feature tradeoff_ores:ore_umbrita ~ ~ ~`. Confirme que aparece minério. O comando `/locate` não acha veias.
+5. Quebre um bloco com picareta de diamante. Confirme que cai 1 umbrita bruta. Com picareta de ferro, confirme que não cai nada.
+6. Funda a umbrita bruta no forno. Confirme que sai 1 fragmento. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
+
+Fundir e conferir os números
+1. Pegue lingotes com `/give @s tradeoff_ores:umbrita_ingot 64` e peças base no modo criativo.
+2. Funda as 4 peças de armadura e as 5 ferramentas na mesa de ferraria (ferro, depois diamante, depois netherite).
+3. Passe o mouse sobre cada peça. Confirme "Força da base" (50%, 80%, 100%) e que o custo fica em 100%.
+4. Se a dica citar um atributo, execute `/attribute @s minecraft:<atributo> get` sem a peça e com a peça. Compare com a dica. Se não bater, anote a peça, a base, o valor da dica e o valor do comando.
+
+Conjunto
+1. Vista as 4 peças. Confirme −20% de dano corpo a corpo.
+2. Chegue perto de um mob. Confirme que ele percebe você só de mais perto.
+3. Ande perto de um sensor de sculk. Confirme que ele não reage aos passos, a quedas e a nado. O som ainda toca.
+
+Ferramentas
+1. Picareta e pá: quebre blocos perto de um sensor de sculk. Confirme que algumas quebras não ativam o sensor. O som de quebrar sempre toca.
+2. Machado: bata em um mob. Confirme Cegueira por 1 a 2 s.
+3. Enxada: plante trigo em um lugar escuro. Confirme que ele cresce com a enxada na mão por perto.
+4. Espada: bata pelas costas de um mob. Confirme o dano dobrado. De frente, o dano cai 25%.
+### 14. Perguntas para o dono
+
+Responda cada pergunta depois de jogar.
+
+1. Pá da Pluminita: o lançamento sobe cerca de 1,25 bloco. No meio da queda, ele age como um pulo novo. A altura é boa?
+2. Picareta de ferro da Brasita: ao cavar para baixo ou para cima, ela quebra a linha no eixo x fixo. Isso parece estranho?
+3. Celerita: o embalo de mineração conta os blocos extras do machado e da pá. Isso é bom?
+4. Enxada da Celerita: cada bloco arado gasta ×3 de durabilidade. A conta é justa na área 3×3?
+5. Brasita e Pluminita: elas ficaram raras nos seus lugares? Diga quantos blocos você achou por hora.
+
 ## Parte B: comandos do construtor
 
-1. Minério, efeitos e dicas: execute `./gradlew runClient` e siga as seções 1 a 6.
+1. Minério, efeitos e dicas: execute `./gradlew runClient` e siga as seções 1 a 6 e 9 a 13.
 2. Capturas das placas: execute `./gradlew runClientGameTest`. O teste tira 5 capturas em `build/run/clientGameTest/screenshots`.
 3. Confirme nas capturas: os conjuntos fundidos mostram placas âmbar no capacete, no peito, nos ombros, nos joelhos e nas botas.
 4. Confirme que o conjunto de diamante comum fica igual ao do jogo.
