@@ -30,7 +30,7 @@ public final class OreProfiles {
       NO_SPECIAL,
       NO_SPECIAL,
       Map.of(
-          ToolKind.SHOVEL, List.of(new AttrSpec("attack_knockback", 0.5, ADD)),
+          ToolKind.SHOVEL, List.of(new AttrSpec("attack_knockback", 1.0, ADD)),
           ToolKind.SWORD, List.of(new AttrSpec("attack_damage", 3.0, ADD))),
       Map.of(
           ToolKind.PICKAXE, List.of(new AttrSpec("block_break_speed", -0.40, BASE)),

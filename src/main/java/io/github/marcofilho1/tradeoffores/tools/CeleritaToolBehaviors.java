@@ -1,10 +1,7 @@
 package io.github.marcofilho1.tradeoffores.tools;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
 
 import io.github.marcofilho1.tradeoffores.core.AreaShape;
 import io.github.marcofilho1.tradeoffores.core.BaseTier;
@@ -18,7 +15,7 @@ import io.github.marcofilho1.tradeoffores.fusion.FusionTargets;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
@@ -43,13 +40,13 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
  *   <li>pa: quebra tambem o bloco de cima, se ela e a ferramenta certa para ele;
  *   <li>enxada: ara uma linha de 3 (ferro) ou 3×3 (diamante e netherite).
  * </ul>
- * Agachado, cada uma age so no bloco alvo. Os blocos extras passam por
- * {@code ServerPlayerGameMode.destroyBlock}: drops, estatisticas, eventos e protecoes valem.
+ * Agachado, cada uma age so no bloco alvo. Os blocos extras passam por {@link AreaBreaking}:
+ * drops, estatisticas, eventos e protecoes valem.
  *
  * <p>Ordem de processamento: o {@code PlayerBlockBreakEvents.AFTER} da Fabric dispara dentro de
  * {@code Block.destroy}, antes do {@code mineBlock}/{@code playerDestroy} do bloco original. Por isso os
  * blocos extras sao tratados antes da durabilidade e dos drops do primeiro bloco. E proposital e
- * foi conferido contra duplicacao de drops (BUSY impede reentrada; cada bloco sai uma vez).
+ * foi conferido contra duplicacao de drops (a trava de {@link AreaBreaking} impede reentrada; cada bloco sai uma vez).
  * Cada posicao extra tambem passa por {@code mayInteract} e {@code mayUseItemAt}; na enxada,
  * tambem pelo {@link UseBlockCallback} (mods de protecao de terreno).
  */
@@ -57,15 +54,12 @@ public final class CeleritaToolBehaviors {
 	/** Exaustao (fome) por tronco extra derrubado. */
 	static final float EXHAUSTION_PER_EXTRA_LOG = 0.1f;
 
-	/** Jogadores no meio de uma quebra/arada extra: as quebras extras nao disparam de novo. */
-	private static final Set<UUID> BUSY = new HashSet<>();
-
 	private CeleritaToolBehaviors() {}
 
 	public static void init() {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
-			if (!(player instanceof ServerPlayer serverPlayer) || serverPlayer.isShiftKeyDown()
-					|| BUSY.contains(serverPlayer.getUUID())) {
+			if (!(player instanceof ServerPlayer serverPlayer) || !(level instanceof ServerLevel serverLevel)
+					|| AreaBreaking.skip(serverPlayer)) {
 				return;
 			}
 			ItemStack tool = serverPlayer.getMainHandItem();
@@ -73,16 +67,13 @@ public final class CeleritaToolBehaviors {
 			if (kind.isEmpty()) {
 				return;
 			}
-			BUSY.add(serverPlayer.getUUID());
-			try {
+			AreaBreaking.runBusy(serverPlayer, () -> {
 				switch (kind.get()) {
-					case AXE -> fellTree(level, serverPlayer, tool, pos, state);
-					case SHOVEL -> breakAbove(level, serverPlayer, tool, pos);
+					case AXE -> fellTree(serverLevel, serverPlayer, tool, pos, state);
+					case SHOVEL -> breakAbove(serverLevel, serverPlayer, tool, pos);
 					default -> {}
 				}
-			} finally {
-				BUSY.remove(serverPlayer.getUUID());
-			}
+			});
 		});
 	}
 
@@ -95,7 +86,7 @@ public final class CeleritaToolBehaviors {
 		return FusionTargets.toolKind(stack.getItem());
 	}
 
-	private static void fellTree(Level level, ServerPlayer player, ItemStack tool, BlockPos start, BlockState brokenState) {
+	private static void fellTree(ServerLevel level, ServerPlayer player, ItemStack tool, BlockPos start, BlockState brokenState) {
 		if (!brokenState.is(BlockTags.LOGS)) {
 			return;
 		}
@@ -108,40 +99,14 @@ public final class CeleritaToolBehaviors {
 				p -> isNaturalLeaf(level.getBlockState(toBlockPos(p))),
 				TreeFeller.maxLogs(tier));
 		// O primeiro e o tronco que o jogador ja quebrou.
-		for (int i = 1; i < logs.size(); i++) {
-			BlockPos pos = toBlockPos(logs.get(i));
-			if (!toolStillInHand(player, tool)) {
-				return;
-			}
-			if (level.getBlockState(pos).is(log) && breakExtra(level, player, tool, pos, Direction.UP)) {
-				player.causeFoodExhaustion(EXHAUSTION_PER_EXTRA_LOG);
-			}
-		}
+		List<BlockPos> extra = logs.stream().skip(1).map(AreaBreaking::toBlockPos).toList();
+		int felled = AreaBreaking.breakExtra(player, level, tool, extra,
+				state -> state.is(log) && tool.isCorrectToolForDrops(state));
+		player.causeFoodExhaustion(EXHAUSTION_PER_EXTRA_LOG * felled);
 	}
 
-	private static void breakAbove(Level level, ServerPlayer player, ItemStack tool, BlockPos pos) {
-		if (toolStillInHand(player, tool)) {
-			breakExtra(level, player, tool, pos.above(), Direction.UP);
-		}
-	}
-
-	/**
-	 * Quebra um bloco extra pelo caminho normal do jogador, se ele nao e ar, nao e inquebravel e a
-	 * ferramenta e a certa para ter o drop.
-	 */
-	private static boolean breakExtra(Level level, ServerPlayer player, ItemStack tool, BlockPos pos, Direction face) {
-		if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, face, tool)) {
-			return false;
-		}
-		BlockState state = level.getBlockState(pos);
-		if (state.isAir() || state.getDestroySpeed(level, pos) < 0.0f || !tool.isCorrectToolForDrops(state)) {
-			return false;
-		}
-		return player.gameMode.destroyBlock(pos);
-	}
-
-	private static boolean toolStillInHand(ServerPlayer player, ItemStack tool) {
-		return !tool.isEmpty() && player.getMainHandItem() == tool;
+	private static void breakAbove(ServerLevel level, ServerPlayer player, ItemStack tool, BlockPos pos) {
+		AreaBreaking.breakExtra(player, level, tool, List.of(pos.above()), tool::isCorrectToolForDrops);
 	}
 
 	private static boolean isNaturalLeaf(BlockState state) {
@@ -156,7 +121,7 @@ public final class CeleritaToolBehaviors {
 	public static void afterHoeTill(HoeItem hoe, UseOnContext context) {
 		Level level = context.getLevel();
 		if (level.isClientSide() || !(context.getPlayer() instanceof ServerPlayer player)
-				|| player.isShiftKeyDown() || BUSY.contains(player.getUUID())) {
+				|| AreaBreaking.skip(player)) {
 			return;
 		}
 		ItemStack tool = context.getItemInHand();
@@ -166,15 +131,14 @@ public final class CeleritaToolBehaviors {
 		BaseTier tier = FusionTargets.tier(tool.getItem()).orElseThrow();
 		BlockPos center = context.getClickedPos();
 		List<Pos> area = AreaShape.hoeArea(tier, toPos(center), facing(player));
-		BUSY.add(player.getUUID());
-		try {
+		AreaBreaking.runBusy(player, () -> {
 			for (int i = 1; i < area.size(); i++) {
 				if (tool.isEmpty()) {
 					return;
 				}
 				BlockPos pos = toBlockPos(area.get(i));
 				BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), context.getClickedFace(), pos, false);
-				if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, context.getClickedFace(), tool)) {
+				if (!AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)) {
 					continue;
 				}
 				// Mods de protecao de terreno vetam pelo UseBlockCallback.
@@ -183,9 +147,7 @@ public final class CeleritaToolBehaviors {
 				}
 				hoe.useOn(new UseOnContext(level, player, context.getHand(), tool, hit));
 			}
-		} finally {
-			BUSY.remove(player.getUUID());
-		}
+		});
 	}
 
 	private static Direction2D facing(ServerPlayer player) {
@@ -198,10 +160,10 @@ public final class CeleritaToolBehaviors {
 	}
 
 	private static Pos toPos(BlockPos pos) {
-		return new Pos(pos.getX(), pos.getY(), pos.getZ());
+		return AreaBreaking.toPos(pos);
 	}
 
 	private static BlockPos toBlockPos(Pos pos) {
-		return new BlockPos(pos.x(), pos.y(), pos.z());
+		return AreaBreaking.toBlockPos(pos);
 	}
 }
