@@ -49,7 +49,7 @@ A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite m
 - O embalo de mineração não conta os blocos extras da picareta da Brasita. Ele conta só o bloco que você quebra. Ele continua contando os blocos extras do machado e da pá da Celerita.
 - Os itens extras das ferramentas da Vitalita (maçãs, sementes, mudas) ignoram Fortuna e Toque de Seda.
 - A Umbrita silencia só passos, quedas, nado e respingos (conjunto) e as vibrações de quebrar bloco por sorteio (ferramentas). O som continua a tocar.
-- A enxada da Vitalita não gasta fome quando todos os blocos em volta são protegidos.
+- A enxada da Vitalita só gasta fome quando há perto uma plantação que ela pode fazer crescer, num lugar que você pode alterar. Sem plantação nova perto, ou só com plantações em área protegida, ela não gasta fome.
 - O golpe em área da espada usa o dano normal. Só o alvo principal recebe o multiplicador do minério.
 - A pá da Brasita dá attack_knockback 1,0 na força máxima.
 

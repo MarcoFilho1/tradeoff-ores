@@ -196,7 +196,8 @@ Ferramentas
 2. Machado: corte folhas de carvalho. Confirme que caem mais maçãs. Teste com Fortuna e Toque de Seda: os extras ignoram os dois.
 3. Pá: cave grama. Confirme sementes de trigo e mudas extras.
 4. Enxada: ara perto de plantações novas. Confirme que elas crescem um estágio às vezes e que a fome cai. Agache e confirme que não cresce nada.
-5. Espada: bata em um mob com vida baixa. Confirme que você cura 15% do dano.
+5. Enxada: ara longe de plantações. Confirme que a fome não cai.
+6. Espada: bata em um mob com vida baixa. Confirme que você cura 15% do dano.
 
 ### 11. Pluminita (Salto)
 

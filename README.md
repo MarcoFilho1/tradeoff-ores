@@ -49,7 +49,7 @@ Fusion works as in Plan 1: iron, diamond or netherite gear plus ingots at the sm
 - Mining momentum does not count the extra blocks of the Brasita pickaxe, only the block you break. It still counts the extra blocks of the Celerita axe and shovel.
 - The extra drops of Vitalita tools (apples, seeds, saplings) ignore Fortune and Silk Touch.
 - Umbrita silences only steps, falls, swimming and splashes (armor set) and block-break vibrations by chance (pickaxe and shovel). The sound still plays.
-- The Vitalita hoe costs no hunger when every block around you is protected.
+- The Vitalita hoe costs hunger only when a crop it can grow is near and you may change that spot. With no young crop nearby, or only crops in protected areas, it costs no hunger.
 - The sweep attack of a sword uses normal damage. Only the main target gets the ore multiplier.
 - The Brasita shovel gives attack_knockback 1.0 at full strength.
 

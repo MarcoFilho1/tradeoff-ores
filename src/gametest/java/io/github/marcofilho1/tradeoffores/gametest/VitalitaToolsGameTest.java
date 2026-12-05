@@ -288,16 +288,57 @@ public class VitalitaToolsGameTest {
 		helper.succeed();
 	}
 
+	/** Decisao do dono (2026-12-05): sem lavoura que a enxada faz crescer, arar nao gasta fome. */
 	@GameTest
-	public void enxadaSemPlantasGastaFome(GameTestHelper helper) {
+	public void enxadaSemPlantasNaoGastaFome(GameTestHelper helper) {
 		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
-		helper.setBlock(new BlockPos(2, 0, 2), Blocks.DIRT);
 		BlockPos target = new BlockPos(2, 0, 2);
-		p.getAbilities().mayBuild = true;
+		helper.setBlock(target, Blocks.DIRT);
 		float before = exhaustion(p);
-		till(helper, p, target);
+		withRoll(0.0, () -> till(helper, p, target));
 		helper.assertBlockPresent(Blocks.FARMLAND, target);
-		helper.assertTrue(exhaustion(p) > before, "area permitida sem plantas devia gastar exaustao");
+		helper.assertTrue(exhaustion(p) == before, "sem plantas nao gasta exaustao, mudou " + (exhaustion(p) - before));
+		helper.succeed();
+	}
+
+	/** O trigo (x = 3) fica dentro da area protegida do spawn; a terra clicada (x = 2) esta fora. */
+	@GameTest
+	public void enxadaPlantaSoEmAreaProtegidaNaoGastaFome(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
+		BlockPos target = hoeSetup(helper, 3);
+		int protectedX = helper.absolutePos(new BlockPos(3, 0, 0)).getX();
+		float before = exhaustion(p);
+		SpawnProtectionTestState.whileProtected(p.getUUID(), pos -> pos.getX() >= protectedX,
+				() -> withRoll(0.0, () -> till(helper, p, target)));
+		helper.assertBlockPresent(Blocks.FARMLAND, target);
+		helper.assertTrue(wheatAge(helper, 3) == 0, "o trigo protegido nao devia crescer");
+		helper.assertTrue(exhaustion(p) == before, "planta so em area protegida nao gasta exaustao, mudou " + (exhaustion(p) - before));
+		helper.succeed();
+	}
+
+	/** Trigo maduro nao cresce mais, entao nao conta como lavoura que a enxada faz crescer. */
+	@GameTest
+	public void enxadaPlantaMaduraNaoGastaFome(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
+		BlockPos target = hoeSetup(helper, 3);
+		CropBlock wheat = (CropBlock) Blocks.WHEAT;
+		helper.setBlock(new BlockPos(3, 1, 3), wheat.getStateForAge(wheat.getMaxAge()));
+		float before = exhaustion(p);
+		withRoll(0.0, () -> till(helper, p, target));
+		helper.assertBlockPresent(Blocks.FARMLAND, target);
+		helper.assertTrue(exhaustion(p) == before, "trigo maduro nao gasta exaustao, mudou " + (exhaustion(p) - before));
+		helper.succeed();
+	}
+
+	/** Planta permitida gasta fome mesmo quando o sorteio nao a faz crescer (o custo nao depende de sorte). */
+	@GameTest
+	public void enxadaPlantaPermitidaGastaFomeSemSorte(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
+		BlockPos target = hoeSetup(helper, 3);
+		float before = exhaustion(p);
+		withRoll(1.0, () -> till(helper, p, target));
+		helper.assertTrue(wheatAge(helper, 3) == 0, "sorteio 1 nao devia fazer crescer");
+		helper.assertTrue(exhaustion(p) > before, "planta permitida devia gastar exaustao");
 		helper.succeed();
 	}
 
