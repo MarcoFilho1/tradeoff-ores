@@ -147,6 +147,43 @@ public class BrasitaToolsGameTest {
 		helper.succeed();
 	}
 
+	/** Piso de pedra 3×3 em x 1..3, y 1, z 1..3. O jogador olha para baixo, mirando (2, 1, 2), virado para o lado dado. */
+	private static ServerPlayer lookingDownAtFloor(GameTestHelper helper, ItemStack tool, float yaw) {
+		for (int x = 1; x <= 3; x++) {
+			for (int z = 1; z <= 3; z++) {
+				helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+			}
+		}
+		ServerPlayer p = player(helper, tool);
+		Vec3 eye = helper.absoluteVec(new Vec3(2.5, 3.5, 2.5));
+		p.snapTo(eye.x, eye.y - p.getEyeHeight(), eye.z, yaw, 90.0f);
+		return p;
+	}
+
+	@GameTest
+	public void picaretaDeFerroParaBaixoSegueOlhar(GameTestHelper helper) {
+		// Virado para o leste (yaw -90): a linha fica no eixo z.
+		ServerPlayer p = lookingDownAtFloor(helper, fused(Items.IRON_PICKAXE), -90.0f);
+		breakAt(helper, p, new BlockPos(2, 1, 2));
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(2, 1, 1));
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(2, 1, 3));
+		helper.assertBlockPresent(Blocks.STONE, new BlockPos(1, 1, 2));
+		helper.assertBlockPresent(Blocks.STONE, new BlockPos(3, 1, 2));
+		helper.succeed();
+	}
+
+	@GameTest
+	public void picaretaDeFerroParaBaixoViradaParaNorte(GameTestHelper helper) {
+		// Virado para o norte (yaw 180): a linha fica no eixo x.
+		ServerPlayer p = lookingDownAtFloor(helper, fused(Items.IRON_PICKAXE), 180.0f);
+		breakAt(helper, p, new BlockPos(2, 1, 2));
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(1, 1, 2));
+		helper.assertBlockPresent(Blocks.AIR, new BlockPos(3, 1, 2));
+		helper.assertBlockPresent(Blocks.STONE, new BlockPos(2, 1, 1));
+		helper.assertBlockPresent(Blocks.STONE, new BlockPos(2, 1, 3));
+		helper.succeed();
+	}
+
 	private static int countWheat(GameTestHelper helper) {
 		int n = 0;
 		for (int x = 1; x <= 3; x++) {

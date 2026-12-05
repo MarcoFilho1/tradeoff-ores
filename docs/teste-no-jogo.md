@@ -160,7 +160,7 @@ Conjunto
 3. Bata em um mob com o conjunto e sem ele. Confirme que a repulsão recebida cai.
 
 Ferramentas
-1. Picareta: quebre pedra. Confirme linha de 3 (ferro) ou 3×3 (diamante, netherite). Confirme que só a pedra quebra e que terra e minérios ficam. Agache e confirme que quebra só 1 bloco. Cave para baixo com a de ferro e confirme que a linha segue o eixo x.
+1. Picareta: quebre pedra. Confirme linha de 3 (ferro) ou 3×3 (diamante, netherite). Confirme que só a pedra quebra e que terra e minérios ficam. Agache e confirme que quebra só 1 bloco. Cave para baixo com a de ferro e confirme que a linha segue o seu olhar (norte ou sul: eixo x; leste ou oeste: eixo z).
 2. Machado: ataque um mob com escudo (zumbi com escudo ou outro jogador). Confirme que o escudo fica desligado por mais tempo que com um machado comum.
 3. Pá: bata em um mob. Confirme a repulsão maior. Confirme com `/attribute @s minecraft:attack_knockback get` o valor 1,0 (netherite).
 4. Enxada: use em plantações maduras. Confirme que ela colhe a área e não replanta. Confirme que a fome cai um pouco.
@@ -287,14 +287,20 @@ Ferramentas
 
 ### 14. Perguntas para o dono
 
-Responda cada pergunta depois de jogar.
+O dono respondeu as perguntas 1 a 4 e 6 em 2026-12-05. A pergunta 5 espera o mod terminar.
 
-1. Pá da Pluminita: o lançamento sobe cerca de 1,25 bloco. No meio da queda, ele age como um pulo novo. A altura é boa?
-2. Picareta de ferro da Brasita: ao cavar para baixo ou para cima, ela quebra a linha no eixo x fixo. Isso parece estranho?
-3. Celerita: o embalo de mineração conta os blocos extras do machado e da pá. Isso é bom?
-4. Enxada da Celerita: cada bloco arado gasta ×3 de durabilidade. A conta é justa na área 3×3?
-5. Os 6 minérios: a meta é cerca de 4 horas de mineração em galerias para 44 blocos. Eles ficaram raros demais ou comuns demais? Diga quantos blocos você achou por hora.
-6. O conjunto da Celerita soma os blocos extras da picareta da Brasita (3×3 chega a +20% de uma vez). Fica assim?
+Respondidas:
+
+1. Pá da Pluminita: a altura é boa. Sem mudança.
+2. Picareta de ferro da Brasita: corrigido. Para cima ou para baixo, a linha de 3 segue o olhar horizontal (norte ou sul: eixo x; leste ou oeste: eixo z).
+3. Embalo da Celerita: continua contando os blocos extras do machado e da pá. Sem mudança.
+4. Enxada da Celerita: ×3 de durabilidade por bloco fica como está. Sem mudança.
+5. Raridade dos 6 minérios: o dono joga só quando o mod terminar. A medição do Plano 3 decide os valores.
+6. Embalo e a picareta da Brasita: corrigido. O embalo conta só o bloco principal, não os blocos extras.
+
+Perguntas ainda abertas:
+
+1. Raridade dos 6 minérios: a meta é cerca de 4 horas de mineração em galerias para 44 blocos. Depois de jogar a versão final, diga se eles ficaram raros demais ou comuns demais. Diga quantos blocos você achou por hora.
 
 ## Parte B: comandos do construtor
 

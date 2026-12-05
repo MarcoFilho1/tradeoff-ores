@@ -9,6 +9,8 @@ import java.util.UUID;
 import io.github.marcofilho1.tradeoffores.core.MomentumTracker;
 import io.github.marcofilho1.tradeoffores.core.OreType;
 
+import io.github.marcofilho1.tradeoffores.tools.AreaBreaking;
+
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -38,7 +40,8 @@ public final class MiningMomentum {
 
 	public static void init() {
 		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
-			if (!(player instanceof ServerPlayer serverPlayer) || state.getDestroySpeed(level, pos) <= 0.0f) {
+			if (!(player instanceof ServerPlayer serverPlayer) || state.getDestroySpeed(level, pos) <= 0.0f
+					|| AreaBreaking.momentumSuppressed(serverPlayer)) {
 				return;
 			}
 			if (EquipmentEffects.activeFullSet(serverPlayer).orElse(null) != OreType.CELERITA) {

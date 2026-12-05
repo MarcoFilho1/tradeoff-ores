@@ -45,7 +45,8 @@ Fusion works as in Plan 1: iron, diamond or netherite gear plus ingots at the sm
 - Crouching makes area tools act on one block only (no area). These are: Celerita axe, shovel and hoe; Brasita pickaxe and hoe; Vitalita hoe.
 - Area tools respect protection (spawn protection and similar rules).
 - The Brasita pickaxe breaks only stone of `#minecraft:base_stone_overworld`. Other blocks in the area stay.
-- The iron Brasita pickaxe, on the top or bottom face, breaks its line along the x axis. The line does not follow your facing.
+- The iron Brasita pickaxe, on the top or bottom face, breaks its line of 3 along your horizontal facing: north or south gives the x axis, east or west gives the z axis (same rule as the hoe).
+- Mining momentum does not count the extra blocks of the Brasita pickaxe, only the block you break. It still counts the extra blocks of the Celerita axe and shovel.
 - The extra drops of Vitalita tools (apples, seeds, saplings) ignore Fortune and Silk Touch.
 - Umbrita silences only steps, falls, swimming and splashes (armor set) and block-break vibrations by chance (pickaxe and shovel). The sound still plays.
 - The Brasita shovel gives attack_knockback 1.0 at full strength.

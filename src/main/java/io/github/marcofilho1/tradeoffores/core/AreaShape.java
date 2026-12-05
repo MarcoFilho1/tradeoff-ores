@@ -34,17 +34,23 @@ public final class AreaShape {
   }
 
   /**
-   * Area no plano da face mirada. Ferro: linha horizontal de 3 (nas faces de cima e de baixo, no
-   * eixo x). Diamante e netherite: 3×3 no plano da face. O centro vem sempre primeiro.
+   * Area no plano da face mirada. Ferro: linha horizontal de 3. Nas faces laterais a linha corre ao
+   * longo da parede; nas faces de cima e de baixo ela segue o olhar, como na enxada (olhar norte ou
+   * sul: eixo x; leste ou oeste: eixo z). Diamante e netherite: 3×3 no plano da face. O centro vem
+   * sempre primeiro.
    */
-  public static List<Pos> faceArea(BaseTier tier, Pos center, Face face) {
+  public static List<Pos> faceArea(BaseTier tier, Pos center, Face face, Direction2D facing) {
     // Os dois eixos do plano da face: (ux, uy, uz) e o horizontal; (vx, vy, vz) e o outro.
     int[] u;
     int[] v;
     switch (face) {
       case NORTH, SOUTH -> { u = new int[] {1, 0, 0}; v = new int[] {0, 1, 0}; }
       case EAST, WEST -> { u = new int[] {0, 0, 1}; v = new int[] {0, 1, 0}; }
-      default -> { u = new int[] {1, 0, 0}; v = new int[] {0, 0, 1}; }
+      default -> {
+        boolean alongX = facing == Direction2D.NORTH || facing == Direction2D.SOUTH;
+        u = alongX ? new int[] {1, 0, 0} : new int[] {0, 0, 1};
+        v = alongX ? new int[] {0, 0, 1} : new int[] {1, 0, 0};
+      }
     }
     int vRange = tier == BaseTier.IRON ? 0 : 1;
     List<Pos> area = new ArrayList<>();

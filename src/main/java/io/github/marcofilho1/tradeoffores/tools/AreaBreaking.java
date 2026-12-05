@@ -36,20 +36,37 @@ public final class AreaBreaking {
 	/** Jogadores no meio de uma acao em area: as acoes extras nao disparam de novo. */
 	private static final Set<UUID> BUSY = new HashSet<>();
 
+	/** Jogadores cujas quebras extras nao contam para o embalo da Celerita (picareta da Brasita). */
+	private static final Set<UUID> NO_MOMENTUM = new HashSet<>();
+
 	private AreaBreaking() {}
+
+	/** Verdadeiro se a quebra em andamento e um bloco extra que nao conta para o embalo. */
+	public static boolean momentumSuppressed(ServerPlayer player) {
+		return NO_MOMENTUM.contains(player.getUUID());
+	}
 
 	/** Verdadeiro se a acao em area nao deve rodar: jogador agachado ou ja no meio de outra. */
 	public static boolean skip(ServerPlayer player) {
 		return player.isShiftKeyDown() || BUSY.contains(player.getUUID());
 	}
 
-	/** Roda a acao com a trava ligada para o jogador. */
+	/** Roda a acao com a trava ligada para o jogador. Os blocos extras contam para o embalo. */
 	public static void runBusy(ServerPlayer player, Runnable action) {
+		runBusy(player, true, action);
+	}
+
+	/** Roda a acao com a trava ligada; se {@code countsForMomentum} e falso, os extras nao dao embalo. */
+	public static void runBusy(ServerPlayer player, boolean countsForMomentum, Runnable action) {
 		BUSY.add(player.getUUID());
+		if (!countsForMomentum) {
+			NO_MOMENTUM.add(player.getUUID());
+		}
 		try {
 			action.run();
 		} finally {
 			BUSY.remove(player.getUUID());
+			NO_MOMENTUM.remove(player.getUUID());
 		}
 	}
 

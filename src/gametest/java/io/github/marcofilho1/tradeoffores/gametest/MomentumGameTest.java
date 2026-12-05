@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 
@@ -129,5 +130,52 @@ public class MomentumGameTest {
 					"embalo deve sumir apos 60 ticks sem quebrar");
 			helper.succeed();
 		});
+	}
+
+	/** Decisao do dono: a picareta da Brasita conta so o bloco principal para o embalo. */
+	@GameTest
+	public void picaretaBrasitaContaSoOBlocoPrincipal(GameTestHelper helper) {
+		ServerPlayer p = player(helper, true);
+		ItemStack pick = new ItemStack(Items.NETHERITE_PICKAXE);
+		pick.set(ModComponents.FUSION, new Fusion(OreType.BRASITA));
+		p.setItemSlot(EquipmentSlot.MAINHAND, pick);
+		for (int x = 1; x <= 3; x++) {
+			for (int y = 1; y <= 3; y++) {
+				helper.setBlock(new BlockPos(x, y, 3), Blocks.STONE);
+			}
+		}
+		Vec3 eye = helper.absoluteVec(new Vec3(2.5, 2.5, 1.5));
+		p.snapTo(eye.x, eye.y - p.getEyeHeight(), eye.z, 0.0f, 0.0f);
+		p.gameMode.destroyBlock(helper.absolutePos(new BlockPos(2, 2, 3)));
+		int left = 0;
+		for (int x = 1; x <= 3; x++) {
+			for (int y = 1; y <= 3; y++) {
+				if (helper.getBlockState(new BlockPos(x, y, 3)).is(Blocks.STONE)) left++;
+			}
+		}
+		helper.assertTrue(left == 0, "a picareta devia quebrar os 9 blocos, sobraram " + left);
+		near(helper, momentum(p), 0.04, "embalo apos 1 golpe da picareta da Brasita");
+		helper.succeed();
+	}
+
+	/** Decisao do dono: o embalo continua contando os troncos extras do machado da Celerita. */
+	@GameTest
+	public void machadoCeleritaContaExtras(GameTestHelper helper) {
+		ServerPlayer p = player(helper, true);
+		p.setItemSlot(EquipmentSlot.MAINHAND, fused(Items.NETHERITE_AXE));
+		for (int y = 1; y <= 4; y++) {
+			helper.setBlock(new BlockPos(2, y, 2), Blocks.OAK_LOG);
+		}
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				if (dx != 0 || dz != 0) {
+					helper.setBlock(new BlockPos(2 + dx, 4, 2 + dz), Blocks.OAK_LEAVES.defaultBlockState());
+				}
+			}
+		}
+		helper.setBlock(new BlockPos(2, 5, 2), Blocks.OAK_LEAVES.defaultBlockState());
+		p.gameMode.destroyBlock(helper.absolutePos(new BlockPos(2, 1, 2)));
+		near(helper, momentum(p), 0.16, "embalo apos derrubar 4 troncos");
+		helper.succeed();
 	}
 }

@@ -45,7 +45,8 @@ A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite m
 - Agachar faz as ferramentas de área agirem em um bloco só (sem área). São elas: machado, pá e enxada da Celerita; picareta e enxada da Brasita; enxada da Vitalita.
 - As ferramentas de área respeitam a proteção (proteção do spawn e regras parecidas).
 - A picareta da Brasita quebra só pedra de `#minecraft:base_stone_overworld`. Os outros blocos da área ficam.
-- A picareta de ferro da Brasita, na face de cima ou de baixo, quebra a linha dela no eixo x. A linha não segue a direção do olhar.
+- A picareta de ferro da Brasita, na face de cima ou de baixo, quebra a linha de 3 na direção do seu olhar. Olhando para o norte ou o sul, a linha fica no eixo x. Olhando para o leste ou o oeste, ela fica no eixo z. A regra é igual à da enxada.
+- O embalo de mineração não conta os blocos extras da picareta da Brasita. Ele conta só o bloco que você quebra. Ele continua contando os blocos extras do machado e da pá da Celerita.
 - Os itens extras das ferramentas da Vitalita (maçãs, sementes, mudas) ignoram Fortuna e Toque de Seda.
 - A Umbrita silencia só passos, quedas, nado e respingos (conjunto) e as vibrações de quebrar bloco por sorteio (ferramentas). O som continua a tocar.
 - A pá da Brasita dá attack_knockback 1,0 na força máxima.
