@@ -2,7 +2,7 @@
 
 Um mod Fabric no estilo do jogo, para Minecraft Java 26.1.2. Cada minério dá um efeito à armadura e às ferramentas, com um benefício e um custo. O jogador funde o minério em um equipamento na mesa de ferraria.
 
-Estado: versão de teste 0.2.0 (Plano 2). Os seis minérios existem: **Celerita**, **Brasita**, **Vitalita**, **Pluminita**, **Zefirita** e **Umbrita**. O design completo está em `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
+Estado: versão de teste 0.3.0 (Plano 3: raridade e equilíbrio). Os seis minérios existem: **Celerita**, **Brasita**, **Vitalita**, **Pluminita**, **Zefirita** e **Umbrita**. O design completo está em `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
 
 ## Os seis minérios
 
@@ -11,9 +11,9 @@ Cada minério aparece só no seu lugar, em veias de até 3 blocos. Pede picareta
 | Minério | Tema | Onde aparece (id do bioma) | Benefício da armadura (teto) | Custo da armadura (teto) | Benefício do conjunto completo |
 |---|---|---|---|---|---|
 | Celerita | Pressa | Mundo comum, Y −64 a 0, deepslate e tufo | +80% de velocidade de mineração | −20% de velocidade de movimento | Embalo de mineração: +4% por bloco, até +20% |
-| Brasita | Força | Mundo comum, Y 0 a 64, só a até 5 blocos de lava, na pedra | +5 de dano corpo a corpo | −25% de velocidade de ataque | 60% de resistência a repulsão |
-| Vitalita | Vida | `minecraft:lush_caves` | +8 de vida máxima (4 corações) | A fome cai 50% mais rápido | Regeneração I por 5 s com menos de 4 corações, recarga de 2 min |
-| Pluminita | Salto | `minecraft:dripstone_caves` | Força de pulo +0,2 (como Salto II) e +4 blocos de queda sem dano | −25% de proteção da armadura | Dano de queda pela metade; não pisoteia terra arada |
+| Brasita | Força | Mundo comum, Y −64 a 64, só a até 5 blocos de lava, na pedra (Minério de brasita) e na deepslate (Minério de brasita de ardosiabissal, dureza 4,5, solta brasita bruta) | +5 de dano corpo a corpo | −25% de velocidade de ataque | 60% de resistência a repulsão |
+| Vitalita | Vida | `minecraft:lush_caves` (Y −64 a 64) | +8 de vida máxima (4 corações) | A fome cai 50% mais rápido | Regeneração I por 5 s com menos de 4 corações, recarga de 2 min |
+| Pluminita | Salto | `minecraft:dripstone_caves` (Y −64 a 64) | Força de pulo +0,2 (como Salto II) e +4 blocos de queda sem dano | −25% de proteção da armadura | Dano de queda pela metade; não pisoteia terra arada |
 | Zefirita | Vento | `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `minecraft:stony_peaks` (Y 100 a 256, na pedra e na calcita) | +30% de velocidade de movimento | −4 de vida máxima (2 corações) | Correr não gasta fome (pular correndo ainda gasta) |
 | Umbrita | Sombra | `minecraft:deep_dark` (Y −64 a −20) | Os mobs percebem você de mais perto, até −50% da distância de detecção | −20% de dano corpo a corpo | O Warden e os sensores de sculk não percebem seus passos |
 
@@ -49,13 +49,15 @@ A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite m
 - O embalo de mineração não conta os blocos extras da picareta da Brasita. Ele conta só o bloco que você quebra. Ele continua contando os blocos extras do machado e da pá da Celerita.
 - Os itens extras das ferramentas da Vitalita (maçãs, sementes, mudas) ignoram Fortuna e Toque de Seda.
 - A Umbrita silencia só passos, quedas, nado e respingos (conjunto) e as vibrações de quebrar bloco por sorteio (ferramentas). O som continua a tocar.
+- A enxada da Vitalita não gasta fome quando todos os blocos em volta são protegidos.
+- O golpe em área da espada usa o dano normal. Só o alvo principal recebe o multiplicador do minério.
 - A pá da Brasita dá attack_knockback 1,0 na força máxima.
 
 ## Instalação
 
 1. Instale o Fabric Loader 0.20.1 ou mais novo para o Minecraft 26.1.2.
 2. Instale o Fabric API para 26.1.2.
-3. Ponha `tradeoff-ores-0.2.0.jar` na pasta `mods`.
+3. Ponha `tradeoff-ores-0.3.0.jar` na pasta `mods`.
 
 Use uma instância nova e separada e um mundo de teste novo. Não use o mundo principal.
 
@@ -77,7 +79,7 @@ Veja [docs/teste-no-jogo.md](docs/teste-no-jogo.md).
 - As placas da armadura não têm sombra (renderização cutout). O dono pode decidir sobre isso.
 - As definições de item do jogo (`assets/minecraft/items`) são substituídas para as 15 ferramentas que aceitam fusão.
 - Licença: MIT (veja o arquivo LICENSE).
-- A geração do mundo está ajustada para cerca de 4 horas de mineração em galerias, no lugar certo, para cada 44 blocos de minério (veias de até 3 blocos). Tentativas por chunk: Celerita 18 (Y −64 a 0), Brasita 48 (Y −64 a 64, só perto de lava; a pedra dá o Minério de brasita e a deepslate dá o Minério de brasita de ardosiabissal), Vitalita 64, Pluminita 52, Zefirita 92 (Y 100 a 256), Umbrita 13 (Y −64 a −20). Muitas tentativas falham: caem fora da rocha do bioma, no ar ou na água.
+- A geração do mundo foi medida por um teste de varredura: cerca de 3 a 4 horas de mineração em galerias, no lugar certo, para cada 44 blocos de minério (veias de até 3 blocos). Resultados: Celerita 4,1 h, Brasita 3,1 h, Vitalita 3,9 h, Pluminita 3,7 h, Zefirita 4,0 h, Umbrita 4,1 h. Os picos da Zefirita são um bioma raro, então achá-los pede viagem extra. Tentativas por chunk: Celerita 18 (Y −64 a 0), Brasita 48 (Y −64 a 64, só perto de lava; a pedra dá o Minério de brasita e a deepslate dá o Minério de brasita de ardosiabissal), Vitalita 64 (Y −64 a 64), Pluminita 52 (Y −64 a 64), Zefirita 92 (Y 100 a 256), Umbrita 13 (Y −64 a −20). Muitas tentativas falham: caem fora da rocha do bioma, no ar ou na água.
 
 ## Desenvolvimento
 
@@ -89,6 +91,7 @@ Você precisa de qualquer JDK para iniciar o Gradle. O Gradle baixa o JDK 25 soz
 ./gradlew runGameTest        # testes de jogo no servidor
 ./gradlew runClientGameTest  # testes de jogo no cliente, com capturas
 ./gradlew runDatagen         # gera os dados de novo
+./gradlew runGameTest -PoreSurvey -PoreSurveySeeds=<seed> -PgametestFilter="tradeoff_ores_test:ore_survey_*"  # varredura de raridade, uma seed por execução
 ./gradlew runClient -Piris   # cliente de desenvolvimento com Iris e Sodium
 ```
 

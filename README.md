@@ -2,7 +2,7 @@
 
 A vanilla-style Fabric mod for Minecraft Java 26.1.2. Each ore gives armor and tools an effect with a benefit and a cost. You fuse the ore onto existing gear at the smithing table.
 
-Status: test build 0.2.0 (Plan 2). All six ores exist: **Celerita** (Celerite), **Brasita** (Brasite), **Vitalita** (Vitalite), **Pluminita** (Pluminite), **Zefirita** (Zephyrite) and **Umbrita** (Umbrite). The full design is in `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
+Status: test build 0.3.0 (Plan 3: rarity and balance). All six ores exist: **Celerita** (Celerite), **Brasita** (Brasite), **Vitalita** (Vitalite), **Pluminita** (Pluminite), **Zefirita** (Zephyrite) and **Umbrita** (Umbrite). The full design is in `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
 
 ## The six ores
 
@@ -11,9 +11,9 @@ Each ore appears only in its own place, in veins of up to 3 blocks. You need a d
 | Ore | Theme | Where it appears (biome id) | Armor benefit (cap) | Armor cost (cap) | Full-set perk |
 |---|---|---|---|---|---|
 | Celerita | Haste | Overworld, Y -64 to 0, deepslate and tuff | +80% mining speed | -20% movement speed | Mining momentum: +4% per block, up to +20% |
-| Brasita | Strength | Overworld, Y 0 to 64, only within 5 blocks of lava, in stone | +5 melee damage | -25% attack speed | 60% knockback resistance |
-| Vitalita | Life | `minecraft:lush_caves` | +8 max health (4 hearts) | Hunger drains 50% faster | Regeneration I for 5 s below 4 hearts, 2 min cooldown |
-| Pluminita | Jump | `minecraft:dripstone_caves` | Jump strength +0.2 (like Jump Boost II) and +4 blocks of safe fall | -25% armor | Half fall damage; does not trample farmland |
+| Brasita | Strength | Overworld, Y -64 to 64, only within 5 blocks of lava, in stone (Brasite ore) and in deepslate (Deepslate brasite ore, hardness 4.5, drops raw brasite) | +5 melee damage | -25% attack speed | 60% knockback resistance |
+| Vitalita | Life | `minecraft:lush_caves` (Y -64 to 64) | +8 max health (4 hearts) | Hunger drains 50% faster | Regeneration I for 5 s below 4 hearts, 2 min cooldown |
+| Pluminita | Jump | `minecraft:dripstone_caves` (Y -64 to 64) | Jump strength +0.2 (like Jump Boost II) and +4 blocks of safe fall | -25% armor | Half fall damage; does not trample farmland |
 | Zefirita | Wind | `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `minecraft:stony_peaks` (Y 100 to 256, in stone and calcite) | +30% movement speed | -4 max health (2 hearts) | Sprinting costs no hunger (jumping while sprinting still does) |
 | Umbrita | Shadow | `minecraft:deep_dark` (Y -64 to -20) | Mobs notice you from closer, up to -50% detection distance | -20% melee damage | Warden and sculk sensors do not notice your steps |
 
@@ -49,13 +49,15 @@ Fusion works as in Plan 1: iron, diamond or netherite gear plus ingots at the sm
 - Mining momentum does not count the extra blocks of the Brasita pickaxe, only the block you break. It still counts the extra blocks of the Celerita axe and shovel.
 - The extra drops of Vitalita tools (apples, seeds, saplings) ignore Fortune and Silk Touch.
 - Umbrita silences only steps, falls, swimming and splashes (armor set) and block-break vibrations by chance (pickaxe and shovel). The sound still plays.
+- The Vitalita hoe costs no hunger when every block around you is protected.
+- The sweep attack of a sword uses normal damage. Only the main target gets the ore multiplier.
 - The Brasita shovel gives attack_knockback 1.0 at full strength.
 
 ## Install
 
 1. Install Fabric Loader 0.20.1 or newer for Minecraft 26.1.2.
 2. Install Fabric API for 26.1.2.
-3. Put `tradeoff-ores-0.2.0.jar` in the `mods` folder.
+3. Put `tradeoff-ores-0.3.0.jar` in the `mods` folder.
 
 Use a new, separate instance and a new test world. Do not use your main world.
 
@@ -77,7 +79,7 @@ See [docs/teste-no-jogo.md](docs/teste-no-jogo.md) (Portuguese).
 - Armor plates have no drop shadow (cutout render type). The owner may decide on this.
 - The vanilla item definitions (`assets/minecraft/items`) are overridden for the 15 fusable tools.
 - License: MIT (see LICENSE).
-- Worldgen is tuned for about 4 hours of tunnel mining per 44 blocks of ore, in the right place (veins of up to 3 blocks). Attempts per chunk: Celerita 18 (Y -64 to 0), Brasita 48 (Y -64 to 64, only near lava; stone gives Brasite ore and deepslate gives Deepslate brasite ore), Vitalita 64, Pluminita 52, Zefirita 92 (Y 100 to 256), Umbrita 13 (Y -64 to -20). Most attempts miss: they fall outside the biome rock, in air or in water.
+- Worldgen was measured with a survey test: about 3 to 4 hours of branch mining in the right place per 44 blocks of ore (veins of up to 3 blocks). Survey results: Celerita 4.1 h, Brasita 3.1 h, Vitalita 3.9 h, Pluminita 3.7 h, Zefirita 4.0 h, Umbrita 4.1 h. The peaks of Zefirita are a rare biome, so finding them takes extra travel. Attempts per chunk: Celerita 18 (Y -64 to 0), Brasita 48 (Y -64 to 64, only near lava; stone gives Brasite ore and deepslate gives Deepslate brasite ore), Vitalita 64 (Y -64 to 64), Pluminita 52 (Y -64 to 64), Zefirita 92 (Y 100 to 256), Umbrita 13 (Y -64 to -20). Most attempts miss: they fall outside the biome rock, in air or in water.
 
 ## Development
 
@@ -89,6 +91,7 @@ You need any JDK to start Gradle. Gradle downloads JDK 25 by itself (see `gradle
 ./gradlew runGameTest        # server game tests
 ./gradlew runClientGameTest  # client game tests with screenshots
 ./gradlew runDatagen         # regenerate data
+./gradlew runGameTest -PoreSurvey -PoreSurveySeeds=<seed> -PgametestFilter="tradeoff_ores_test:ore_survey_*"  # rarity survey, one seed per run
 ./gradlew runClient -Piris   # dev client with Iris and Sodium
 ```
 
