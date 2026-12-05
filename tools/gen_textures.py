@@ -29,26 +29,28 @@ STONES = {
 }
 
 ORES = [
-    # emblem: simbolo no escudo do peito (X = claro, H = brilho); Celerita = seta para baixo.
+    # emblem: simbolo 4x2 no escudo do peito; Celerita = seta para baixo. Letras: X = claro,
+    # H/L = brilho, D = escuro. emblem_cols troca as cores (indices da paleta) quando o
+    # claro nao aparece bem sobre o miolo do escudo.
     {"id": "celerita", "stone": "tuff", "seed": 1001,
      "pal": ["#7a4100", "#d98c10", "#ffc23d", "#fff1a8"],
      "emblem": ["X..X", ".HX."]},
     {"id": "brasita", "stone": "stone", "seed": 1002,
      "pal": ["#5e0b0b", "#b0231b", "#ec4a30", "#ffb08a"],
-     "emblem": [".X..", "XHX."]},  # brasa
+     "emblem": [".X.X", "XHHX"]},  # brasa: chama de duas pontas sobre a base acesa
     {"id": "vitalita", "stone": "mossy", "seed": 1003,
      "pal": ["#8a2350", "#e05f97", "#f59cc0", "#ffe0ec"],
      "leaf": ["#24521f", "#3f8f3a", "#6cc45a"],
-     "emblem": ["XHHX", ".XX."]},  # coracao
+     "emblem": ["XX.X", ".XX."], "emblem_cols": {"X": 3}},  # coracao com o vinco em cima
     {"id": "pluminita", "stone": "dripstone", "seed": 1004,
      "pal": ["#24527d", "#5aa6e0", "#a8dcff", "#ffffff"],
-     "emblem": [".HX.", "X..X"]},  # seta para cima
+     "emblem": [".XX.", "X..X"], "emblem_cols": {"X": 3}},  # seta para cima
     {"id": "zefirita", "stone": "calcite", "seed": 1005,
      "pal": ["#0b3f3c", "#e4f7f4", "#ffffff", "#7fe6da"],
-     "emblem": ["XXX.", ".HXX"]},  # duas rajadas de vento
+     "emblem": ["XXX.", ".XXX"], "emblem_cols": {"X": 3}},  # duas rajadas de vento
     {"id": "umbrita", "stone": "deepslate", "seed": 1006,
      "pal": ["#1a0a30", "#4b1c80", "#8a4fd6", "#e2c8ff"],
-     "emblem": ["XXXX", ".HH."]},  # olho
+     "emblem": [".XX.", "XDXX"], "emblem_cols": {"X": 3, "D": 0}},  # olho com a pupila escura
 ]
 
 
@@ -337,7 +339,9 @@ def draw_plates(ore):
     # peitoral: escudo no meio do peito com o simbolo do minerio e cantos nos ombros.
     f = F("body", "front")
     f.map(["MMMMMM", "MLLLLM", "MLLLLM", "MLLLLM", ".MLLM.", "..MM.."], 1, 3, {"M": d, "L": m})
-    f.map(ore["emblem"], 2, 4, {"X": l, "L": h, "H": h})
+    cols = {"X": l, "L": h, "H": h, "D": d}
+    cols.update({k: ore["pal"][i] for k, i in ore.get("emblem_cols", {}).items()})
+    f.map(ore["emblem"], 2, 4, cols)
     f.pts([(0, 0), (1, 0), (6, 0), (7, 0), (0, 1), (7, 1)], m)
     f = F("body", "back")
     f.map([".MMMM.", "MLLLLM", ".MLLM.", "..MM.."], 1, 2, {"M": d, "L": m}); f.px(3, 3, l)
@@ -374,7 +378,10 @@ def draw_plates(ore):
 # Canto de cima a esquerda da placa 2x2 na cabeca de cada ferramenta (o desenho das
 # bases ferro, diamante e netherite e o mesmo). As posicoes foram escolhidas para a
 # sombra, na linha de baixo, cair sobre pixel da ferramenta nas tres bases.
-TOOL_PLATE = {"pickaxe": (8, 2), "axe": (8, 3), "shovel": (11, 3), "hoe": (9, 2), "sword": (4, 8)}
+# Enxada: a faixa fica no encontro da cabeca com o cabo e nao leva a linha escura
+# (sobre a lamina, ela parecia um buraco; ver commit f906c62).
+TOOL_PLATE = {"pickaxe": (8, 2), "axe": (8, 3), "shovel": (11, 3), "hoe": (11, 3), "sword": (4, 8)}
+NO_SHADE = {"hoe"}
 # Preto com 22% de opacidade, igual a sombra das placas do rascunho. So nas ferramentas:
 # a camada da armadura usa render cortado (sem meia transparencia), entao fica sem sombra.
 SHADE = (0, 0, 0, 56)
@@ -384,7 +391,8 @@ def draw_tool_plate(ore, tool):
     d, m, l, h = ore["pal"]
     img = Img()
     x, y = TOOL_PLATE[tool]
-    img.px(x, y + 2, SHADE); img.px(x + 1, y + 2, SHADE)
+    if tool not in NO_SHADE:
+        img.px(x, y + 2, SHADE); img.px(x + 1, y + 2, SHADE)
     img.px(x, y, l); img.px(x + 1, y, h)
     img.px(x, y + 1, m); img.px(x + 1, y + 1, d)
     return img

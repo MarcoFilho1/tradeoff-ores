@@ -28,22 +28,24 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 
 /**
- * Conferencia visual (nao compara pixels): suportes de armadura com conjuntos fundidos com
- * Celerita (sem e com enfeite do jogo), um conjunto comum e ferramentas fundidas na mao.
+ * Conferencia visual (nao compara pixels): um suporte de armadura por minerio (bases ferro,
+ * diamante e netherite alternadas, ferramenta fundida na mao), um conjunto de Celerita com
+ * enfeite do jogo e um conjunto comum; depois, ferramentas fundidas dos 6 minerios na barra.
  * As capturas ficam em build/run/clientGameTest/screenshots.
  */
 public class FusedVisualClientGameTest implements FabricClientGameTest {
-	private static final Item[][] SETS = {
-			{Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS, Items.IRON_PICKAXE},
-			{Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.DIAMOND_PICKAXE},
-			{Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.DIAMOND_SWORD},
-			{Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS, Items.DIAMOND_AXE},
-			{Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS, Items.NETHERITE_SHOVEL},
+	private static final Item[][] BASES = {
+			{Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS, Items.IRON_BOOTS},
+			{Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS},
+			{Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS},
 	};
-	/** Por suporte: fundido? com enfeite? */
-	private static final boolean[][] FLAGS = {{true, false}, {true, false}, {true, true}, {false, false}, {true, false}};
-	private static final EquipmentSlot[] SLOTS = {
-			EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND};
+	/** Ferramenta na mao do suporte de cada minerio, na ordem de OreType. */
+	private static final Item[] STAND_TOOLS = {Items.IRON_PICKAXE, Items.DIAMOND_HOE, Items.NETHERITE_AXE,
+			Items.IRON_SHOVEL, Items.DIAMOND_SWORD, Items.NETHERITE_HOE};
+	private static final EquipmentSlot[] ARMOR_SLOTS = {
+			EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+	private static final double SPACING = 1.75;
+	private static final double FIRST_X = -6.5;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -54,18 +56,24 @@ public class FusedVisualClientGameTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			log(context.takeScreenshot("tradeoff_ores_front"));
 
-			sp.getServer().runCommand("tp @p 0.5 -60 8.5 180 10");
+			// De perto, dois suportes por captura: os 6 minerios, depois enfeite + comum.
+			int stands = OreType.values().length + 2;
+			for (int i = 0; i < stands; i += 2) {
+				double x = FIRST_X + (i + 0.5) * SPACING;
+				sp.getServer().runCommand("tp @p " + x + " -60 1.6 0 15");
+				context.waitTicks(20);
+				log(context.takeScreenshot("tradeoff_ores_close_" + (i / 2)));
+			}
+
+			sp.getServer().runCommand("tp @p 0.5 -60 10.5 180 10");
 			context.waitTicks(20);
 			log(context.takeScreenshot("tradeoff_ores_back"));
 
-			sp.getServer().runCommand("tp @p 9.5 -60 4.0 90 10");
+			sp.getServer().runCommand("tp @p 11.5 -60 4.0 90 10");
 			context.waitTicks(20);
 			log(context.takeScreenshot("tradeoff_ores_side"));
 
-			sp.getServer().runCommand("tp @p 0.5 -60 1.6 0 15");
-			context.waitTicks(20);
-			log(context.takeScreenshot("tradeoff_ores_close"));
-
+			sp.getServer().runCommand("tp @p 0.5 -60 0.5 0 10");
 			context.runOnClient(mc -> mc.options.hideGui = false);
 			sp.getServer().runOnServer(FusedVisualClientGameTest::giveTools);
 			context.waitTicks(10);
@@ -78,36 +86,53 @@ public class FusedVisualClientGameTest implements FabricClientGameTest {
 	}
 
 	private static void setUp(MinecraftServer server) {
-		server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "tp @p 0.5 -60 0.5 0 10");
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "tp @p 0.5 -60 -4.5 0 10");
 		ServerLevel level = server.overworld();
-		for (int i = 0; i < SETS.length; i++) {
-			ArmorStand stand = EntityType.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
-			stand.setShowArms(true);
-			stand.setNoBasePlate(true);
-			stand.setNoGravity(true);
-			stand.snapTo(-3.5 + i * 1.75 + 0.5, -60, 4.0, 180, 0);
-			for (int s = 0; s < SLOTS.length; s++) {
-				stand.setItemSlot(SLOTS[s], stack(server, SETS[i][s], FLAGS[i][0], FLAGS[i][1] && s < 4));
-			}
-			level.addFreshEntity(stand);
+		OreType[] ores = OreType.values();
+		for (int i = 0; i < ores.length; i++) {
+			addStand(server, level, i, BASES[i % BASES.length], STAND_TOOLS[i], ores[i], false);
 		}
+		addStand(server, level, ores.length, BASES[1], Items.DIAMOND_SWORD, OreType.CELERITA, true);
+		addStand(server, level, ores.length + 1, BASES[1], Items.DIAMOND_AXE, null, false);
 	}
 
+	private static void addStand(MinecraftServer server, ServerLevel level, int index, Item[] armor, Item tool,
+			OreType ore, boolean trim) {
+		ArmorStand stand = EntityType.ARMOR_STAND.create(level, EntitySpawnReason.COMMAND);
+		stand.setShowArms(true);
+		stand.setNoBasePlate(true);
+		stand.setNoGravity(true);
+		stand.snapTo(FIRST_X + index * SPACING + 0.5, -60, 4.0, 180, 0);
+		for (int s = 0; s < ARMOR_SLOTS.length; s++) {
+			stand.setItemSlot(ARMOR_SLOTS[s], stack(server, armor[s], ore, trim));
+		}
+		stand.setItemSlot(EquipmentSlot.MAINHAND, stack(server, tool, ore, false));
+		level.addFreshEntity(stand);
+	}
+
+	/** Barra: ferramentas fundidas dos 6 minerios (tres enxadas, uma por base) e uma comum. */
 	private static void giveTools(MinecraftServer server) {
 		ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-		List<Item> tools = List.of(Items.IRON_PICKAXE, Items.DIAMOND_PICKAXE, Items.NETHERITE_PICKAXE,
-				Items.DIAMOND_AXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.DIAMOND_SWORD, Items.NETHERITE_SWORD);
-		for (int i = 0; i < tools.size(); i++) {
-			player.getInventory().setItem(i, stack(server, tools.get(i), true, false));
+		List<ItemStack> stacks = List.of(
+				stack(server, Items.IRON_PICKAXE, OreType.BRASITA, false),
+				stack(server, Items.DIAMOND_AXE, OreType.VITALITA, false),
+				stack(server, Items.NETHERITE_SHOVEL, OreType.PLUMINITA, false),
+				stack(server, Items.IRON_HOE, OreType.CELERITA, false),
+				stack(server, Items.DIAMOND_HOE, OreType.BRASITA, false),
+				stack(server, Items.NETHERITE_HOE, OreType.VITALITA, false),
+				stack(server, Items.DIAMOND_SWORD, OreType.ZEFIRITA, false),
+				stack(server, Items.NETHERITE_SWORD, OreType.UMBRITA, false),
+				new ItemStack(Items.DIAMOND_PICKAXE));
+		for (int i = 0; i < stacks.size(); i++) {
+			player.getInventory().setItem(i, stacks.get(i));
 		}
-		player.getInventory().setItem(8, new ItemStack(Items.DIAMOND_PICKAXE));
 		player.getInventory().setSelectedSlot(1);
 	}
 
-	private static ItemStack stack(MinecraftServer server, Item item, boolean fused, boolean trim) {
+	private static ItemStack stack(MinecraftServer server, Item item, OreType ore, boolean trim) {
 		ItemStack stack = new ItemStack(item);
-		if (fused) {
-			stack.set(ModComponents.FUSION, new Fusion(OreType.CELERITA));
+		if (ore != null) {
+			stack.set(ModComponents.FUSION, new Fusion(ore));
 		}
 		if (trim) {
 			var registries = server.registryAccess();
