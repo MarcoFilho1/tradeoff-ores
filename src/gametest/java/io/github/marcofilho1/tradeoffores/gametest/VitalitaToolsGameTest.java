@@ -278,6 +278,17 @@ public class VitalitaToolsGameTest {
 	}
 
 	@GameTest
+	public void enxadaProtegidaNaoGastaFome(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
+		BlockPos target = hoeSetup(helper, 3);
+		p.getAbilities().mayBuild = false;
+		float before = exhaustion(p);
+		withRoll(0.0, () -> till(helper, p, target));
+		helper.assertTrue(exhaustion(p) == before, "area protegida nao gasta exaustao, mudou " + (exhaustion(p) - before));
+		helper.succeed();
+	}
+
+	@GameTest
 	public void enxadaGastaMeiaExaustao(GameTestHelper helper) {
 		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
 		BlockPos target = hoeSetup(helper, 3);

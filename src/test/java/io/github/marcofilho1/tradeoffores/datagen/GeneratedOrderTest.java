@@ -2,6 +2,8 @@ package io.github.marcofilho1.tradeoffores.datagen;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import io.github.marcofilho1.tradeoffores.ProjectPaths;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -11,15 +13,17 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.Test;
 
 class GeneratedOrderTest {
-  private static final Path ROOT = Path.of("src/main/generated");
+  private static final Path ROOT = ProjectPaths.resolve("src/main/generated");
 
   @Test void listasValuesDasTagsEstaoEmOrdemAlfabetica() throws IOException {
     List<Path> tags;
     try (Stream<Path> walk = Files.walk(ROOT)) {
-      tags = walk.filter(p -> p.toString().contains("/tags/") && p.toString().endsWith(".json")).toList();
+      tags = walk.filter(p -> StreamSupport.stream(p.spliterator(), false).anyMatch(n -> n.toString().equals("tags"))
+          && p.getFileName().toString().endsWith(".json")).toList();
     }
     assertFalse(tags.isEmpty(), "nenhuma tag gerada encontrada");
     for (Path tag : tags) {

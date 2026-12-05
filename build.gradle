@@ -65,6 +65,7 @@ dependencies {
 
 test {
 	useJUnitPlatform()
+	systemProperty "project.dir", projectDir.absolutePath
 }
 
 processResources {

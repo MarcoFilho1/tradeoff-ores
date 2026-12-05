@@ -139,16 +139,21 @@ public final class VitalitaToolBehaviors {
 		}
 		BaseTier tier = FusionTargets.tier(tool.getItem()).orElseThrow();
 		BlockPos center = context.getClickedPos();
+		boolean acted = false;
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-GROW_RADIUS, -GROW_HEIGHT, -GROW_RADIUS),
 				center.offset(GROW_RADIUS, GROW_HEIGHT, GROW_RADIUS))) {
 			BlockState state = level.getBlockState(pos);
 			if (state.getBlock() instanceof CropBlock
-					&& AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)
-					&& roll(level) < ToolNumbers.growChance(tier)) {
-				growOneStage(level, pos.immutable(), state);
+					&& AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)) {
+				acted = true;
+				if (roll(level) < ToolNumbers.growChance(tier)) {
+					growOneStage(level, pos.immutable(), state);
+				}
 			}
 		}
-		player.causeFoodExhaustion(HOE_EXHAUSTION);
+		if (acted) {
+			player.causeFoodExhaustion(HOE_EXHAUSTION);
+		}
 	}
 
 	/** Sobe um estagio de {@link CropBlock} (trigo, cenoura, batata, beterraba...), se nao esta no maximo. */
