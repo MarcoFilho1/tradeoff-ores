@@ -28,11 +28,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/vitalita_axe"
+              "model": "tradeoff_ores:item/overlay/brasita_axe"
             }
           ]
         },
-        "when": "vitalita"
+        "when": "brasita"
       },
       {
         "model": {
@@ -44,11 +44,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/brasita_axe"
+              "model": "tradeoff_ores:item/overlay/pluminita_axe"
             }
           ]
         },
-        "when": "brasita"
+        "when": "pluminita"
       },
       {
         "model": {
@@ -76,11 +76,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/zefirita_axe"
+              "model": "tradeoff_ores:item/overlay/vitalita_axe"
             }
           ]
         },
-        "when": "zefirita"
+        "when": "vitalita"
       },
       {
         "model": {
@@ -92,11 +92,11 @@
             },
             {
               "type": "minecraft:model",
-              "model": "tradeoff_ores:item/overlay/pluminita_axe"
+              "model": "tradeoff_ores:item/overlay/zefirita_axe"
             }
           ]
         },
-        "when": "pluminita"
+        "when": "zefirita"
       }
     ],
     "fallback": {
