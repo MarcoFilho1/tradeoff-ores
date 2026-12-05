@@ -2,6 +2,6 @@
   "required": true,
   "package": "io.github.marcofilho1.tradeoffores.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["HoeItemMixin", "ItemStackDamageMixin", "SmithingMenuMixin", "PlayerExhaustionMixin", "LivingEntityVisibilityMixin", "LivingEntityHealthLoadMixin", "FarmBlockMixin", "PlayerSprintExhaustionMixin", "StepVibrationMixin", "ShieldDisableMixin"],
+  "mixins": ["HoeItemMixin", "ItemStackDamageMixin", "SmithingMenuMixin", "PlayerExhaustionMixin", "LivingEntityVisibilityMixin", "LivingEntityHealthLoadMixin", "FarmBlockMixin", "PlayerSprintExhaustionMixin", "StepVibrationMixin", "ShieldDisableMixin", "PlayerAttackDamageMixin", "PlayerDestroySpeedMixin"],
   "injectors": { "defaultRequire": 1 }
 }

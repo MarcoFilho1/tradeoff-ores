@@ -25,4 +25,18 @@ class ToolNumbersTest {
 		assertEquals(0.25, ToolNumbers.growChance(BaseTier.IRON), 1e-9);
 		assertEquals(0.5, ToolNumbers.growChance(BaseTier.NETHERITE), 1e-9);
 	}
+
+	@Test
+	void divisorDeCavarNoArVai5ElevadoA1MenosAForca() {
+		assertEquals(1.0, ToolNumbers.airMiningDivisor(BaseTier.NETHERITE), 1e-9);
+		assertEquals(Math.pow(5.0, 0.5), ToolNumbers.airMiningDivisor(BaseTier.IRON), 1e-9);
+		assertEquals(Math.pow(5.0, 0.2), ToolNumbers.airMiningDivisor(BaseTier.DIAMOND), 1e-9);
+	}
+
+	@Test
+	void recargaDaPaE60DivididoPelaForca() {
+		assertEquals(120, ToolNumbers.launchCooldownTicks(BaseTier.IRON));
+		assertEquals(75, ToolNumbers.launchCooldownTicks(BaseTier.DIAMOND));
+		assertEquals(60, ToolNumbers.launchCooldownTicks(BaseTier.NETHERITE));
+	}
 }

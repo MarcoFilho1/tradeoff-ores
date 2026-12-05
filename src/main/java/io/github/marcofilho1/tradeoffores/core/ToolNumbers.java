@@ -33,4 +33,17 @@ public final class ToolNumbers {
   public static double growChance(BaseTier tier) {
     return 0.5 * tier.strength();
   }
+
+  /**
+   * Picareta e machado da Pluminita: o jogo divide a velocidade de cavar por 5 fora do chao; com a
+   * ferramenta divide por 5^(1 − forca) (ferro ≈ 2,24; netherite 1, sem lentidao).
+   */
+  public static double airMiningDivisor(BaseTier tier) {
+    return Math.pow(5.0, 1.0 - tier.strength());
+  }
+
+  /** Pa da Pluminita: recarga do lancamento em ticks, 60 / forca (ferro 120, diamante 75, netherite 60). */
+  public static int launchCooldownTicks(BaseTier tier) {
+    return (int) Math.round(60.0 / tier.strength());
+  }
 }
