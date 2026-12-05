@@ -6,6 +6,7 @@ import io.github.marcofilho1.tradeoffores.core.ToolKind;
 import io.github.marcofilho1.tradeoffores.core.ToolNumbers;
 import io.github.marcofilho1.tradeoffores.fusion.FusionTargets;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -24,7 +25,7 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
  *       fundida na mao principal divide por {@link ToolNumbers#airMiningDivisor} (via
  *       {@code PlayerDestroySpeedMixin});
  *   <li>pa: Shift + clique direito, no ar ou num bloco, joga o jogador para cima. Num bloco a pa nao
- *       faz caminho (nem em recarga). Soma {@link #LAUNCH_VELOCITY} a velocidade vertical, zera a
+ *       faz caminho (nem em recarga). Soma {@link #LAUNCH_VELOCITY} a velocidade vertical conhecida (so a que sobe; queda conta como 0), zera a
  *       distancia de queda, gasta {@link #LAUNCH_DURABILITY} de durabilidade e poe a pa em recarga por
  *       {@link ToolNumbers#launchCooldownTicks};
  *   <li>espada: regra de dano em {@code DamageRules}, aplicada por {@code PlayerAttackDamageMixin}.
@@ -72,8 +73,9 @@ public final class PluminitaToolBehaviors {
 			return InteractionResult.SUCCESS;
 		}
 		BaseTier tier = FusionTargets.tier(shovel.getItem()).orElseThrow();
-		Vec3 motion = player.getDeltaMovement();
-		player.setDeltaMovement(motion.x, motion.y + LAUNCH_VELOCITY, motion.z);
+		// No servidor getDeltaMovement nao e a velocidade real do jogador; a que o cliente mandou e a conhecida.
+		Vec3 motion = player instanceof ServerPlayer serverPlayer ? serverPlayer.getKnownMovement() : player.getDeltaMovement();
+		player.setDeltaMovement(motion.x, Math.max(motion.y, 0.0) + LAUNCH_VELOCITY, motion.z);
 		player.hurtMarked = true;
 		player.resetFallDistance();
 		player.getCooldowns().addCooldown(shovel, ToolNumbers.launchCooldownTicks(tier));

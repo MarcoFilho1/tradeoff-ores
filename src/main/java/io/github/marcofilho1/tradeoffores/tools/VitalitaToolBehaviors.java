@@ -23,11 +23,9 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.Property;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -103,7 +101,7 @@ public final class VitalitaToolBehaviors {
 	}
 
 	private static void healOnOre(ServerLevel level, ServerPlayer player, BaseTier tier, BlockState state) {
-		if (!state.is(ConventionalBlockTags.ORES)
+		if (!state.is(ConventionalBlockTags.ORES) || player.getHealth() >= player.getMaxHealth()
 				|| !PlayerEffectState.vitalitaPickaxeCooldown(player).tryUse(level.getServer().getTickCount())) {
 			return;
 		}
@@ -144,7 +142,7 @@ public final class VitalitaToolBehaviors {
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-GROW_RADIUS, -GROW_HEIGHT, -GROW_RADIUS),
 				center.offset(GROW_RADIUS, GROW_HEIGHT, GROW_RADIUS))) {
 			BlockState state = level.getBlockState(pos);
-			if (state.getBlock() instanceof BonemealableBlock
+			if (state.getBlock() instanceof CropBlock
 					&& AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)
 					&& roll(level) < ToolNumbers.growChance(tier)) {
 				growOneStage(level, pos.immutable(), state);
@@ -153,16 +151,10 @@ public final class VitalitaToolBehaviors {
 		player.causeFoodExhaustion(HOE_EXHAUSTION);
 	}
 
-	/** Sobe a propriedade {@code age} em 1, se ainda nao esta no maximo. */
+	/** Sobe um estagio de {@link CropBlock} (trigo, cenoura, batata, beterraba...), se nao esta no maximo. */
 	private static void growOneStage(ServerLevel level, BlockPos pos, BlockState state) {
-		for (Property<?> property : state.getProperties()) {
-			if (property instanceof IntegerProperty age && age.getName().equals("age")) {
-				int value = state.getValue(age);
-				if (value < age.getPossibleValues().stream().mapToInt(Integer::intValue).max().orElse(value)) {
-					level.setBlock(pos, state.setValue(age, value + 1), Block.UPDATE_CLIENTS);
-				}
-				return;
-			}
+		if (state.getBlock() instanceof CropBlock crop && !crop.isMaxAge(state)) {
+			level.setBlock(pos, crop.getStateForAge(crop.getAge(state) + 1), Block.UPDATE_CLIENTS);
 		}
 	}
 

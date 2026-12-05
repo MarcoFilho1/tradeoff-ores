@@ -105,6 +105,35 @@ public class PluminitaToolsGameTest {
 	}
 
 	@GameTest
+	public void paUsaVelocidadeConhecidaDoCliente(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.DIAMOND_SHOVEL), new Vec3(1.5, 1, 1.5));
+		p.setShiftKeyDown(true);
+		// A velocidade real vem do cliente (setKnownMovement); getDeltaMovement do servidor nao e confiavel.
+		p.setKnownMovement(new Vec3(0.2, 0.0, -0.1));
+		p.setDeltaMovement(new Vec3(0.0, 0.545, 0.0));
+		useInAir(p);
+		Vec3 first = p.getDeltaMovement();
+		helper.assertTrue(Math.abs(first.y - 0.42) < 1e-6, "vertical devia ser 0,42, foi " + first.y);
+		helper.assertTrue(Math.abs(first.x - 0.2) < 1e-6 && Math.abs(first.z + 0.1) < 1e-6,
+				"horizontal devia vir da velocidade conhecida, foi " + first);
+
+		// Segundo lancamento depois da recarga, com velocidade velha sobrando no servidor: mesma altura.
+		p.getCooldowns().removeCooldown(p.getCooldowns().getCooldownGroup(p.getMainHandItem()));
+		p.setDeltaMovement(new Vec3(0.0, 0.545, 0.0));
+		useInAir(p);
+		helper.assertTrue(Math.abs(p.getDeltaMovement().y - first.y) < 1e-6,
+				"o segundo lancamento devia dar a mesma velocidade vertical: " + first.y + " vs " + p.getDeltaMovement().y);
+
+		// Caindo (velocidade conhecida negativa), o lancamento nao soma a queda.
+		p.getCooldowns().removeCooldown(p.getCooldowns().getCooldownGroup(p.getMainHandItem()));
+		p.setKnownMovement(new Vec3(0.0, -0.8, 0.0));
+		useInAir(p);
+		helper.assertTrue(Math.abs(p.getDeltaMovement().y - 0.42) < 1e-6,
+				"caindo, a velocidade vertical devia ser 0,42, foi " + p.getDeltaMovement().y);
+		helper.succeed();
+	}
+
+	@GameTest
 	public void paEmRecargaNaoLanca(GameTestHelper helper) {
 		ServerPlayer p = player(helper, fused(Items.DIAMOND_SHOVEL), new Vec3(1.5, 1, 1.5));
 		p.setShiftKeyDown(true);

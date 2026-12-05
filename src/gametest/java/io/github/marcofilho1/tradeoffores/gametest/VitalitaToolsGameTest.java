@@ -110,6 +110,36 @@ public class VitalitaToolsGameTest {
 		helper.succeed();
 	}
 
+	@GameTest
+	public void picaretaNaoGastaRecargaComVidaCheia(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_PICKAXE));
+		helper.setBlock(new BlockPos(1, 1, 1), Blocks.IRON_ORE);
+		helper.setBlock(new BlockPos(2, 1, 1), Blocks.IRON_ORE);
+		p.setHealth(p.getMaxHealth());
+		breakAt(helper, p, new BlockPos(1, 1, 1));
+		p.setHealth(10.0f);
+		breakAt(helper, p, new BlockPos(2, 1, 1));
+		helper.assertTrue(Math.abs(p.getHealth() - 11.0f) < 1e-4f,
+				"com vida cheia a recarga nao devia gastar; vida devia ser 11, foi " + p.getHealth());
+		helper.succeed();
+	}
+
+	@GameTest
+	public void recargaDaPicaretaSobreviveAoRelogin(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_PICKAXE));
+		helper.setBlock(new BlockPos(1, 1, 1), Blocks.IRON_ORE);
+		helper.setBlock(new BlockPos(2, 1, 1), Blocks.IRON_ORE);
+		p.setHealth(10.0f);
+		breakAt(helper, p, new BlockPos(1, 1, 1));
+		// Sair do jogo dispara o evento de desconexao; a recarga (relogio do servidor) nao pode zerar.
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.invoker()
+				.onPlayDisconnect(p.connection, helper.getLevel().getServer());
+		breakAt(helper, p, new BlockPos(2, 1, 1));
+		helper.assertTrue(Math.abs(p.getHealth() - 11.0f) < 1e-4f,
+				"a recarga devia continuar depois do relogin; vida devia ser 11, foi " + p.getHealth());
+		helper.succeed();
+	}
+
 	private static void leaves(GameTestHelper helper) {
 		helper.setBlock(new BlockPos(2, 2, 2), Blocks.OAK_LEAVES);
 	}
@@ -186,6 +216,32 @@ public class VitalitaToolsGameTest {
 		helper.assertBlockPresent(Blocks.FARMLAND, target);
 		helper.assertTrue(wheatAge(helper, 4) == 1, "trigo a 2 blocos devia subir 1 estagio, esta em " + wheatAge(helper, 4));
 		helper.assertTrue(wheatAge(helper, 6) == 0, "trigo a 4 blocos nao devia crescer, esta em " + wheatAge(helper, 6));
+		helper.succeed();
+	}
+
+	@GameTest
+	public void enxadaNaoMexeEmPitcherNemBambu(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
+		BlockPos target = hoeSetup(helper, 3);
+		BlockPos pitcher = new BlockPos(4, 1, 2);
+		BlockPos bamboo = new BlockPos(2, 1, 4);
+		helper.setBlock(new BlockPos(4, 0, 2), Blocks.FARMLAND);
+		helper.setBlock(new BlockPos(2, 0, 4), Blocks.DIRT);
+		helper.setBlock(pitcher, Blocks.PITCHER_CROP.defaultBlockState()
+				.setValue(net.minecraft.world.level.block.PitcherCropBlock.AGE, 3)
+				.setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
+		helper.setBlock(pitcher.above(), Blocks.PITCHER_CROP.defaultBlockState()
+				.setValue(net.minecraft.world.level.block.PitcherCropBlock.AGE, 3)
+				.setValue(net.minecraft.world.level.block.DoublePlantBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+		helper.setBlock(bamboo, Blocks.BAMBOO.defaultBlockState());
+		var pitcherBefore = helper.getBlockState(pitcher);
+		var upperBefore = helper.getBlockState(pitcher.above());
+		var bambooBefore = helper.getBlockState(bamboo);
+		withRoll(0.0, () -> till(helper, p, target));
+		helper.assertTrue(wheatAge(helper, 3) == 1, "o trigo ao lado devia crescer (prova que o sorteio rodou)");
+		helper.assertTrue(helper.getBlockState(pitcher) == pitcherBefore, "a metade de baixo da pitcher nao devia mudar");
+		helper.assertTrue(helper.getBlockState(pitcher.above()) == upperBefore, "a metade de cima da pitcher nao devia mudar");
+		helper.assertTrue(helper.getBlockState(bamboo) == bambooBefore, "o bambu nao devia mudar");
 		helper.succeed();
 	}
 

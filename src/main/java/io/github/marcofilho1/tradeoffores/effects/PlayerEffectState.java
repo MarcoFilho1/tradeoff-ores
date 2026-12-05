@@ -39,8 +39,7 @@ public final class PlayerEffectState {
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
 			ENTRIES.remove(handler.getPlayer().getUUID());
 			LOADED_HEALTH.remove(handler.getPlayer().getUUID());
-			VITALITA_COOLDOWNS.remove(handler.getPlayer().getUUID());
-			PICKAXE_COOLDOWNS.remove(handler.getPlayer().getUUID());
+			// As recargas ficam: o relogio e o tick do servidor, entao sair e entrar nao pode zera-las.
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			ENTRIES.clear();
