@@ -1,0 +1,108 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_pickaxe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/celerita_pickaxe"
+            }
+          ]
+        },
+        "when": "celerita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_pickaxe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/brasita_pickaxe"
+            }
+          ]
+        },
+        "when": "brasita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_pickaxe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/vitalita_pickaxe"
+            }
+          ]
+        },
+        "when": "vitalita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_pickaxe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/pluminita_pickaxe"
+            }
+          ]
+        },
+        "when": "pluminita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_pickaxe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/zefirita_pickaxe"
+            }
+          ]
+        },
+        "when": "zefirita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/iron_pickaxe"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/umbrita_pickaxe"
+            }
+          ]
+        },
+        "when": "umbrita"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/iron_pickaxe"
+    },
+    "property": "tradeoff_ores:fused_ore"
+  }
+}

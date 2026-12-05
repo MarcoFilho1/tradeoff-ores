@@ -1,0 +1,5 @@
+{
+  "type": "tradeoff_ores:fusion",
+  "addition": "#tradeoff_ores:ingots/umbrita",
+  "ore": "umbrita"
+}

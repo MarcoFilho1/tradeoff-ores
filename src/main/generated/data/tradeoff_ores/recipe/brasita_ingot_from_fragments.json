@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tradeoff_ores:brasita_fragment",
+    "tradeoff_ores:brasita_fragment",
+    "tradeoff_ores:brasita_fragment",
+    "tradeoff_ores:brasita_fragment"
+  ],
+  "result": {
+    "id": "tradeoff_ores:brasita_ingot"
+  }
+}

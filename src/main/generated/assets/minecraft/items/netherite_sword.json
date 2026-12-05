@@ -1,0 +1,108 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_sword"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/celerita_sword"
+            }
+          ]
+        },
+        "when": "celerita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_sword"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/brasita_sword"
+            }
+          ]
+        },
+        "when": "brasita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_sword"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/vitalita_sword"
+            }
+          ]
+        },
+        "when": "vitalita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_sword"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/pluminita_sword"
+            }
+          ]
+        },
+        "when": "pluminita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_sword"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/zefirita_sword"
+            }
+          ]
+        },
+        "when": "zefirita"
+      },
+      {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "minecraft:item/netherite_sword"
+            },
+            {
+              "type": "minecraft:model",
+              "model": "tradeoff_ores:item/overlay/umbrita_sword"
+            }
+          ]
+        },
+        "when": "umbrita"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_sword"
+    },
+    "property": "tradeoff_ores:fused_ore"
+  }
+}

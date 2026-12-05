@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "tradeoff_ores",
+  "version": "${version}",
+  "name": "Tradeoff Ores",
+  "description": "Minerios que dao um beneficio e cobram um custo.",
+  "authors": ["MarcoFilho1"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.marcofilho1.tradeoffores.TradeoffOres"],
+    "client": ["io.github.marcofilho1.tradeoffores.client.TradeoffOresClient"],
+    "fabric-datagen": ["io.github.marcofilho1.tradeoffores.datagen.TradeoffOresDataGenerator"]
+  },
+  "mixins": [
+    "tradeoff_ores.mixins.json",
+    { "config": "tradeoff_ores.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

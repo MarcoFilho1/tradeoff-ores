@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_pluminita": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tradeoff_ores:raw_pluminita"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tradeoff_ores:pluminita_fragment_from_smelting_raw_pluminita"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_pluminita"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tradeoff_ores:pluminita_fragment_from_smelting_raw_pluminita"
+    ]
+  }
+}

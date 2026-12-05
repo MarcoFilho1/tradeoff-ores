@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "brasita_fragment",
+  "ingredient": "tradeoff_ores:raw_brasita",
+  "result": {
+    "id": "tradeoff_ores:brasita_fragment"
+  }
+}

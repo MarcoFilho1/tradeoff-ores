@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tradeoff_ores:zefirita_fragment",
+    "tradeoff_ores:zefirita_fragment",
+    "tradeoff_ores:zefirita_fragment",
+    "tradeoff_ores:zefirita_fragment"
+  ],
+  "result": {
+    "id": "tradeoff_ores:zefirita_ingot"
+  }
+}

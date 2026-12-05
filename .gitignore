@@ -6,3 +6,5 @@ run/
 *.iml
 out/
 .DS_Store
+src/main/generated/.cache/
+logs/
