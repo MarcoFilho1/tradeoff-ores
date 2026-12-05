@@ -6,7 +6,7 @@ Status: test build 0.2.0 (Plan 2). All six ores exist: **Celerita** (Celerite), 
 
 ## The six ores
 
-Each ore appears only in its own place, in veins of up to 3 blocks. You need a diamond pickaxe or better. The block drops 1 raw fragment. Smelt it to a fragment, then craft 4 fragments into 1 ingot.
+Each ore appears only in its own place, in veins of up to 3 blocks. You need a diamond pickaxe or better. The block drops 1 raw ore item (for example, raw celerite). Smelt it to a fragment, then craft 4 fragments into 1 ingot.
 
 | Ore | Theme | Where it appears (biome id) | Armor benefit (cap) | Armor cost (cap) | Full-set perk |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Each ore appears only in its own place, in veins of up to 3 blocks. You need a d
 | Brasita | Strength | Overworld, Y 0 to 64, only within 5 blocks of lava, in stone | +5 melee damage | -25% attack speed | 60% knockback resistance |
 | Vitalita | Life | `minecraft:lush_caves` | +8 max health (4 hearts) | Hunger drains 50% faster | Regeneration I for 5 s below 4 hearts, 2 min cooldown |
 | Pluminita | Jump | `minecraft:dripstone_caves` | Jump strength +0.2 (like Jump Boost II) and +4 blocks of safe fall | -25% armor | Half fall damage; does not trample farmland |
-| Zefirita | Wind | `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `minecraft:stony_peaks` (Y 100 to 256, in stone and calcite) | +30% movement speed | -4 max health (2 hearts) | Sprinting costs no hunger |
+| Zefirita | Wind | `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `minecraft:stony_peaks` (Y 100 to 256, in stone and calcite) | +30% movement speed | -4 max health (2 hearts) | Sprinting costs no hunger (jumping while sprinting still does) |
 | Umbrita | Shadow | `minecraft:deep_dark` (Y -64 to -20) | Mobs notice you from closer, up to -50% detection distance | -20% melee damage | Warden and sculk sensors do not notice your steps |
 
 Armor math, for each worn piece:
@@ -33,8 +33,8 @@ Iron gives 50% of the benefit, diamond 80% and netherite 100%. The cost is alway
 |---|---|---|---|---|---|
 | Celerita | +40% mining speed / durability x2 | Fells a tree (up to 4/6/8 logs) / hunger and 1 durability per log | Breaks the block above too / -20% mining speed | Tills a line of 3 (iron) or 3x3 / durability x3 | +20% attack speed / -1 damage |
 | Brasita | Breaks stone in a line of 3 (iron) or 3x3 / -40% mining speed | Shield stays disabled longer (1 + strength times) / -15% attack speed | Hit knockback +1.0 / -20% mining speed | Harvests ripe crops in the area, no replant / hunger | +3 damage / -20% attack speed |
-| Vitalita | Breaking an ore heals up to half a heart (10 s cooldown) / -15% mining speed | Extra apple from oak leaves / -10% mining speed | Extra wheat seed and oak sapling from grass / -10% mining speed | Nearby crops may grow a stage when you till / hunger | Heals 15% of damage dealt / -15% damage |
-| Pluminita | Mines in the air without the 5x slowdown / durability x1.5 | Same, for logs / -10% damage | Shift + right click launches you up (about 1.25 blocks; 60/strength ticks cooldown) / 2 durability per use | +1 block interaction range / durability x2 | +50% damage while falling / -15% damage on the ground |
+| Vitalita | Breaking an ore heals up to half a heart (10 s cooldown) / -15% mining speed | Extra apple from oak leaves / -10% mining speed | Extra wheat seed and oak sapling from grass / -10% mining speed | Nearby crops may grow a stage when you till / hunger | Heals 15% x strength of damage dealt (15% is the netherite value) / -15% damage |
+| Pluminita | Mines in the air with a smaller slowdown (netherite: none; iron divides by about 2.24, diamond by about 1.38, instead of 5) / durability x1.5 | Same, for logs / -10% damage | Shift + right click launches you up (about 1.25 blocks; 60/strength ticks cooldown) / 2 durability per use | +1 block interaction range / durability x2 | +50% damage while falling / -15% damage on the ground |
 | Zefirita | +1 block mining reach / -15% mining speed | +1.0 knockback / -10% damage | +15% movement speed while held / -15% mining speed | +2 blocks interaction range / durability x2 | +1 block attack reach / -2 damage |
 | Umbrita | Block-break vibrations are silenced by chance / -15% mining speed | Blinds the target (40 ticks x strength) / -15% attack speed | Same silence as the pickaxe / -10% mining speed | Crops near you grow in the dark (radius 4 x strength) / durability x2 | Double damage from behind (x(1 + strength)) / -25% damage from the front |
 
@@ -42,7 +42,7 @@ Fusion works as in Plan 1: iron, diamond or netherite gear plus ingots at the sm
 
 ## What players should know
 
-- Crouching makes area tools (Celerita and Brasita pickaxe, shovel and hoe) act on one block only.
+- Crouching makes area tools act on one block only (no area). These are: Celerita axe, shovel and hoe; Brasita pickaxe and hoe; Vitalita hoe.
 - Area tools respect protection (spawn protection and similar rules).
 - The Brasita pickaxe breaks only stone of `#minecraft:base_stone_overworld`. Other blocks in the area stay.
 - The iron Brasita pickaxe, on the top or bottom face, breaks its line along the x axis. The line does not follow your facing.

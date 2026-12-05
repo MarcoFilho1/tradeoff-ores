@@ -6,7 +6,7 @@ Estado: versão de teste 0.2.0 (Plano 2). Os seis minérios existem: **Celerita*
 
 ## Os seis minérios
 
-Cada minério aparece só no seu lugar, em veias de até 3 blocos. Pede picareta de diamante ou melhor. O bloco solta 1 fragmento bruto. Funda no forno para ter um fragmento e combine 4 fragmentos em 1 lingote.
+Cada minério aparece só no seu lugar, em veias de até 3 blocos. Pede picareta de diamante ou melhor. O bloco solta 1 minério bruto (por exemplo, Celerita bruta). Funda no forno para ter um fragmento e combine 4 fragmentos em 1 lingote.
 
 | Minério | Tema | Onde aparece (id do bioma) | Benefício da armadura (teto) | Custo da armadura (teto) | Benefício do conjunto completo |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Cada minério aparece só no seu lugar, em veias de até 3 blocos. Pede picareta
 | Brasita | Força | Mundo comum, Y 0 a 64, só a até 5 blocos de lava, na pedra | +5 de dano corpo a corpo | −25% de velocidade de ataque | 60% de resistência a repulsão |
 | Vitalita | Vida | `minecraft:lush_caves` | +8 de vida máxima (4 corações) | A fome cai 50% mais rápido | Regeneração I por 5 s com menos de 4 corações, recarga de 2 min |
 | Pluminita | Salto | `minecraft:dripstone_caves` | Força de pulo +0,2 (como Salto II) e +4 blocos de queda sem dano | −25% de proteção da armadura | Dano de queda pela metade; não pisoteia terra arada |
-| Zefirita | Vento | `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `minecraft:stony_peaks` (Y 100 a 256, na pedra e na calcita) | +30% de velocidade de movimento | −4 de vida máxima (2 corações) | Correr não gasta fome |
+| Zefirita | Vento | `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `minecraft:stony_peaks` (Y 100 a 256, na pedra e na calcita) | +30% de velocidade de movimento | −4 de vida máxima (2 corações) | Correr não gasta fome (pular correndo ainda gasta) |
 | Umbrita | Sombra | `minecraft:deep_dark` (Y −64 a −20) | Os mobs percebem você de mais perto, até −50% da distância de detecção | −20% de dano corpo a corpo | O Warden e os sensores de sculk não percebem seus passos |
 
 Conta da armadura, para cada peça vestida:
@@ -33,8 +33,8 @@ O ferro dá 50% do benefício, o diamante 80% e a netherite 100%. O custo é sem
 |---|---|---|---|---|---|
 | Celerita | +40% de velocidade / durabilidade ×2 | Derruba a árvore (até 4/6/8 troncos) / fome e 1 de durabilidade por tronco | Quebra também o bloco de cima / −20% de velocidade | Ara linha de 3 (ferro) ou 3×3 / durabilidade ×3 | +20% de velocidade de ataque / −1 de dano |
 | Brasita | Quebra pedra em linha de 3 (ferro) ou 3×3 / −40% de velocidade | O escudo fica desligado por mais tempo (1 + força vezes) / −15% de velocidade de ataque | Repulsão do golpe +1,0 / −20% de velocidade | Colhe as plantações maduras da área, sem replantar / fome | +3 de dano / −20% de velocidade de ataque |
-| Vitalita | Quebrar minério cura até meio coração (recarga de 10 s) / −15% de velocidade | Maçã extra nas folhas de carvalho / −10% de velocidade | Semente de trigo e muda de carvalho extras na grama / −10% de velocidade | As plantações perto podem crescer um estágio ao arar / fome | Cura 15% do dano causado / −15% de dano |
-| Pluminita | Cava no ar sem a lentidão 5× / durabilidade ×1,5 | O mesmo, para troncos / −10% de dano | Shift + clique direito joga você para cima (cerca de 1,25 bloco; recarga de 60/força ticks) / 2 de durabilidade por uso | +1 bloco de alcance / durabilidade ×2 | +50% de dano durante a queda / −15% de dano no chão |
+| Vitalita | Quebrar minério cura até meio coração (recarga de 10 s) / −15% de velocidade | Maçã extra nas folhas de carvalho / −10% de velocidade | Semente de trigo e muda de carvalho extras na grama / −10% de velocidade | As plantações perto podem crescer um estágio ao arar / fome | Cura 15% × força do dano causado (15% é o valor da netherite) / −15% de dano |
+| Pluminita | Cava no ar com lentidão menor (netherite: nenhuma; ferro divide por cerca de 2,24 e diamante por cerca de 1,38, em vez de 5) / durabilidade ×1,5 | O mesmo, para troncos / −10% de dano | Shift + clique direito joga você para cima (cerca de 1,25 bloco; recarga de 60/força ticks) / 2 de durabilidade por uso | +1 bloco de alcance / durabilidade ×2 | +50% de dano durante a queda / −15% de dano no chão |
 | Zefirita | +1 bloco de alcance para cavar / −15% de velocidade | +1,0 de repulsão / −10% de dano | +15% de velocidade de movimento com a pá na mão / −15% de velocidade | +2 blocos de alcance / durabilidade ×2 | +1 bloco de alcance de ataque / −2 de dano |
 | Umbrita | As vibrações de quebrar bloco somem por sorteio / −15% de velocidade | Dá Cegueira ao alvo (40 ticks × força) / −15% de velocidade de ataque | O mesmo silêncio da picareta / −10% de velocidade | As plantações perto crescem no escuro (raio 4 × força) / durabilidade ×2 | Dano dobrado pelas costas (×(1 + força)) / −25% de dano de frente |
 
@@ -42,7 +42,7 @@ A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite m
 
 ## O que o jogador deve saber
 
-- Agachar faz as ferramentas de área (picareta, pá e enxada) agirem em um bloco só.
+- Agachar faz as ferramentas de área agirem em um bloco só (sem área). São elas: machado, pá e enxada da Celerita; picareta e enxada da Brasita; enxada da Vitalita.
 - As ferramentas de área respeitam a proteção (proteção do spawn e regras parecidas).
 - A picareta da Brasita quebra só pedra de `#minecraft:base_stone_overworld`. Os outros blocos da área ficam.
 - A picareta de ferro da Brasita, na face de cima ou de baixo, quebra a linha dela no eixo x. A linha não segue a direção do olhar.
