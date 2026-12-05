@@ -301,6 +301,7 @@ Respondidas:
 Perguntas ainda abertas:
 
 1. Raridade dos 6 minérios: a meta é cerca de 4 horas de mineração em galerias para 44 blocos. Depois de jogar a versão final, diga se eles ficaram raros demais ou comuns demais. Diga quantos blocos você achou por hora.
+2. Varredura da espada: o golpe em área da espada usa o dano normal. Ele não usa o multiplicador do minério e não usa o bônus de "pelas costas". Só o alvo principal recebe o multiplicador. Isso está certo para você?
 
 ## Parte B: comandos do construtor
 

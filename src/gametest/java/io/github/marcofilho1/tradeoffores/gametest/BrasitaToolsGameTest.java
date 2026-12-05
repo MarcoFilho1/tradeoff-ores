@@ -136,6 +136,45 @@ public class BrasitaToolsGameTest {
 		helper.succeed();
 	}
 
+	/** Os extras da coluna x = 3 ficam dentro da area protegida; o bloco mirado (x = 2) esta fora. */
+	@GameTest
+	public void picaretaBrasitaRespeitaSpawn(GameTestHelper helper) {
+		ServerPlayer p = facingWall(helper, fused(Items.NETHERITE_PICKAXE));
+		int protectedX = helper.absolutePos(new BlockPos(3, 0, 0)).getX();
+		SpawnProtectionTestState.whileProtected(p.getUUID(), pos -> pos.getX() >= protectedX,
+				() -> breakAt(helper, p, new BlockPos(2, 2, 3)));
+		for (int y = 1; y <= 3; y++) {
+			helper.assertBlockPresent(Blocks.STONE, new BlockPos(3, y, 3));
+		}
+		helper.assertTrue(countWall(helper, Blocks.STONE) == 3, "so a coluna protegida devia ficar, sobraram " + countWall(helper, Blocks.STONE));
+		helper.succeed();
+	}
+
+	/** Parede 5×5 de pedra: so o 3×3 do meio sai; o anel de 16 blocos fica. */
+	@GameTest
+	public void picaretaNaoPassaDoTresPorTres(GameTestHelper helper) {
+		for (int x = 0; x <= 4; x++) {
+			for (int y = 1; y <= 5; y++) {
+				helper.setBlock(new BlockPos(x, y, 3), Blocks.STONE);
+			}
+		}
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_PICKAXE));
+		Vec3 eye = helper.absoluteVec(new Vec3(2.5, 3.5, 1.5));
+		p.snapTo(eye.x, eye.y - p.getEyeHeight(), eye.z, 0.0f, 0.0f);
+		breakAt(helper, p, new BlockPos(2, 3, 3));
+		int ring = 0;
+		for (int x = 0; x <= 4; x++) {
+			for (int y = 1; y <= 5; y++) {
+				boolean inner = x >= 1 && x <= 3 && y >= 2 && y <= 4;
+				boolean stone = helper.getBlockState(new BlockPos(x, y, 3)).is(Blocks.STONE);
+				helper.assertTrue(stone != inner, "bloco (" + x + ", " + y + ") " + (inner ? "devia sair" : "devia ficar"));
+				if (stone) ring++;
+			}
+		}
+		helper.assertTrue(ring == 16, "o anel devia ter 16 blocos, tem " + ring);
+		helper.succeed();
+	}
+
 	@GameTest
 	public void picaretaDeFerroQuebraLinha(GameTestHelper helper) {
 		ServerPlayer p = facingWall(helper, fused(Items.IRON_PICKAXE));

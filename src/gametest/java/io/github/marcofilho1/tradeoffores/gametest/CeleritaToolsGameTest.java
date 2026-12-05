@@ -253,6 +253,21 @@ public class CeleritaToolsGameTest {
 		helper.succeed();
 	}
 
+	/** Os extras da coluna x = 3 ficam dentro da area protegida do spawn; o bloco clicado (x = 2) esta fora. */
+	@GameTest
+	public void enxadaCeleritaRespeitaSpawn(GameTestHelper helper) {
+		dirtPatch(helper);
+		ServerPlayer p = player(helper, fused(Items.DIAMOND_HOE));
+		int protectedX = helper.absolutePos(new BlockPos(3, 0, 0)).getX();
+		SpawnProtectionTestState.whileProtected(p.getUUID(), pos -> pos.getX() >= protectedX,
+				() -> till(helper, p, new BlockPos(2, 1, 2)));
+		for (int z = 1; z <= 3; z++) {
+			helper.assertBlockPresent(Blocks.DIRT, new BlockPos(3, 1, z));
+		}
+		helper.assertTrue(countFarmland(helper) == 6, "so 6 blocos fora da area protegida deviam arar, aram " + countFarmland(helper));
+		helper.succeed();
+	}
+
 	@GameTest
 	public void enxadaFerroAraLinha(GameTestHelper helper) {
 		dirtPatch(helper);

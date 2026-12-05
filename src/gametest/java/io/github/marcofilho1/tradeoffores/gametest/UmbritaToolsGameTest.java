@@ -13,7 +13,13 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.monster.zombie.Husk;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -187,6 +193,78 @@ public class UmbritaToolsGameTest {
 		helper.assertTrue(plain > 0.0f, "o giro devia causar dano");
 		helper.assertTrue(Math.abs(umbrita - plain) < 0.01f,
 				"no giro do tridente a espada nao devia multiplicar: " + plain + " vs " + umbrita);
+		helper.succeed();
+	}
+
+	/** Flecha atirada pelo jogador com o machado da Umbrita na mao: o golpe nao e corpo a corpo, entao nao cega. */
+	@GameTest(maxTicks = 60)
+	public void machadoFlechaNaoCega(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_AXE), new Vec3(1.5, 1, 1.5), 0.0f);
+		Husk husk = helper.spawnWithNoFreeWill(EntityType.HUSK, new Vec3(1.5, 1, 3.5));
+		Arrow arrow = new Arrow(helper.getLevel(), p, new ItemStack(Items.ARROW), null);
+		Vec3 start = helper.absoluteVec(new Vec3(1.5, 4.5, 3.5));
+		arrow.setPos(start.x, start.y, start.z);
+		arrow.setDeltaMovement(0.0, -1.5, 0.0);
+		helper.getLevel().addFreshEntity(arrow);
+		helper.runAfterDelay(20, () -> {
+			helper.assertTrue(damage(husk) > 0.0f, "a flecha devia acertar o husk");
+			helper.assertTrue(!husk.hasEffect(MobEffects.BLINDNESS), "a flecha nao devia cegar");
+			helper.succeed();
+		});
+	}
+
+	/** Alvo com o escudo levantado: o golpe do machado e bloqueado e nao cega. */
+	@GameTest
+	public void machadoBloqueadoNaoCega(GameTestHelper helper) {
+		ServerPlayer attacker = player(helper, fused(Items.NETHERITE_AXE), new Vec3(1.5, 1, 1.5), 0.0f);
+		attacker.setOnGround(true);
+		ServerPlayer target = helper.makeMockServerPlayerInLevel();
+		target.setGameMode(GameType.SURVIVAL);
+		ItemStack shield = new ItemStack(Items.SHIELD);
+		BlocksAttacks blocks = shield.get(DataComponents.BLOCKS_ATTACKS);
+		// Sem atraso para levantar o escudo: o alvo bloqueia logo.
+		shield.set(DataComponents.BLOCKS_ATTACKS, new BlocksAttacks(0.0f, blocks.disableCooldownScale(),
+				blocks.damageReductions(), blocks.itemDamage(), blocks.bypassedBy(), blocks.blockSound(), blocks.disableSound()));
+		target.setItemSlot(EquipmentSlot.OFFHAND, shield);
+		// Jogador falso recem-criado e invulneravel ate o cliente "carregar".
+		target.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
+		Vec3 t = helper.absoluteVec(new Vec3(1.5, 1, 3.0));
+		target.snapTo(t.x, t.y, t.z, 180.0f, 0.0f);
+		target.setYHeadRot(180.0f); // o bloqueio usa a direcao da cabeca
+		target.startUsingItem(InteractionHand.OFF_HAND);
+		helper.assertTrue(target.isBlocking(), "o alvo devia estar bloqueando");
+		attacker.attack(target);
+		helper.assertTrue(target.getCooldowns().isOnCooldown(target.getOffhandItem()),
+				"o golpe devia ter sido bloqueado (escudo desligado pelo machado)");
+		helper.assertTrue(!target.hasEffect(MobEffects.BLINDNESS), "golpe bloqueado nao devia cegar");
+		helper.succeed();
+	}
+
+	/**
+	 * Varredura da espada: o alvo secundario (pelas costas) leva o dano de varredura sem o multiplicador
+	 * e sem o bonus "pelas costas", igual ao da espada comum. So fixa o comportamento atual.
+	 */
+	private static float sweepDamage(GameTestHelper helper, ItemStack sword, int x) {
+		ServerPlayer p = player(helper, sword, new Vec3(x + 0.5, 1, 1.5), 0.0f);
+		p.setOnGround(true);
+		Zombie primary = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(x + 0.5, 1, 2.5));
+		Zombie secondary = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new Vec3(x + 1.4, 1, 2.5));
+		for (Zombie z : new Zombie[] {primary, secondary}) {
+			z.setYRot(AWAY);
+			z.setYHeadRot(AWAY);
+			z.setYBodyRot(AWAY);
+		}
+		p.attack(primary);
+		return damage(secondary);
+	}
+
+	@GameTest
+	public void varridaSemMultiplicador(GameTestHelper helper) {
+		float plain = sweepDamage(helper, new ItemStack(Items.NETHERITE_SWORD), 1);
+		float umbrita = sweepDamage(helper, fused(Items.NETHERITE_SWORD), 4);
+		helper.assertTrue(plain > 0.0f, "a varredura devia atingir o alvo secundario");
+		helper.assertTrue(Math.abs(umbrita - plain) < 0.01f,
+				"a varredura nao devia multiplicar: " + plain + " vs " + umbrita);
 		helper.succeed();
 	}
 
