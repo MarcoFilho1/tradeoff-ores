@@ -10,6 +10,7 @@ import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
 import io.github.marcofilho1.tradeoffores.registry.ModItems;
 import io.github.marcofilho1.tradeoffores.tools.BrasitaToolBehaviors;
 import io.github.marcofilho1.tradeoffores.tools.PluminitaToolBehaviors;
+import io.github.marcofilho1.tradeoffores.tools.UmbritaToolBehaviors;
 import io.github.marcofilho1.tradeoffores.tools.VitalitaToolBehaviors;
 import io.github.marcofilho1.tradeoffores.tools.CeleritaToolBehaviors;
 import io.github.marcofilho1.tradeoffores.worldgen.ModOreFeatures;
@@ -43,6 +44,7 @@ public class TradeoffOres implements ModInitializer {
 		BrasitaToolBehaviors.init();
 		VitalitaToolBehaviors.init();
 		PluminitaToolBehaviors.init();
+		UmbritaToolBehaviors.init();
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output ->
 				ModItems.all().forEach(output::accept));

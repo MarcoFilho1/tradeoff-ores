@@ -2,6 +2,7 @@ package io.github.marcofilho1.tradeoffores.mixin;
 
 import io.github.marcofilho1.tradeoffores.core.OreType;
 import io.github.marcofilho1.tradeoffores.effects.PlayerEffectState;
+import io.github.marcofilho1.tradeoffores.tools.UmbritaToolBehaviors;
 
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -15,9 +16,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Beneficio do conjunto da Umbrita: o jogador nao emite os eventos de passo, queda, nado e respingo.
- * Todo evento de jogo do servidor passa por {@code ServerLevel.gameEvent(Holder, Vec3, Context)};
- * os outros eventos (abrir bau, colocar bloco, atacar) seguem normais.
+ * Silencio da Umbrita nos eventos de jogo (vibracoes). Todo evento de jogo do servidor passa por
+ * {@code ServerLevel.gameEvent(Holder, Vec3, Context)}; aqui saem:
+ * <ul>
+ *   <li>beneficio do conjunto: os eventos de passo, queda, nado e respingo do jogador;
+ *   <li>picareta e pa: o {@code BLOCK_DESTROY} do jogador, com chance (veja
+ *       {@link UmbritaToolBehaviors#silencesBlockBreak}). O som de quebrar e outro canal e continua.
+ * </ul>
+ * Os outros eventos (abrir bau, colocar bloco, atacar) seguem normais.
  */
 @Mixin(ServerLevel.class)
 abstract class StepVibrationMixin {
@@ -26,6 +32,9 @@ abstract class StepVibrationMixin {
 	private void tradeoffOres$silentSteps(Holder<GameEvent> event, Vec3 pos, GameEvent.Context context, CallbackInfo ci) {
 		if (context.sourceEntity() instanceof Player player && isMovementSound(event)
 				&& PlayerEffectState.fullSet(player).orElse(null) == OreType.UMBRITA) {
+			ci.cancel();
+		} else if (context.sourceEntity() instanceof Player player && event.is(GameEvent.BLOCK_DESTROY)
+				&& UmbritaToolBehaviors.silencesBlockBreak(player)) {
 			ci.cancel();
 		}
 	}

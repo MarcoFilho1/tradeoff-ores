@@ -46,4 +46,19 @@ public final class ToolNumbers {
   public static int launchCooldownTicks(BaseTier tier) {
     return (int) Math.round(60.0 / tier.strength());
   }
+
+  /** Picareta e pa da Umbrita: chance de quebrar um bloco sem o evento de vibracao (igual a forca). */
+  public static double silentChance(BaseTier tier) {
+    return tier.strength();
+  }
+
+  /** Machado da Umbrita: Cegueira no alvo por 40 × forca ticks (ferro 20, diamante 32, netherite 40). */
+  public static int blindTicks(BaseTier tier) {
+    return (int) Math.round(40.0 * tier.strength());
+  }
+
+  /** Enxada da Umbrita: raio em blocos do crescimento no escuro, 4 × forca (ferro 2, diamante 3, netherite 4). */
+  public static int darkGrowthRadius(BaseTier tier) {
+    return (int) Math.round(4.0 * tier.strength());
+  }
 }

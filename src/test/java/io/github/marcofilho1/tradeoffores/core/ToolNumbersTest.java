@@ -39,4 +39,17 @@ class ToolNumbersTest {
 		assertEquals(75, ToolNumbers.launchCooldownTicks(BaseTier.DIAMOND));
 		assertEquals(60, ToolNumbers.launchCooldownTicks(BaseTier.NETHERITE));
 	}
+
+	@Test
+	void numerosDaUmbritaEscalamPelaForca() {
+		assertEquals(0.5, ToolNumbers.silentChance(BaseTier.IRON), 1e-9);
+		assertEquals(0.8, ToolNumbers.silentChance(BaseTier.DIAMOND), 1e-9);
+		assertEquals(1.0, ToolNumbers.silentChance(BaseTier.NETHERITE), 1e-9);
+		assertEquals(20, ToolNumbers.blindTicks(BaseTier.IRON));
+		assertEquals(32, ToolNumbers.blindTicks(BaseTier.DIAMOND));
+		assertEquals(40, ToolNumbers.blindTicks(BaseTier.NETHERITE));
+		assertEquals(2, ToolNumbers.darkGrowthRadius(BaseTier.IRON));
+		assertEquals(3, ToolNumbers.darkGrowthRadius(BaseTier.DIAMOND));
+		assertEquals(4, ToolNumbers.darkGrowthRadius(BaseTier.NETHERITE));
+	}
 }
