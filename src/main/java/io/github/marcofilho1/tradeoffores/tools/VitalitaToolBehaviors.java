@@ -41,7 +41,8 @@ import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
  *   <li>machado: folha de carvalho ou carvalho-escuro pode soltar uma maca extra;
  *   <li>pa: grama pode soltar uma semente de trigo e uma muda de carvalho extras;
  *   <li>enxada: ao arar, cada plantacao proxima (2 blocos na horizontal, 1 na vertical) que ainda nao
- *       esta madura cresce um estagio com {@link ToolNumbers#growChance}; 0,5 de exaustao por uso.
+ *       esta madura cresce um estagio com {@link ToolNumbers#growChance}; 0,5 de exaustao por uso. Agachado nao cresce nada (so ara) e nao gasta exaustao;
+ *       cada alvo passa por {@link AreaBreaking#mayActAt}.
  *       Cresce so quem tem a propriedade {@code age} (trigo, cenoura, batata, abobora, melancia,
  *       beterraba, frutinha...); blocos sem {@code age} (grama, mudas) ficam como estao;
  *   <li>espada: depois de causar dano corpo a corpo, cura 15% x forca do dano sofrido pelo alvo.
@@ -131,7 +132,7 @@ public final class VitalitaToolBehaviors {
 	/** Chamado pelo mixin da enxada depois que {@code HoeItem.useOn} arou o bloco clicado. */
 	public static void afterHoeTill(HoeItem hoe, UseOnContext context) {
 		if (!(context.getLevel() instanceof ServerLevel level) || !(context.getPlayer() instanceof ServerPlayer player)
-				|| isCreative(player)) {
+				|| isCreative(player) || AreaBreaking.skip(player)) {
 			return;
 		}
 		ItemStack tool = context.getItemInHand();
@@ -143,7 +144,9 @@ public final class VitalitaToolBehaviors {
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-GROW_RADIUS, -GROW_HEIGHT, -GROW_RADIUS),
 				center.offset(GROW_RADIUS, GROW_HEIGHT, GROW_RADIUS))) {
 			BlockState state = level.getBlockState(pos);
-			if (state.getBlock() instanceof BonemealableBlock && roll(level) < ToolNumbers.growChance(tier)) {
+			if (state.getBlock() instanceof BonemealableBlock
+					&& AreaBreaking.mayActAt(player, level, pos, context.getClickedFace(), tool)
+					&& roll(level) < ToolNumbers.growChance(tier)) {
 				growOneStage(level, pos.immutable(), state);
 			}
 		}

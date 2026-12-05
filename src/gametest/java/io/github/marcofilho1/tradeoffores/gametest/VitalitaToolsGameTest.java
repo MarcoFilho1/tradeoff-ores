@@ -7,6 +7,8 @@ import io.github.marcofilho1.tradeoffores.tools.VitalitaToolBehaviors;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -123,10 +125,13 @@ public class VitalitaToolsGameTest {
 
 	@GameTest
 	public void machadoSemMacaComSorteAlto(GameTestHelper helper) {
-		ServerPlayer p = player(helper, fused(Items.NETHERITE_AXE));
+		// Com toque suave a folha nao solta maca do jogo; so o extra da Vitalita poderia aparecer.
+		ItemStack axe = fused(Items.NETHERITE_AXE);
+		axe.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+				.getOrThrow(Enchantments.SILK_TOUCH), 1);
+		ServerPlayer p = player(helper, axe);
 		leaves(helper);
 		withRoll(1.0, () -> breakAt(helper, p, new BlockPos(2, 2, 2)));
-		// A folha comum solta maca com 0,5%; o extra nao pode aparecer.
 		helper.assertTrue(droppedCount(helper, Items.APPLE) == 0, "sorteio 1 nao devia soltar maca extra");
 		helper.succeed();
 	}
@@ -190,6 +195,29 @@ public class VitalitaToolsGameTest {
 		BlockPos target = hoeSetup(helper, 3);
 		withRoll(1.0, () -> till(helper, p, target));
 		helper.assertTrue(wheatAge(helper, 3) == 0, "sorteio 1 nao devia fazer crescer");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void enxadaAgachadoSoAra(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
+		BlockPos target = hoeSetup(helper, 3);
+		p.setShiftKeyDown(true);
+		float before = exhaustion(p);
+		withRoll(0.0, () -> till(helper, p, target));
+		helper.assertBlockPresent(Blocks.FARMLAND, target);
+		helper.assertTrue(wheatAge(helper, 3) == 0, "agachado nao devia fazer crescer");
+		helper.assertTrue(exhaustion(p) == before, "agachado nao gasta exaustao");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void enxadaRespeitaProtecao(GameTestHelper helper) {
+		ServerPlayer p = player(helper, fused(Items.NETHERITE_HOE));
+		BlockPos target = hoeSetup(helper, 3);
+		p.getAbilities().mayBuild = false;
+		withRoll(0.0, () -> till(helper, p, target));
+		helper.assertTrue(wheatAge(helper, 3) == 0, "sem permissao de construir nao devia crescer");
 		helper.succeed();
 	}
 
