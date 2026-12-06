@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import io.github.marcofilho1.tradeoffores.core.OreType;
 import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
+import io.github.marcofilho1.tradeoffores.registry.ModCreativeTab;
 import io.github.marcofilho1.tradeoffores.registry.ModItems;
 
 import net.minecraft.core.HolderLookup;
@@ -55,6 +56,7 @@ public class ModLangProvider extends FabricLanguageProvider {
 			builder.add(ModItems.ingot(ore), n[4]);
 		}
 		builder.add(ModBlocks.deepslateBrasitaOre(), pt ? "Minério de brasita de ardosiabissal" : "Deepslate brasite ore");
+		builder.add(ModCreativeTab.TITLE_KEY, "Tradeoff Ores");
 		tooltips(builder);
 	}
 
