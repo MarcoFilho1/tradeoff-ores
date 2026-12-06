@@ -10,7 +10,7 @@ ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é
 
 1. Crie uma instância nova e separada do Fabric para o Minecraft 26.1.2. Não use a instância principal.
 2. Instale Fabric Loader 0.20.1 ou mais novo e o Fabric API para 26.1.2.
-3. Copie `tradeoff-ores-0.3.1.jar` para a pasta `mods` da instância nova.
+3. Copie `tradeoff-ores-0.3.2.jar` para a pasta `mods` da instância nova.
 4. Abra o jogo e crie um mundo novo no modo criativo.
 5. Se você usa outros mods, teste primeiro só com este mod. Depois adicione os outros, um de cada vez.
 
@@ -27,6 +27,7 @@ ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é
 9. Funda a celerita bruta no forno. Confirme que sai 1 fragmento de celerita.
 10. Combine 4 fragmentos na bancada. Confirme que sai 1 lingote.
 11. Confirme que os nomes aparecem em português e em inglês.
+12. Passe o mouse sobre o bruto, o fragmento e o lingote. Confirme a dica cinza de próximo passo em cada um.
 
 Nota: a frequência das veias foi medida (veias de 1 a 3 blocos, 18 tentativas por chunk, de Y −64 a 0). A estimativa é cerca de 4 horas de mineração em galerias para 44 blocos. Diga se achou minério demais ou de menos.
 
