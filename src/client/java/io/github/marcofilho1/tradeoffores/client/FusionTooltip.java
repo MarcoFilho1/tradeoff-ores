@@ -15,6 +15,7 @@ import io.github.marcofilho1.tradeoffores.core.WornPiece;
 import io.github.marcofilho1.tradeoffores.fusion.Fusion;
 import io.github.marcofilho1.tradeoffores.fusion.FusionTargets;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
+import io.github.marcofilho1.tradeoffores.registry.NextStepHints;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -25,7 +26,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 
-/** Dica das pecas fundidas: minerio, forca da base, beneficios (verde), custos (vermelho) e bonus do conjunto. */
+/** Dica de proximo passo dos itens intermediarios e dica das pecas fundidas: minerio, forca da base, beneficios (verde), custos (vermelho) e bonus do conjunto. */
 public final class FusionTooltip {
 	private static final EquipmentSlot[] ARMOR_SLOTS =
 			{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -37,6 +38,7 @@ public final class FusionTooltip {
 	}
 
 	private static void append(ItemStack stack, List<Component> out) {
+		NextStepHints.line(stack).ifPresent(out::add);
 		Fusion fusion = stack.get(ModComponents.FUSION);
 		if (fusion == null) {
 			return;

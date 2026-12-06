@@ -232,6 +232,7 @@ Como a base afeta benefícios que não são números contínuos (por exemplo "ar
 ### 10.4 Informação para o jogador
 - A dica do item (tooltip) mostra o minério, a força da base (50/80/100%), o benefício e o custo com números.
 - Nas armaduras, a dica também mostra o benefício exclusivo do conjunto e se ele está ativo.
+- O bruto, o fragmento e o lingote mostram uma dica cinza de próximo passo (versão 0.3.2). A dica fica em uma linha só, como as outras linhas longas do mod (até cerca de 75 caracteres).
 
 ## 11. Ordem de construção (proposta)
 

@@ -2,6 +2,7 @@ package io.github.marcofilho1.tradeoffores.datagen;
 
 import java.util.concurrent.CompletableFuture;
 
+import io.github.marcofilho1.tradeoffores.core.NextStep;
 import io.github.marcofilho1.tradeoffores.core.OreType;
 import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
 import io.github.marcofilho1.tradeoffores.registry.ModCreativeTab;
@@ -61,6 +62,15 @@ public class ModLangProvider extends FabricLanguageProvider {
 	}
 
 	private void tooltips(TranslationBuilder b) {
+		nextStep(b, NextStep.RAW,
+				"Coloque na fornalha ou no alto-forno para ter 1 fragmento.",
+				"Smelt in a furnace or blast furnace to get 1 fragment.");
+		nextStep(b, NextStep.FRAGMENT,
+				"Junte 4 na bancada de trabalho para ter 1 lingote.",
+				"Combine 4 in a crafting table to get 1 ingot.");
+		nextStep(b, NextStep.INGOT,
+				"Funda com uma peça de ferro, diamante ou netherite na bancada de ferraria.",
+				"Fuse with an iron, diamond or netherite piece at the smithing table.");
 		b.add("tradeoff_ores.tooltip.strength", pt ? "Força da base: %s" : "Base strength: %s");
 		set(b, "celerita",
 				"Conjunto completo: embalo de mineração (+4% por bloco, até +20%)",
@@ -137,6 +147,10 @@ public class ModLangProvider extends FabricLanguageProvider {
 				? "Plantações crescem no escuro (raio em blocos: %s)" : "Crops grow in the dark within %s blocks");
 		b.add("tradeoff_ores.tooltip.umbrita.sword_back", pt ? "Golpes pelas costas causam ×%s de dano" : "Hits from behind deal ×%s damage");
 		b.add("tradeoff_ores.tooltip.umbrita.sword_front", pt ? "Golpes de frente causam ×%s de dano" : "Hits from the front deal ×%s damage");
+	}
+
+	private void nextStep(TranslationBuilder b, NextStep step, String ptText, String enText) {
+		b.add(step.translationKey(), pt ? ptText : enText);
 	}
 
 	private void set(TranslationBuilder b, String ore, String ptText, String enText) {
