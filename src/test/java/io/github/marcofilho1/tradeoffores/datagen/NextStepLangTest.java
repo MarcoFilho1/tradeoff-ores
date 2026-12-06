@@ -21,7 +21,7 @@ class NextStepLangTest {
       NextStep.INGOT, "Funda com uma peça de ferro, diamante ou netherite na bancada de ferraria.");
   private static final Map<NextStep, String> EN = Map.of(
       NextStep.RAW, "Smelt in a furnace or blast furnace to get 1 fragment.",
-      NextStep.FRAGMENT, "Combine 4 in a crafting table to get 1 ingot.",
+      NextStep.FRAGMENT, "Combine 4 at a crafting table to get 1 ingot.",
       NextStep.INGOT, "Fuse with an iron, diamond or netherite piece at the smithing table.");
 
   private static JsonObject lang(String code) throws Exception {

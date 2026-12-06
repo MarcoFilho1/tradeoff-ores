@@ -67,7 +67,7 @@ public class ModLangProvider extends FabricLanguageProvider {
 				"Smelt in a furnace or blast furnace to get 1 fragment.");
 		nextStep(b, NextStep.FRAGMENT,
 				"Junte 4 na bancada de trabalho para ter 1 lingote.",
-				"Combine 4 in a crafting table to get 1 ingot.");
+				"Combine 4 at a crafting table to get 1 ingot.");
 		nextStep(b, NextStep.INGOT,
 				"Funda com uma peça de ferro, diamante ou netherite na bancada de ferraria.",
 				"Fuse with an iron, diamond or netherite piece at the smithing table.");

@@ -43,7 +43,7 @@ A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite m
 ## O que o jogador deve saber
 
 - No modo criativo, a aba **Tradeoff Ores** tem todos os blocos de minério, brutos, fragmentos e lingotes, e as 162 peças já fundidas (6 minérios × ferro, diamante e netherite × 9 peças). Os itens também estão nas abas do jogo: lingotes, fragmentos e brutos depois do lingote de netherite (Ingredientes), blocos de minério depois do minério de diamante de ardósia abissal (Blocos naturais).
-- Os brutos, os fragmentos e os lingotes mostram uma dica cinza de próximo passo: fundir o bruto, juntar 4 fragmentos em 1 lingote, fundir o lingote na bancada de ferraria.
+- Os brutos, os fragmentos e os lingotes mostram uma dica cinza de próximo passo: colocar o bruto na fornalha, juntar 4 fragmentos em 1 lingote, fundir o lingote na bancada de ferraria.
 - Agachar faz as ferramentas de área agirem em um bloco só (sem área). São elas: machado, pá e enxada da Celerita; picareta e enxada da Brasita; enxada da Vitalita.
 - As ferramentas de área respeitam a proteção (proteção do spawn e regras parecidas).
 - A picareta da Brasita quebra só pedra de `#minecraft:base_stone_overworld`. Os outros blocos da área ficam.
