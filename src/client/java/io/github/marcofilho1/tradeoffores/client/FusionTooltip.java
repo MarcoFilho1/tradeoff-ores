@@ -38,7 +38,7 @@ public final class FusionTooltip {
 	}
 
 	private static void append(ItemStack stack, List<Component> out) {
-		NextStepHints.line(stack).ifPresent(out::add);
+		out.addAll(NextStepHints.lines(stack));
 		Fusion fusion = stack.get(ModComponents.FUSION);
 		if (fusion == null) {
 			return;
