@@ -9,6 +9,7 @@ import io.github.marcofilho1.tradeoffores.core.OreType;
 import io.github.marcofilho1.tradeoffores.fusion.Fusion;
 import io.github.marcofilho1.tradeoffores.fusion.ModComponents;
 import io.github.marcofilho1.tradeoffores.registry.ModBlocks;
+import io.github.marcofilho1.tradeoffores.registry.ModCreativeTab;
 import io.github.marcofilho1.tradeoffores.registry.ModItems;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -65,11 +66,11 @@ public class CreativeTabGameTest {
 	@GameTest
 	public void abaPropriaTemTodosOsItensNaOrdem(GameTestHelper helper) {
 		rebuild(helper);
-		ResourceKey<CreativeModeTab> key = ResourceKey.create(Registries.CREATIVE_MODE_TAB, TradeoffOres.id("main"));
-		CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(key);
+		CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.getValue(
+				ResourceKey.create(Registries.CREATIVE_MODE_TAB, TradeoffOres.id("main")));
 		helper.assertTrue(tab != null, "aba tradeoff_ores:main nao registrada");
 		helper.assertTrue(tab.getDisplayName().getContents() instanceof TranslatableContents t
-				&& t.getKey().equals("itemGroup.tradeoff_ores.main"), "titulo sem a chave itemGroup.tradeoff_ores.main");
+				&& t.getKey().equals(ModCreativeTab.TITLE_KEY), "titulo sem a chave " + ModCreativeTab.TITLE_KEY);
 		helper.assertTrue(tab.getIconItem().is(ModItems.ingot(OreType.CELERITA)), "icone nao e o lingote de celerita");
 
 		List<ItemStack> actual = new ArrayList<>(tab.getDisplayItems());
