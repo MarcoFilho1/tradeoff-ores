@@ -39,8 +39,10 @@ public class CreativeTabGameTest {
 
 	private static List<ItemStack> expectedMainTab() {
 		List<ItemStack> expected = new ArrayList<>();
-		for (OreType ore : OreType.values()) expected.add(new ItemStack(ModBlocks.oreBlock(ore)));
-		expected.add(new ItemStack(ModBlocks.deepslateBrasitaOre()));
+		for (OreType ore : OreType.values()) {
+			expected.add(new ItemStack(ModBlocks.oreBlock(ore)));
+			if (ore == OreType.BRASITA) expected.add(new ItemStack(ModBlocks.deepslateBrasitaOre()));
+		}
 		for (OreType ore : OreType.values()) expected.add(new ItemStack(ModItems.raw(ore)));
 		for (OreType ore : OreType.values()) expected.add(new ItemStack(ModItems.fragment(ore)));
 		for (OreType ore : OreType.values()) expected.add(new ItemStack(ModItems.ingot(ore)));
@@ -122,8 +124,10 @@ public class CreativeTabGameTest {
 	public void blocosNaturaisDepoisDoMinerioDeDiamanteDeArdosia(GameTestHelper helper) {
 		rebuild(helper);
 		List<ItemLike> run = new ArrayList<>();
-		for (OreType ore : OreType.values()) run.add(ModBlocks.oreBlock(ore));
-		run.add(ModBlocks.deepslateBrasitaOre());
+		for (OreType ore : OreType.values()) {
+			run.add(ModBlocks.oreBlock(ore));
+			if (ore == OreType.BRASITA) run.add(ModBlocks.deepslateBrasitaOre());
+		}
 		assertRunAfter(helper, vanilla(CreativeModeTabs.NATURAL_BLOCKS), Items.DEEPSLATE_DIAMOND_ORE, run);
 		helper.succeed();
 	}

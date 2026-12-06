@@ -51,13 +51,15 @@ public final class ModCreativeTab {
 				output.insertAfter(Items.DEEPSLATE_DIAMOND_ORE, oreBlockStacks()));
 	}
 
-	/** Blocos de minerio de pedra na ordem dos minerios, depois a brasita de ardosia. */
+	/** Blocos de minerio de pedra na ordem dos minerios; a brasita de ardosia logo depois da brasita. */
 	private static List<ItemStack> oreBlockStacks() {
 		List<ItemStack> stacks = new ArrayList<>();
 		for (OreType ore : OreType.values()) {
 			stacks.add(new ItemStack(ModBlocks.oreBlock(ore)));
+			if (ore == OreType.BRASITA) {
+				stacks.add(new ItemStack(ModBlocks.deepslateBrasitaOre()));
+			}
 		}
-		stacks.add(new ItemStack(ModBlocks.deepslateBrasitaOre()));
 		return stacks;
 	}
 
