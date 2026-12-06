@@ -8,3 +8,6 @@ out/
 .DS_Store
 src/main/generated/.cache/
 logs/
+
+# Modpack para os amigos (zip local, com arquivos de outros autores)
+modpack/
