@@ -2,7 +2,7 @@
 
 A vanilla-style Fabric mod for Minecraft Java 26.1.2. Each ore gives armor and tools an effect with a benefit and a cost. You fuse the ore onto existing gear at the smithing table.
 
-Status: test build 0.3.0 (Plan 3: rarity and balance). All six ores exist: **Celerita** (Celerite), **Brasita** (Brasite), **Vitalita** (Vitalite), **Pluminita** (Pluminite), **Zefirita** (Zephyrite) and **Umbrita** (Umbrite). The full design is in `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
+Status: test build 0.3.1 (Plan 3: rarity and balance, plus the creative tab). All six ores exist: **Celerita** (Celerite), **Brasita** (Brasite), **Vitalita** (Vitalite), **Pluminita** (Pluminite), **Zefirita** (Zephyrite) and **Umbrita** (Umbrite). The full design is in `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
 
 ## The six ores
 
@@ -42,6 +42,7 @@ Fusion works as in Plan 1: iron, diamond or netherite gear plus ingots at the sm
 
 ## What players should know
 
+- In creative mode, the **Tradeoff Ores** tab has every ore block, raw ore, fragment and ingot, plus all 162 fused pieces (6 ores × iron, diamond and netherite × 9 pieces). The items also sit in the game tabs: ingots, fragments and raw ores after the netherite ingot (Ingredients), ore blocks after deepslate diamond ore (Natural Blocks).
 - Crouching makes area tools act on one block only (no area). These are: Celerita axe, shovel and hoe; Brasita pickaxe and hoe; Vitalita hoe.
 - Area tools respect protection (spawn protection and similar rules).
 - The Brasita pickaxe breaks only stone of `#minecraft:base_stone_overworld`. Other blocks in the area stay.
@@ -57,7 +58,7 @@ Fusion works as in Plan 1: iron, diamond or netherite gear plus ingots at the sm
 
 1. Install Fabric Loader 0.20.1 or newer for Minecraft 26.1.2.
 2. Install Fabric API for 26.1.2.
-3. Put `tradeoff-ores-0.3.0.jar` in the `mods` folder.
+3. Put `tradeoff-ores-0.3.1.jar` in the `mods` folder.
 
 Use a new, separate instance and a new test world. Do not use your main world.
 

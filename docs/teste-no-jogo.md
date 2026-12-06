@@ -10,7 +10,7 @@ ATENÇÃO: use só um mundo de teste novo. Nunca use o mundo principal. O mod é
 
 1. Crie uma instância nova e separada do Fabric para o Minecraft 26.1.2. Não use a instância principal.
 2. Instale Fabric Loader 0.20.1 ou mais novo e o Fabric API para 26.1.2.
-3. Copie `tradeoff-ores-0.3.0.jar` para a pasta `mods` da instância nova.
+3. Copie `tradeoff-ores-0.3.1.jar` para a pasta `mods` da instância nova.
 4. Abra o jogo e crie um mundo novo no modo criativo.
 5. Se você usa outros mods, teste primeiro só com este mod. Depois adicione os outros, um de cada vez.
 
@@ -32,7 +32,7 @@ Nota: a frequência das veias foi medida (veias de 1 a 3 blocos, 18 tentativas p
 
 ### 2. Fusão de cada peça e cada ferramenta
 
-Use o modo criativo para pegar as peças base e os lingotes. Se o item não aparecer na aba de criativo, use `/give @s tradeoff_ores:celerita_ingot 64`.
+Use o modo criativo para pegar as peças base e os lingotes. Abra a aba **Tradeoff Ores** do inventário criativo. Ela tem os blocos, os brutos, os fragmentos, os lingotes e as 162 peças já fundidas. Os lingotes também ficam na aba Ingredientes, depois do lingote de netherite.
 
 Lingotes por peça: peitoral 4, calça 3, capacete 2, botas 2, picareta 3, machado 3, espada 2, enxada 2, pá 1.
 

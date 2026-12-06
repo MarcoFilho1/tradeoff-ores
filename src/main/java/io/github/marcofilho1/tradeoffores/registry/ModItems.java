@@ -1,8 +1,6 @@
 package io.github.marcofilho1.tradeoffores.registry;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
 
 import io.github.marcofilho1.tradeoffores.TradeoffOres;
@@ -33,19 +31,6 @@ public final class ModItems {
 	private static Item simple(String path) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, TradeoffOres.id(path));
 		return Registry.register(BuiltInRegistries.ITEM, key, new Item(new Item.Properties().setId(key)));
-	}
-
-	/** Todos os itens de minerio, na ordem do enum. */
-	public static List<Item> all() {
-		List<Item> items = new ArrayList<>();
-		for (OreType ore : OreType.values()) {
-			if (RAW.containsKey(ore)) {
-				items.add(RAW.get(ore));
-				items.add(FRAGMENT.get(ore));
-				items.add(INGOT.get(ore));
-			}
-		}
-		return items;
 	}
 
 	/** Chamar na inicializacao do mod para forcar o registro. */
