@@ -2,7 +2,7 @@
 
 Um mod Fabric no estilo do jogo, para Minecraft Java 26.1.2. Cada minério dá um efeito à armadura e às ferramentas, com um benefício e um custo. O jogador funde o minério em um equipamento na mesa de ferraria.
 
-Estado: versão de teste 0.3.0 (Plano 3: raridade e equilíbrio). Os seis minérios existem: **Celerita**, **Brasita**, **Vitalita**, **Pluminita**, **Zefirita** e **Umbrita**. O design completo está em `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
+Estado: versão de teste 0.3.1 (Plano 3: raridade e equilíbrio, mais a aba do criativo). Os seis minérios existem: **Celerita**, **Brasita**, **Vitalita**, **Pluminita**, **Zefirita** e **Umbrita**. O design completo está em `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
 
 ## Os seis minérios
 
@@ -42,6 +42,7 @@ A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite m
 
 ## O que o jogador deve saber
 
+- No modo criativo, a aba **Tradeoff Ores** tem todos os blocos de minério, brutos, fragmentos e lingotes, e as 162 peças já fundidas (6 minérios × ferro, diamante e netherite × 9 peças). Os itens também estão nas abas do jogo: lingotes, fragmentos e brutos depois do lingote de netherite (Ingredientes), blocos de minério depois do minério de diamante de ardósia abissal (Blocos naturais).
 - Agachar faz as ferramentas de área agirem em um bloco só (sem área). São elas: machado, pá e enxada da Celerita; picareta e enxada da Brasita; enxada da Vitalita.
 - As ferramentas de área respeitam a proteção (proteção do spawn e regras parecidas).
 - A picareta da Brasita quebra só pedra de `#minecraft:base_stone_overworld`. Os outros blocos da área ficam.
@@ -57,7 +58,7 @@ A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite m
 
 1. Instale o Fabric Loader 0.20.1 ou mais novo para o Minecraft 26.1.2.
 2. Instale o Fabric API para 26.1.2.
-3. Ponha `tradeoff-ores-0.3.0.jar` na pasta `mods`.
+3. Ponha `tradeoff-ores-0.3.1.jar` na pasta `mods`.
 
 Use uma instância nova e separada e um mundo de teste novo. Não use o mundo principal.
 
