@@ -1,31 +1,110 @@
-# Tradeoff Ores
+<div align="center">
 
-Um mod Fabric no estilo do jogo, para Minecraft Java 26.1.2. Cada minério dá um efeito à armadura e às ferramentas, com um benefício e um custo. O jogador funde o minério em um equipamento na mesa de ferraria.
+# ⛏️ Tradeoff Ores
 
-Estado: versão de teste 0.3.2 (Plano 3: raridade e equilíbrio, mais a aba do criativo). Os seis minérios existem: **Celerita**, **Brasita**, **Vitalita**, **Pluminita**, **Zefirita** e **Umbrita**. O design completo está em `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
+**Seis minérios novos para o Minecraft. Cada um dá um poder e cobra um preço.**
+
+![Minecraft Java 26.1.2](https://img.shields.io/badge/Minecraft_Java-26.1.2-3c8527)
+![Fabric Loader 0.20.1+](https://img.shields.io/badge/Fabric_Loader-0.20.1%2B-dbd0b4)
+![Versão 0.3.2 de teste](https://img.shields.io/badge/vers%C3%A3o-0.3.2_(teste)-f0a020)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
+
+<img src="docs/img/armaduras-netherite.png" alt="Armaduras de netherite fundidas com os seis minérios" width="900">
+
+<sub>Celerita · Brasita · Vitalita · Pluminita · Zefirita · Umbrita</sub>
+
+[Os minérios](#os-seis-minérios) · [Como fabricar](#como-fabricar) · [Armaduras](#armaduras) · [Ferramentas](#ferramentas) · [Instalação](#instalação)
+
+[Read in English](README.md)
+
+</div>
+
+---
+
+Tradeoff Ores é um mod Fabric no estilo do jogo. Você funde um minério no seu equipamento de ferro, diamante ou netherite. A peça ganha um benefício e um custo.
 
 ## Os seis minérios
 
-Cada minério aparece só no seu lugar, em veias de até 3 blocos. Pede picareta de diamante ou melhor. O bloco solta 1 minério bruto (por exemplo, Celerita bruta). Funda no forno para ter um fragmento e combine 4 fragmentos em 1 lingote.
+<div align="center">
 
-| Minério | Tema | Onde aparece (id do bioma) | Benefício da armadura (teto) | Custo da armadura (teto) | Benefício do conjunto completo |
-|---|---|---|---|---|---|
-| Celerita | Pressa | Mundo comum, Y −64 a 0, deepslate e tufo | +80% de velocidade de mineração | −20% de velocidade de movimento | Embalo de mineração: +4% por bloco, até +20% |
-| Brasita | Força | Mundo comum, Y −64 a 64, só a até 5 blocos de lava, na pedra (Minério de brasita) e na deepslate (Minério de brasita de ardosiabissal, dureza 4,5, solta brasita bruta) | +5 de dano corpo a corpo | −25% de velocidade de ataque | 60% de resistência a repulsão |
-| Vitalita | Vida | `minecraft:lush_caves` (Y −64 a 64) | +8 de vida máxima (4 corações) | A fome cai 50% mais rápido | Regeneração I por 5 s com menos de 4 corações, recarga de 2 min |
-| Pluminita | Salto | `minecraft:dripstone_caves` (Y −64 a 64) | Força de pulo +0,2 (como Salto II) e +4 blocos de queda sem dano | −25% de proteção da armadura | Dano de queda pela metade; não pisoteia terra arada |
-| Zefirita | Vento | `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `minecraft:stony_peaks` (Y 100 a 256, na pedra e na calcita) | +30% de velocidade de movimento | −4 de vida máxima (2 corações) | Correr não gasta fome (pular correndo ainda gasta) |
-| Umbrita | Sombra | `minecraft:deep_dark` (Y −64 a −20) | Os mobs percebem você de mais perto, até −50% da distância de detecção | −20% de dano corpo a corpo | O Warden e os sensores de sculk não percebem seus passos |
+<img src="docs/img/minerios.png" alt="Os sete blocos de minério" width="900">
 
-Conta da armadura, para cada peça vestida:
+<sub>Celerita · Brasita (pedra) · Brasita (ardósia abissal) · Vitalita · Pluminita · Zefirita · Umbrita</sub>
 
-- Benefício = teto × peso da peça × força da base.
-- Custo = teto × peso da peça.
-- Pesos: peitoral 35%, calça 30%, capacete 20%, botas 15%.
-- Força da base: ferro 50%, diamante 80%, netherite 100%. O custo nunca escala pela base.
-- Exemplo: um peitoral de netherite com Celerita dá +28% de velocidade de mineração e −7% de velocidade de movimento.
+</div>
+
+Cada minério aparece só no seu lugar, em veias de até 3 blocos. Você precisa de uma picareta de diamante ou melhor.
+
+| Minério | Você ganha | Você paga | Onde achar | Conjunto completo |
+|---|---|---|---|---|
+| 🟠 **Celerita** (Pressa) | +80% de velocidade de mineração | −20% de velocidade de movimento | Mundo comum, Y −64 a 0, deepslate e tufo | Embalo de mineração: +4% por bloco, até +20% |
+| 🔴 **Brasita** (Força) | +5 de dano corpo a corpo | −25% de velocidade de ataque | Mundo comum, Y −64 a 64, até 5 blocos de lava | 60% de resistência a repulsão |
+| 🩷 **Vitalita** (Vida) | +4 corações | A fome cai 50% mais rápido | Cavernas exuberantes, Y −64 a 64 | Regeneração I por 5 s com menos de 4 corações (recarga de 2 min) |
+| 🔵 **Pluminita** (Salto) | Pulo como Salto II e +4 blocos de queda sem dano | −25% de proteção da armadura | Cavernas de espeleotemas, Y −64 a 64 | Metade do dano de queda; não pisoteia terra arada |
+| ⚪ **Zefirita** (Vento) | +30% de velocidade de movimento | −2 corações | Picos das montanhas, Y 100 a 256 | Correr não gasta fome |
+| 🟣 **Umbrita** (Sombra) | Os mobs percebem você só de mais perto (até −50%) | −20% de dano corpo a corpo | Deep Dark, Y −64 a −20 | O Warden e os sensores de sculk não percebem seus passos |
+
+<sub>Os valores são o total das 4 peças de netherite.</sub>
+
+## Como fabricar
+
+<table>
+<tr>
+<th width="33%">1. Fornalha</th>
+<th width="33%">2. Bancada de trabalho</th>
+<th width="33%">3. Bancada de ferraria</th>
+</tr>
+<tr>
+<td><img src="docs/img/fornalha.png" alt="Fornalha transforma o bruto em fragmento" width="260"></td>
+<td><img src="docs/img/bancada.png" alt="Quatro fragmentos formam um lingote" width="260"></td>
+<td><img src="docs/img/ferraria.png" alt="Peitoral de netherite com lingotes de Celerita" width="260"></td>
+</tr>
+<tr>
+<td>Funda o minério bruto. Saem <b>fragmentos</b>.</td>
+<td>Junte 4 fragmentos. Sai <b>1 lingote</b>.</td>
+<td>Ponha a peça e os lingotes. <b>Não precisa de molde.</b></td>
+</tr>
+</table>
+
+Lingotes por peça:
+
+| Peitoral | Calça | Capacete | Botas | Picareta | Machado | Espada | Enxada | Pá |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 4 | 3 | 2 | 2 | 3 | 3 | 2 | 2 | 1 |
+
+## Armaduras
+
+A peça mantém a proteção, a durabilidade e os encantamentos. As placas coloridas mostram o minério.
+
+<div align="center">
+
+**Base de diamante**
+
+<img src="docs/img/armaduras-diamante.png" alt="Armaduras de diamante fundidas" width="800">
+
+**Base de ferro**
+
+<img src="docs/img/armaduras-ferro.png" alt="Armaduras de ferro fundidas" width="800">
+
+</div>
+
+A dica do item mostra os números exatos:
+
+<div align="center">
+
+<img src="docs/img/dica.png" alt="Dica de um peitoral de netherite com Celerita" width="620">
+
+</div>
+
+- **Benefício** = teto × peso da peça × força da base.
+- **Custo** = teto × peso da peça. O custo nunca muda com a base.
+- **Peso da peça:** peitoral 35%, calça 30%, capacete 20%, botas 15%.
+- **Força da base:** ferro 50%, diamante 80%, netherite 100%.
 
 ## Ferramentas
+
+<details>
+<summary><b>Ver o efeito de cada ferramenta (30 combinações)</b></summary>
 
 O ferro dá 50% do benefício, o diamante 80% e a netherite 100%. O custo é sempre 100%.
 
@@ -40,7 +119,21 @@ O ferro dá 50% do benefício, o diamante 80% e a netherite 100%. O custo é sem
 
 A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite mais lingotes na mesa de ferraria. A quantidade de lingotes por peça está em "Decisões do construtor".
 
-## O que o jogador deve saber
+</details>
+
+## Instalação
+
+1. Instale o Fabric Loader 0.20.1 ou mais novo para o Minecraft 26.1.2.
+2. Instale o Fabric API para 26.1.2.
+3. Ponha `tradeoff-ores-0.3.2.jar` na pasta `mods`.
+
+> [!WARNING]
+> Esta é uma versão de teste e pode corromper um mundo. Use uma instância separada e um mundo novo.
+
+## Mais detalhes
+
+<details>
+<summary><b>Regras que o jogador deve saber</b></summary>
 
 - No modo criativo, a aba **Tradeoff Ores** tem todos os blocos de minério, brutos, fragmentos e lingotes, e as 162 peças já fundidas (6 minérios × ferro, diamante e netherite × 9 peças). Os itens também estão nas abas do jogo: lingotes, fragmentos e brutos depois do lingote de netherite (Ingredientes), blocos de minério depois do minério de diamante de ardósia abissal (Blocos naturais).
 - Os brutos, os fragmentos e os lingotes mostram uma dica cinza de próximo passo: colocar o bruto na fornalha, juntar 4 fragmentos em 1 lingote, fundir o lingote na bancada de ferraria.
@@ -55,19 +148,36 @@ A fusão funciona como no Plano 1: equipamento de ferro, diamante ou netherite m
 - O golpe em área da espada usa o dano normal. Só o alvo principal recebe o multiplicador do minério.
 - A pá da Brasita dá attack_knockback 1,0 na força máxima.
 
-## Instalação
+</details>
 
-1. Instale o Fabric Loader 0.20.1 ou mais novo para o Minecraft 26.1.2.
-2. Instale o Fabric API para 26.1.2.
-3. Ponha `tradeoff-ores-0.3.2.jar` na pasta `mods`.
-
-Use uma instância nova e separada e um mundo de teste novo. Não use o mundo principal.
-
-## Como testar
+<details>
+<summary><b>Como testar</b></summary>
 
 Veja [docs/teste-no-jogo.md](docs/teste-no-jogo.md).
 
-## Decisões do construtor
+</details>
+
+<details>
+<summary><b>Desenvolvimento</b></summary>
+
+Você precisa de qualquer JDK para iniciar o Gradle. O Gradle baixa o JDK 25 sozinho (veja `gradle/gradle-daemon-jvm.properties`).
+
+```
+./gradlew build              # jar em build/libs
+./gradlew test               # testes unitários
+./gradlew runGameTest        # testes de jogo no servidor
+./gradlew runClientGameTest  # testes de jogo no cliente, com capturas
+./gradlew runDatagen         # gera os dados de novo
+./gradlew runGameTest -PoreSurvey -PoreSurveySeeds=<seed> -PgametestFilter="tradeoff_ores_test:ore_survey_*"  # levantamento de raridade, uma seed por execução
+./gradlew runClient -Piris   # cliente de desenvolvimento com Iris e Sodium
+```
+
+Nota para quem desenvolve: `python3 tools/gen_textures.py` reescreve `src/main/resources/assets/tradeoff_ores/textures/item/overlay/celerita_hoe.png` com os mesmos pixels e bytes diferentes. Depois, execute `git checkout` nesse arquivo. Nunca faça commit de uma versão alterada dele.
+
+</details>
+
+<details>
+<summary><b>Decisões do construtor</b></summary>
 
 - Não precisa de molde de ferraria. A versão 26.1.2 permite ferraria sem molde.
 - A fusão gasta lingotes por peça (peitoral 4, calça 3, capacete 2, botas 2, picareta 3, machado 3, espada 2, enxada 2, pá 1).
@@ -83,18 +193,6 @@ Veja [docs/teste-no-jogo.md](docs/teste-no-jogo.md).
 - Licença: MIT (veja o arquivo LICENSE).
 - A geração do mundo foi medida por um teste de levantamento: cerca de 3 a 4 horas de mineração em galerias, no lugar certo, para cada 44 blocos de minério (veias de até 3 blocos). Resultados: Celerita 4,1 h, Brasita 3,1 h, Vitalita 3,9 h, Pluminita 3,7 h, Zefirita 4,0 h, Umbrita 4,1 h. Os picos da Zefirita são um bioma raro, então achá-los pede viagem extra. Tentativas por chunk: Celerita 18 (Y −64 a 0), Brasita 48 (Y −64 a 64, só perto de lava; a pedra dá o Minério de brasita e a deepslate dá o Minério de brasita de ardosiabissal), Vitalita 64 (Y −64 a 64), Pluminita 52 (Y −64 a 64), Zefirita 92 (Y 100 a 256), Umbrita 13 (Y −64 a −20). Muitas tentativas falham: caem fora da rocha do bioma, no ar ou na água.
 
-## Desenvolvimento
+</details>
 
-Você precisa de qualquer JDK para iniciar o Gradle. O Gradle baixa o JDK 25 sozinho (veja `gradle/gradle-daemon-jvm.properties`).
-
-```
-./gradlew build              # jar em build/libs
-./gradlew test               # testes unitários
-./gradlew runGameTest        # testes de jogo no servidor
-./gradlew runClientGameTest  # testes de jogo no cliente, com capturas
-./gradlew runDatagen         # gera os dados de novo
-./gradlew runGameTest -PoreSurvey -PoreSurveySeeds=<seed> -PgametestFilter="tradeoff_ores_test:ore_survey_*"  # levantamento de raridade, uma seed por execução
-./gradlew runClient -Piris   # cliente de desenvolvimento com Iris e Sodium
-```
-
-Nota para quem desenvolve: `python3 tools/gen_textures.py` reescreve `src/main/resources/assets/tradeoff_ores/textures/item/overlay/celerita_hoe.png` com os mesmos pixels e bytes diferentes. Depois, execute `git checkout` nesse arquivo. Nunca faça commit de uma versão alterada dele.
+O design completo está em [docs/superpowers/specs](docs/superpowers/specs/2026-12-03-mod-minerios-design.md). Licença [MIT](LICENSE).
