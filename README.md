@@ -1,31 +1,110 @@
-# Tradeoff Ores
+<div align="center">
 
-A vanilla-style Fabric mod for Minecraft Java 26.1.2. Each ore gives armor and tools an effect with a benefit and a cost. You fuse the ore onto existing gear at the smithing table.
+# ⛏️ Tradeoff Ores
 
-Status: test build 0.3.2 (Plan 3: rarity and balance, plus the creative tab). All six ores exist: **Celerita** (Celerite), **Brasita** (Brasite), **Vitalita** (Vitalite), **Pluminita** (Pluminite), **Zefirita** (Zephyrite) and **Umbrita** (Umbrite). The full design is in `docs/superpowers/specs/2026-12-03-mod-minerios-design.md`.
+**Six new ores for Minecraft. Each one gives a power and takes a price.**
+
+![Minecraft Java 26.1.2](https://img.shields.io/badge/Minecraft_Java-26.1.2-3c8527)
+![Fabric Loader 0.20.1+](https://img.shields.io/badge/Fabric_Loader-0.20.1%2B-dbd0b4)
+![Test build 0.3.2](https://img.shields.io/badge/version-0.3.2_(test)-f0a020)
+![MIT License](https://img.shields.io/badge/license-MIT-blue)
+
+<img src="docs/img/armaduras-netherite.png" alt="Netherite armor fused with the six ores" width="900">
+
+<sub>Celerite · Brasite · Vitalite · Pluminite · Zephyrite · Umbrite</sub>
+
+[The ores](#the-six-ores) · [Crafting](#how-to-craft) · [Armor](#armor) · [Tools](#tools) · [Install](#install)
+
+[Leia em português](README.pt-BR.md)
+
+</div>
+
+---
+
+Tradeoff Ores is a vanilla-style Fabric mod. You fuse an ore onto your iron, diamond or netherite gear. The piece gains a benefit and a cost.
 
 ## The six ores
 
-Each ore appears only in its own place, in veins of up to 3 blocks. You need a diamond pickaxe or better. The block drops 1 raw ore item (for example, raw celerite). Smelt it to a fragment, then craft 4 fragments into 1 ingot.
+<div align="center">
 
-| Ore | Theme | Where it appears (biome id) | Armor benefit (cap) | Armor cost (cap) | Full-set perk |
-|---|---|---|---|---|---|
-| Celerita | Haste | Overworld, Y -64 to 0, deepslate and tuff | +80% mining speed | -20% movement speed | Mining momentum: +4% per block, up to +20% |
-| Brasita | Strength | Overworld, Y -64 to 64, only within 5 blocks of lava, in stone (Brasite ore) and in deepslate (Deepslate brasite ore, hardness 4.5, drops raw brasite) | +5 melee damage | -25% attack speed | 60% knockback resistance |
-| Vitalita | Life | `minecraft:lush_caves` (Y -64 to 64) | +8 max health (4 hearts) | Hunger drains 50% faster | Regeneration I for 5 s below 4 hearts, 2 min cooldown |
-| Pluminita | Jump | `minecraft:dripstone_caves` (Y -64 to 64) | Jump strength +0.2 (like Jump Boost II) and +4 blocks of safe fall | -25% armor | Half fall damage; does not trample farmland |
-| Zefirita | Wind | `minecraft:jagged_peaks`, `minecraft:frozen_peaks`, `minecraft:stony_peaks` (Y 100 to 256, in stone and calcite) | +30% movement speed | -4 max health (2 hearts) | Sprinting costs no hunger (jumping while sprinting still does) |
-| Umbrita | Shadow | `minecraft:deep_dark` (Y -64 to -20) | Mobs notice you from closer, up to -50% detection distance | -20% melee damage | Warden and sculk sensors do not notice your steps |
+<img src="docs/img/minerios.png" alt="The seven ore blocks" width="900">
 
-Armor math, for each worn piece:
+<sub>Celerite · Brasite (stone) · Brasite (deepslate) · Vitalite · Pluminite · Zephyrite · Umbrite</sub>
 
-- Benefit = cap x piece weight x base strength.
-- Cost = cap x piece weight.
-- Piece weights: chestplate 35%, leggings 30%, helmet 20%, boots 15%.
-- Base strength: iron 50%, diamond 80%, netherite 100%. The cost never scales with the base.
-- Example: a netherite chestplate with Celerita gives +28% mining speed and -7% movement speed.
+</div>
+
+Each ore appears only in its own place, in veins of up to 3 blocks. You need a diamond pickaxe or better.
+
+| Ore | You gain | You pay | Where to find it | Full set |
+|---|---|---|---|---|
+| 🟠 **Celerite** (Haste) | +80% mining speed | -20% movement speed | Overworld, Y -64 to 0, deepslate and tuff | Mining momentum: +4% per block, up to +20% |
+| 🔴 **Brasite** (Strength) | +5 melee damage | -25% attack speed | Overworld, Y -64 to 64, within 5 blocks of lava | 60% knockback resistance |
+| 🩷 **Vitalite** (Life) | +4 hearts | Hunger drains 50% faster | Lush Caves, Y -64 to 64 | Regeneration I for 5 s below 4 hearts (2 min cooldown) |
+| 🔵 **Pluminite** (Jump) | Jump like Jump Boost II and +4 blocks of safe fall | -25% armor | Dripstone Caves, Y -64 to 64 | Half fall damage; does not trample farmland |
+| ⚪ **Zephyrite** (Wind) | +30% movement speed | -2 hearts | Jagged, Frozen and Stony Peaks, Y 100 to 256 | Sprinting costs no hunger |
+| 🟣 **Umbrite** (Shadow) | Mobs notice you only from closer (up to -50%) | -20% melee damage | Deep Dark, Y -64 to -20 | The Warden and sculk sensors do not notice your steps |
+
+<sub>Values are the total for 4 netherite pieces.</sub>
+
+## How to craft
+
+<table>
+<tr>
+<th width="33%">1. Furnace</th>
+<th width="33%">2. Crafting table</th>
+<th width="33%">3. Smithing table</th>
+</tr>
+<tr>
+<td><img src="docs/img/en/furnace.png" alt="The furnace turns raw ore into a fragment" width="260"></td>
+<td><img src="docs/img/en/crafting.png" alt="Four fragments make an ingot" width="260"></td>
+<td><img src="docs/img/en/smithing.png" alt="Netherite chestplate with Celerite ingots" width="260"></td>
+</tr>
+<tr>
+<td>Smelt the raw ore. You get <b>fragments</b>.</td>
+<td>Combine 4 fragments. You get <b>1 ingot</b>.</td>
+<td>Add the piece and the ingots. <b>No template needed.</b></td>
+</tr>
+</table>
+
+Ingots per piece:
+
+| Chestplate | Leggings | Helmet | Boots | Pickaxe | Axe | Sword | Hoe | Shovel |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 4 | 3 | 2 | 2 | 3 | 3 | 2 | 2 | 1 |
+
+## Armor
+
+The piece keeps its protection, durability and enchantments. The colored plates show the ore.
+
+<div align="center">
+
+**Diamond base**
+
+<img src="docs/img/armaduras-diamante.png" alt="Fused diamond armor" width="800">
+
+**Iron base**
+
+<img src="docs/img/armaduras-ferro.png" alt="Fused iron armor" width="800">
+
+</div>
+
+The item tooltip shows the exact numbers:
+
+<div align="center">
+
+<img src="docs/img/en/tooltip.png" alt="Tooltip of a netherite chestplate with Celerite" width="620">
+
+</div>
+
+- **Benefit** = cap x piece weight x base strength.
+- **Cost** = cap x piece weight. The cost never changes with the base.
+- **Piece weight:** chestplate 35%, leggings 30%, helmet 20%, boots 15%.
+- **Base strength:** iron 50%, diamond 80%, netherite 100%.
 
 ## Tools
+
+<details>
+<summary><b>See the effect of every tool (30 combinations)</b></summary>
 
 Iron gives 50% of the benefit, diamond 80% and netherite 100%. The cost is always 100%.
 
@@ -40,7 +119,20 @@ Iron gives 50% of the benefit, diamond 80% and netherite 100%. The cost is alway
 
 Fusion works as in Plan 1: iron, diamond or netherite gear plus ingots at the smithing table. The ingot count per piece is in "Builder decisions".
 
-## What players should know
+</details>
+
+## Install
+
+1. Install Fabric Loader 0.20.1 or newer for Minecraft 26.1.2.
+2. Install Fabric API for 26.1.2.
+3. Put `tradeoff-ores-0.3.2.jar` in the `mods` folder.
+
+Use a new, separate instance and a new test world. Do not use your main world.
+
+## More details
+
+<details>
+<summary><b>Rules players should know</b></summary>
 
 - In creative mode, the **Tradeoff Ores** tab has every ore block, raw ore, fragment and ingot, plus all 162 fused pieces (6 ores × iron, diamond and netherite × 9 pieces). The items also sit in the game tabs: ingots, fragments and raw ores after the netherite ingot (Ingredients), ore blocks after deepslate diamond ore (Natural Blocks).
 - Raw ores, fragments and ingots show a gray next-step hint in the tooltip: smelt the raw ore, combine 4 fragments into an ingot, fuse the ingot at the smithing table.
@@ -55,19 +147,17 @@ Fusion works as in Plan 1: iron, diamond or netherite gear plus ingots at the sm
 - The sweep attack of a sword uses normal damage. Only the main target gets the ore multiplier.
 - The Brasita shovel gives attack_knockback 1.0 at full strength.
 
-## Install
+</details>
 
-1. Install Fabric Loader 0.20.1 or newer for Minecraft 26.1.2.
-2. Install Fabric API for 26.1.2.
-3. Put `tradeoff-ores-0.3.2.jar` in the `mods` folder.
-
-Use a new, separate instance and a new test world. Do not use your main world.
-
-## How to test
+<details>
+<summary><b>How to test</b></summary>
 
 See [docs/teste-no-jogo.md](docs/teste-no-jogo.md) (Portuguese).
 
-## Builder decisions
+</details>
+
+<details>
+<summary><b>Builder decisions</b></summary>
 
 - No smithing template is needed. Version 26.1.2 allows smithing without a template.
 - The fusion spends ingots per piece (chestplate 4, leggings 3, helmet 2, boots 2, pickaxe 3, axe 3, sword 2, hoe 2, shovel 1).
@@ -83,7 +173,10 @@ See [docs/teste-no-jogo.md](docs/teste-no-jogo.md) (Portuguese).
 - License: MIT (see LICENSE).
 - Worldgen was measured with a survey test: about 3 to 4 hours of branch mining in the right place per 44 blocks of ore (veins of up to 3 blocks). Survey results: Celerita 4.1 h, Brasita 3.1 h, Vitalita 3.9 h, Pluminita 3.7 h, Zefirita 4.0 h, Umbrita 4.1 h. The peaks of Zefirita are a rare biome, so finding them takes extra travel. Attempts per chunk: Celerita 18 (Y -64 to 0), Brasita 48 (Y -64 to 64, only near lava; stone gives Brasite ore and deepslate gives Deepslate brasite ore), Vitalita 64 (Y -64 to 64), Pluminita 52 (Y -64 to 64), Zefirita 92 (Y 100 to 256), Umbrita 13 (Y -64 to -20). Most attempts miss: they fall outside the biome rock, in air or in water.
 
-## Development
+</details>
+
+<details>
+<summary><b>Development</b></summary>
 
 You need any JDK to start Gradle. Gradle downloads JDK 25 by itself (see `gradle/gradle-daemon-jvm.properties`).
 
@@ -98,3 +191,7 @@ You need any JDK to start Gradle. Gradle downloads JDK 25 by itself (see `gradle
 ```
 
 Developer note: `python3 tools/gen_textures.py` rewrites `src/main/resources/assets/tradeoff_ores/textures/item/overlay/celerita_hoe.png` with the same pixels but different bytes. Run `git checkout` on that file afterwards. Never commit a changed version of it.
+
+</details>
+
+The full design is in [docs/superpowers/specs](docs/superpowers/specs/2026-12-03-mod-minerios-design.md). License [MIT](LICENSE).
